@@ -16,7 +16,7 @@ Leí los 5 documentos completos (Índice, RMDR 001–085, Documento Maestro, Dos
 ## Observaciones que necesito que conozcas antes de la Fase 0
 
 - **Faltan los documentos de fase 05–14**, incluido el de la Fase 0. Necesitaré ese documento para construir sin inventar alcance.
-- **Stack**: aquí puedo construir la **Web en React** y el **panel privado**. Flutter/Kotlin (móvil) no se puede construir en Lovable.
+- **Stack**: se respeta el stack aprobado completo: Flutter (Android/iOS) con Kotlin para integraciones nativas Android, Web en React y panel privado en React. Queda registrado en memoria como regla.
 - **Backend**: el backend integrado de Lovable funciona sobre una base que el paquete excluye para chats/Local First. Habrá que decidir en la ADR de Fase 0 qué servicios centrales (autenticación, suscripciones, orquestación) pueden vivir ahí, o si se usa una nube externa propia.
 - Los anexos de currículo, seguridad, contenidos y reglas de tutores "ya aprobados" no vienen en el paquete; quedan marcados como pendientes de importar.
 
