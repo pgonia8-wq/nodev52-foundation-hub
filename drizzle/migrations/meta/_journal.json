@@ -50,6 +50,13 @@
       "when": 1795559616495,
       "tag": "0006_fase2_mapa_universitario_contratos",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1795561884103,
+      "tag": "0007_alcance_formativo_por_materia",
+      "breakpoints": true
     }
   ]
 }

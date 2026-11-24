@@ -20,6 +20,7 @@ import { Route as MateriasRouteImport } from './routes/materias'
 import { Route as PanelRouteImport } from './routes/panel'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SincronizacionRouteImport } from './routes/sincronizacion'
+import { Route as AuthenticatedAlcanceMateriasRouteImport } from './routes/_authenticated/alcance-materias'
 import { Route as AuthenticatedCuentaRouteImport } from './routes/_authenticated/cuenta'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
 
@@ -77,6 +78,12 @@ const SincronizacionRoute = SincronizacionRouteImport.update({
   path: '/sincronizacion',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAlcanceMateriasRoute =
+  AuthenticatedAlcanceMateriasRouteImport.update({
+    id: '/alcance-materias',
+    path: '/alcance-materias',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 const AuthenticatedCuentaRoute = AuthenticatedCuentaRouteImport.update({
   id: '/cuenta',
   path: '/cuenta',
@@ -99,6 +106,7 @@ export interface FileRoutesByFullPath {
   '/panel': typeof PanelRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sincronizacion': typeof SincronizacionRoute
+  '/alcance-materias': typeof AuthenticatedAlcanceMateriasRoute
   '/cuenta': typeof AuthenticatedCuentaRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
 }
@@ -113,6 +121,7 @@ export interface FileRoutesByTo {
   '/panel': typeof PanelRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sincronizacion': typeof SincronizacionRoute
+  '/alcance-materias': typeof AuthenticatedAlcanceMateriasRoute
   '/cuenta': typeof AuthenticatedCuentaRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
 }
@@ -129,6 +138,7 @@ export interface FileRoutesById {
   '/panel': typeof PanelRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sincronizacion': typeof SincronizacionRoute
+  '/_authenticated/alcance-materias': typeof AuthenticatedAlcanceMateriasRoute
   '/_authenticated/cuenta': typeof AuthenticatedCuentaRoute
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
 }
@@ -145,6 +155,7 @@ export interface FileRouteTypes {
     | '/panel'
     | '/reset-password'
     | '/sincronizacion'
+    | '/alcance-materias'
     | '/cuenta'
     | '/onboarding'
   fileRoutesByTo: FileRoutesByTo
@@ -159,6 +170,7 @@ export interface FileRouteTypes {
     | '/panel'
     | '/reset-password'
     | '/sincronizacion'
+    | '/alcance-materias'
     | '/cuenta'
     | '/onboarding'
   id:
@@ -174,6 +186,7 @@ export interface FileRouteTypes {
     | '/panel'
     | '/reset-password'
     | '/sincronizacion'
+    | '/_authenticated/alcance-materias'
     | '/_authenticated/cuenta'
     | '/_authenticated/onboarding'
   fileRoutesById: FileRoutesById
@@ -271,6 +284,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SincronizacionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/alcance-materias': {
+      id: '/_authenticated/alcance-materias'
+      path: '/alcance-materias'
+      fullPath: '/alcance-materias'
+      preLoaderRoute: typeof AuthenticatedAlcanceMateriasRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/cuenta': {
       id: '/_authenticated/cuenta'
       path: '/cuenta'
@@ -289,11 +309,13 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteChildren {
+  AuthenticatedAlcanceMateriasRoute: typeof AuthenticatedAlcanceMateriasRoute
   AuthenticatedCuentaRoute: typeof AuthenticatedCuentaRoute
   AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
+  AuthenticatedAlcanceMateriasRoute: AuthenticatedAlcanceMateriasRoute,
   AuthenticatedCuentaRoute: AuthenticatedCuentaRoute,
   AuthenticatedOnboardingRoute: AuthenticatedOnboardingRoute,
 }

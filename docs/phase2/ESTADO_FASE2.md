@@ -31,3 +31,10 @@ Fuente: `docs/foundation/08_MAPA_UNIVERSITARIO_PROFESORES_IA.md` (registrada com
 - Contenido de los contratos (resultados, unidades, rúbricas, fuentes por jurisdicción).
 - Alias locales por país.
 - Primaria y Secundaria: currículo internacional y 6 paquetes nacionales siguen sin recibirse.
+
+## Corrección: alcance formativo y aviso desplegable (24-nov-2026)
+- La clasificación "teórica/simulada" ya no se muestra; queda retirada en datos (`subjects.practice_mode`, DEPRECATED) sin borrarse.
+- Nueva configuración por materia `subject_scope_config` (aviso sí/no, texto propio, modalidades, competencias con práctica externa, supervisión/validación, estado propuesta/aprobada), separada del contrato IA. Solo personal edita; historial en `subject_scope_events` (fecha, responsable, antes/después).
+- 101 materias revisadas una por una: 45 con aviso, 56 sin aviso. Estado "propuesta" hasta aprobación del propietario. Competencias externas y supervisión se dejan vacías (no se inventan).
+- Aviso: `src/components/academia/ScopeNotice.tsx` (web), `mobile/lib/widgets/scope_notice.dart` (Android/iOS, sin compilar: falta SDK). Panel: `/alcance-materias`.
+- Pruebas: `src/test/academia-scope.test.ts`; `tests/db/aviso_alcance_regresion.sql` → importación repetida idéntica (15/385/425/385, huellas iguales), aviso no bloquea publicación, contrato incompleto bloqueado.

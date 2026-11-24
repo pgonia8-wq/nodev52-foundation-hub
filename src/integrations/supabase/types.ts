@@ -714,6 +714,77 @@ export type Database = {
           },
         ]
       }
+      subject_scope_config: {
+        Row: {
+          external_practice_competencies: string | null
+          modalities: string[]
+          requires_warning: boolean
+          review_status: string
+          subject_id: string
+          supervision_requirements: string | null
+          updated_at: string
+          updated_by: string | null
+          warning_text: string | null
+        }
+        Insert: {
+          external_practice_competencies?: string | null
+          modalities?: string[]
+          requires_warning?: boolean
+          review_status?: string
+          subject_id: string
+          supervision_requirements?: string | null
+          updated_at?: string
+          updated_by?: string | null
+          warning_text?: string | null
+        }
+        Update: {
+          external_practice_competencies?: string | null
+          modalities?: string[]
+          requires_warning?: boolean
+          review_status?: string
+          subject_id?: string
+          supervision_requirements?: string | null
+          updated_at?: string
+          updated_by?: string | null
+          warning_text?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subject_scope_config_subject_id_fkey"
+            columns: ["subject_id"]
+            isOneToOne: true
+            referencedRelation: "subjects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      subject_scope_events: {
+        Row: {
+          actor_id: string | null
+          after: Json | null
+          before: Json | null
+          created_at: string
+          id: string
+          subject_id: string
+        }
+        Insert: {
+          actor_id?: string | null
+          after?: Json | null
+          before?: Json | null
+          created_at?: string
+          id?: string
+          subject_id: string
+        }
+        Update: {
+          actor_id?: string | null
+          after?: Json | null
+          before?: Json | null
+          created_at?: string
+          id?: string
+          subject_id?: string
+        }
+        Relationships: []
+      }
       subject_units: {
         Row: {
           id: string
