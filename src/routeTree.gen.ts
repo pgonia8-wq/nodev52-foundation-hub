@@ -10,22 +10,36 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as AulaRouteImport } from './routes/aula'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ClaseRouteImport } from './routes/clase'
 import { Route as EvaluacionRouteImport } from './routes/evaluacion'
 import { Route as InformeRouteImport } from './routes/informe'
 import { Route as MateriasRouteImport } from './routes/materias'
 import { Route as PanelRouteImport } from './routes/panel'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SincronizacionRouteImport } from './routes/sincronizacion'
+import { Route as AuthenticatedCuentaRouteImport } from './routes/_authenticated/cuenta'
+import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRoute = AuthenticatedRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AulaRoute = AulaRouteImport.update({
   id: '/aula',
   path: '/aula',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ClaseRoute = ClaseRouteImport.update({
@@ -53,84 +67,128 @@ const PanelRoute = PanelRouteImport.update({
   path: '/panel',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SincronizacionRoute = SincronizacionRouteImport.update({
   id: '/sincronizacion',
   path: '/sincronizacion',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedCuentaRoute = AuthenticatedCuentaRouteImport.update({
+  id: '/cuenta',
+  path: '/cuenta',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedOnboardingRoute = AuthenticatedOnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/aula': typeof AulaRoute
+  '/auth': typeof AuthRoute
   '/clase': typeof ClaseRoute
   '/evaluacion': typeof EvaluacionRoute
   '/informe': typeof InformeRoute
   '/materias': typeof MateriasRoute
   '/panel': typeof PanelRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/sincronizacion': typeof SincronizacionRoute
+  '/cuenta': typeof AuthenticatedCuentaRoute
+  '/onboarding': typeof AuthenticatedOnboardingRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/aula': typeof AulaRoute
+  '/auth': typeof AuthRoute
   '/clase': typeof ClaseRoute
   '/evaluacion': typeof EvaluacionRoute
   '/informe': typeof InformeRoute
   '/materias': typeof MateriasRoute
   '/panel': typeof PanelRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/sincronizacion': typeof SincronizacionRoute
+  '/cuenta': typeof AuthenticatedCuentaRoute
+  '/onboarding': typeof AuthenticatedOnboardingRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteWithChildren
   '/aula': typeof AulaRoute
+  '/auth': typeof AuthRoute
   '/clase': typeof ClaseRoute
   '/evaluacion': typeof EvaluacionRoute
   '/informe': typeof InformeRoute
   '/materias': typeof MateriasRoute
   '/panel': typeof PanelRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/sincronizacion': typeof SincronizacionRoute
+  '/_authenticated/cuenta': typeof AuthenticatedCuentaRoute
+  '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/aula'
+    | '/auth'
     | '/clase'
     | '/evaluacion'
     | '/informe'
     | '/materias'
     | '/panel'
+    | '/reset-password'
     | '/sincronizacion'
+    | '/cuenta'
+    | '/onboarding'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/aula'
+    | '/auth'
     | '/clase'
     | '/evaluacion'
     | '/informe'
     | '/materias'
     | '/panel'
+    | '/reset-password'
     | '/sincronizacion'
+    | '/cuenta'
+    | '/onboarding'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/aula'
+    | '/auth'
     | '/clase'
     | '/evaluacion'
     | '/informe'
     | '/materias'
     | '/panel'
+    | '/reset-password'
     | '/sincronizacion'
+    | '/_authenticated/cuenta'
+    | '/_authenticated/onboarding'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
   AulaRoute: typeof AulaRoute
+  AuthRoute: typeof AuthRoute
   ClaseRoute: typeof ClaseRoute
   EvaluacionRoute: typeof EvaluacionRoute
   InformeRoute: typeof InformeRoute
   MateriasRoute: typeof MateriasRoute
   PanelRoute: typeof PanelRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SincronizacionRoute: typeof SincronizacionRoute
 }
 
@@ -143,11 +201,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/aula': {
       id: '/aula'
       path: '/aula'
       fullPath: '/aula'
       preLoaderRoute: typeof AulaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/clase': {
@@ -185,6 +257,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PanelRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sincronizacion': {
       id: '/sincronizacion'
       path: '/sincronizacion'
@@ -192,17 +271,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SincronizacionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/cuenta': {
+      id: '/_authenticated/cuenta'
+      path: '/cuenta'
+      fullPath: '/cuenta'
+      preLoaderRoute: typeof AuthenticatedCuentaRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/onboarding': {
+      id: '/_authenticated/onboarding'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof AuthenticatedOnboardingRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
   }
 }
 
+interface AuthenticatedRouteChildren {
+  AuthenticatedCuentaRoute: typeof AuthenticatedCuentaRoute
+  AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
+}
+
+const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
+  AuthenticatedCuentaRoute: AuthenticatedCuentaRoute,
+  AuthenticatedOnboardingRoute: AuthenticatedOnboardingRoute,
+}
+
+const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
+  AuthenticatedRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRoute: AuthenticatedRouteWithChildren,
   AulaRoute: AulaRoute,
+  AuthRoute: AuthRoute,
   ClaseRoute: ClaseRoute,
   EvaluacionRoute: EvaluacionRoute,
   InformeRoute: InformeRoute,
   MateriasRoute: MateriasRoute,
   PanelRoute: PanelRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   SincronizacionRoute: SincronizacionRoute,
 }
 export const routeTree = rootRouteImport

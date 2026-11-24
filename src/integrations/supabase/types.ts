@@ -14,16 +14,357 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      audit_events: {
+        Row: {
+          action: string
+          actor_id: string | null
+          created_at: string
+          id: string
+          reason: string | null
+          resource: string
+          result: string
+          role: string | null
+        }
+        Insert: {
+          action: string
+          actor_id?: string | null
+          created_at?: string
+          id?: string
+          reason?: string | null
+          resource: string
+          result?: string
+          role?: string | null
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          created_at?: string
+          id?: string
+          reason?: string | null
+          resource?: string
+          result?: string
+          role?: string | null
+        }
+        Relationships: []
+      }
+      consents: {
+        Row: {
+          created_at: string
+          granted: boolean
+          id: string
+          kind: string
+          student_id: string | null
+          user_id: string
+          version: string
+        }
+        Insert: {
+          created_at?: string
+          granted: boolean
+          id?: string
+          kind: string
+          student_id?: string | null
+          user_id: string
+          version: string
+        }
+        Update: {
+          created_at?: string
+          granted?: boolean
+          id?: string
+          kind?: string
+          student_id?: string | null
+          user_id?: string
+          version?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "consents_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "student_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      entitlements: {
+        Row: {
+          id: string
+          payment_status: Database["public"]["Enums"]["payment_status"]
+          plan: string
+          program: Database["public"]["Enums"]["study_program"]
+          student_id: string
+          subjects: string[]
+          updated_at: string
+          valid_from: string
+          valid_until: string
+        }
+        Insert: {
+          id?: string
+          payment_status: Database["public"]["Enums"]["payment_status"]
+          plan: string
+          program: Database["public"]["Enums"]["study_program"]
+          student_id: string
+          subjects?: string[]
+          updated_at?: string
+          valid_from?: string
+          valid_until: string
+        }
+        Update: {
+          id?: string
+          payment_status?: Database["public"]["Enums"]["payment_status"]
+          plan?: string
+          program?: Database["public"]["Enums"]["study_program"]
+          student_id?: string
+          subjects?: string[]
+          updated_at?: string
+          valid_from?: string
+          valid_until?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "entitlements_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "student_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      guardian_relationships: {
+        Row: {
+          consent_at: string
+          consent_version: string
+          created_at: string
+          guardian_id: string
+          id: string
+          revoked_at: string | null
+          scope: string[]
+          student_id: string
+          valid_until: string | null
+        }
+        Insert: {
+          consent_at?: string
+          consent_version: string
+          created_at?: string
+          guardian_id: string
+          id?: string
+          revoked_at?: string | null
+          scope?: string[]
+          student_id: string
+          valid_until?: string | null
+        }
+        Update: {
+          consent_at?: string
+          consent_version?: string
+          created_at?: string
+          guardian_id?: string
+          id?: string
+          revoked_at?: string | null
+          scope?: string[]
+          student_id?: string
+          valid_until?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "guardian_relationships_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "student_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      notification_prefs: {
+        Row: {
+          product_updates: boolean
+          transactional: boolean
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          product_updates?: boolean
+          transactional?: boolean
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          product_updates?: boolean
+          transactional?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          account_type: Database["public"]["Enums"]["account_type"] | null
+          country: string | null
+          created_at: string
+          display_name: string | null
+          id: string
+          locale: string | null
+          onboarded: boolean
+          updated_at: string
+        }
+        Insert: {
+          account_type?: Database["public"]["Enums"]["account_type"] | null
+          country?: string | null
+          created_at?: string
+          display_name?: string | null
+          id: string
+          locale?: string | null
+          onboarded?: boolean
+          updated_at?: string
+        }
+        Update: {
+          account_type?: Database["public"]["Enums"]["account_type"] | null
+          country?: string | null
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          locale?: string | null
+          onboarded?: boolean
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      student_profiles: {
+        Row: {
+          birth_year: number
+          country: string
+          created_at: string
+          created_by: string
+          declared_grade: string
+          display_name: string
+          grade_verified: boolean
+          id: string
+          is_minor: boolean
+          level: Database["public"]["Enums"]["edu_level"]
+          locale: string
+          owner_user_id: string | null
+        }
+        Insert: {
+          birth_year: number
+          country: string
+          created_at?: string
+          created_by: string
+          declared_grade: string
+          display_name: string
+          grade_verified?: boolean
+          id?: string
+          is_minor: boolean
+          level: Database["public"]["Enums"]["edu_level"]
+          locale: string
+          owner_user_id?: string | null
+        }
+        Update: {
+          birth_year?: number
+          country?: string
+          created_at?: string
+          created_by?: string
+          declared_grade?: string
+          display_name?: string
+          grade_verified?: boolean
+          id?: string
+          is_minor?: boolean
+          level?: Database["public"]["Enums"]["edu_level"]
+          locale?: string
+          owner_user_id?: string | null
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      adult_age: { Args: never; Returns: number }
+      audit: {
+        Args: { _action: string; _reason?: string; _resource: string }
+        Returns: undefined
+      }
+      can_access_student: {
+        Args: { _student: string; _user: string }
+        Returns: boolean
+      }
+      complete_onboarding: {
+        Args: {
+          _country: string
+          _locale: string
+          _name: string
+          _type: Database["public"]["Enums"]["account_type"]
+        }
+        Returns: undefined
+      }
+      create_minor_student: {
+        Args: {
+          _birth_year: number
+          _consent_version: string
+          _country: string
+          _grade: string
+          _level: Database["public"]["Enums"]["edu_level"]
+          _locale: string
+          _name: string
+        }
+        Returns: string
+      }
+      create_self_student: {
+        Args: {
+          _birth_year: number
+          _country: string
+          _grade: string
+          _level: Database["public"]["Enums"]["edu_level"]
+          _locale: string
+          _name: string
+        }
+        Returns: string
+      }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      has_subject_entitlement: {
+        Args: { _student: string; _subject: string }
+        Returns: boolean
+      }
+      is_active_guardian: {
+        Args: { _student: string; _user: string }
+        Returns: boolean
+      }
+      revoke_guardianship: {
+        Args: { _reason: string; _student: string }
+        Returns: undefined
+      }
     }
     Enums: {
-      [_ in never]: never
+      account_type: "adult" | "guardian"
+      app_role: "owner" | "employee" | "guardian" | "student"
+      edu_level: "primaria" | "secundaria" | "universidad"
+      payment_status: "active" | "past_due" | "canceled" | "trial"
+      study_program: "intensivo" | "intermedio" | "basico"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +491,12 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      account_type: ["adult", "guardian"],
+      app_role: ["owner", "employee", "guardian", "student"],
+      edu_level: ["primaria", "secundaria", "universidad"],
+      payment_status: ["active", "past_due", "canceled", "trial"],
+      study_program: ["intensivo", "intermedio", "basico"],
+    },
   },
 } as const
