@@ -496,6 +496,42 @@ export type Database = {
         }
         Relationships: []
       }
+      program_subjects: {
+        Row: {
+          position: number
+          program_id: string
+          stage: string
+          subject_id: string
+        }
+        Insert: {
+          position: number
+          program_id: string
+          stage: string
+          subject_id: string
+        }
+        Update: {
+          position?: number
+          program_id?: string
+          stage?: string
+          subject_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "program_subjects_program_id_fkey"
+            columns: ["program_id"]
+            isOneToOne: false
+            referencedRelation: "programs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "program_subjects_subject_id_fkey"
+            columns: ["subject_id"]
+            isOneToOne: false
+            referencedRelation: "subjects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       programs: {
         Row: {
           created_at: string
@@ -504,7 +540,9 @@ export type Database = {
           map_complete: boolean
           map_reviewed: boolean
           name: string
+          purpose: string | null
           rmdr_ref: string | null
+          special_limits: string | null
           stable_key: string
           status: Database["public"]["Enums"]["editorial_status"]
         }
@@ -515,7 +553,9 @@ export type Database = {
           map_complete?: boolean
           map_reviewed?: boolean
           name: string
+          purpose?: string | null
           rmdr_ref?: string | null
+          special_limits?: string | null
           stable_key: string
           status?: Database["public"]["Enums"]["editorial_status"]
         }
@@ -526,7 +566,9 @@ export type Database = {
           map_complete?: boolean
           map_reviewed?: boolean
           name?: string
+          purpose?: string | null
           rmdr_ref?: string | null
+          special_limits?: string | null
           stable_key?: string
           status?: Database["public"]["Enums"]["editorial_status"]
         }
@@ -579,6 +621,68 @@ export type Database = {
           owner_user_id?: string | null
         }
         Relationships: []
+      }
+      subject_aliases: {
+        Row: {
+          alias: string
+          country: string
+          id: string
+          locale: string
+          subject_stable_key: string
+        }
+        Insert: {
+          alias: string
+          country: string
+          id?: string
+          locale: string
+          subject_stable_key: string
+        }
+        Update: {
+          alias?: string
+          country?: string
+          id?: string
+          locale?: string
+          subject_stable_key?: string
+        }
+        Relationships: []
+      }
+      subject_contracts: {
+        Row: {
+          created_at: string
+          fields: Json
+          id: string
+          source_id: string | null
+          status: Database["public"]["Enums"]["editorial_status"]
+          subject_stable_key: string
+          version: number
+        }
+        Insert: {
+          created_at?: string
+          fields?: Json
+          id?: string
+          source_id?: string | null
+          status?: Database["public"]["Enums"]["editorial_status"]
+          subject_stable_key: string
+          version?: number
+        }
+        Update: {
+          created_at?: string
+          fields?: Json
+          id?: string
+          source_id?: string | null
+          status?: Database["public"]["Enums"]["editorial_status"]
+          subject_stable_key?: string
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subject_contracts_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "content_sources"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       subject_prerequisites: {
         Row: {
@@ -647,6 +751,7 @@ export type Database = {
           level: Database["public"]["Enums"]["edu_level"]
           name: string
           package_id: string | null
+          practice_mode: string
           program_id: string | null
           source_id: string | null
           stable_key: string
@@ -660,6 +765,7 @@ export type Database = {
           level: Database["public"]["Enums"]["edu_level"]
           name: string
           package_id?: string | null
+          practice_mode?: string
           program_id?: string | null
           source_id?: string | null
           stable_key: string
@@ -673,6 +779,7 @@ export type Database = {
           level?: Database["public"]["Enums"]["edu_level"]
           name?: string
           package_id?: string | null
+          practice_mode?: string
           program_id?: string | null
           source_id?: string | null
           stable_key?: string

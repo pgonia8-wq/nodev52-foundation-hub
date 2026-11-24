@@ -17,3 +17,17 @@ No publicar carrera sin mapa completo revisado · transiciones editoriales invá
 
 ## Pendiente
 Importador (depende del formato del archivo curricular) · comparación con fuentes oficiales · pantalla editorial interna · evidencias visuales.
+
+## Importación del mapa universitario (24-nov-2026)
+Fuente: `docs/foundation/08_MAPA_UNIVERSITARIO_PROFESORES_IA.md` (registrada como fuente, licencia interna).
+- 15 programas (10 carreras + 5 especialidades) con propósito y límites especiales (§9).
+- 385 materias únicas, 425 asignaciones carrera→materia con etapa y orden. Materias comunes (p. ej. Estadística, Epidemiología) existen una sola vez.
+- 101 materias marcadas teórica/simulada (exclusivas de Medicina, Enfermería, Psicología, o “simulada” en el nombre).
+- 385 contratos de profesor IA en borrador (solo identidad); no se publican hasta completar los 15 campos obligatorios.
+- Script reproducible e idempotente: `scripts/import_university_map.py` / `scripts/import_university_map.sql`.
+
+## Sigue pendiente (el documento no lo define, no se inventa)
+- Prerrequisitos y competencias de cada materia; por eso ninguna carrera tiene el mapa completo y ninguna puede publicarse.
+- Contenido de los contratos (resultados, unidades, rúbricas, fuentes por jurisdicción).
+- Alias locales por país.
+- Primaria y Secundaria: currículo internacional y 6 paquetes nacionales siguen sin recibirse.

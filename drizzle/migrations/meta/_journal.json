@@ -43,6 +43,13 @@
       "when": 1795559504521,
       "tag": "0005_fase2_fix_editorial_guard",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795559616495,
+      "tag": "0006_fase2_mapa_universitario_contratos",
+      "breakpoints": true
     }
   ]
 }
