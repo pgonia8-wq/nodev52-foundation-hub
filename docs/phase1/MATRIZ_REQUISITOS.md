@@ -32,3 +32,12 @@
 9. Comunicaciones extraordinarias a responsables → no existen.
 
 La relación usa un campo de alcance ampliable, de modo que estas reglas se añaden sin rediseñar.
+
+## Decisiones resueltas (24-nov-2026, segunda tanda)
+| Punto | Decisión | Estado |
+|---|---|---|
+| Mayoría de edad | Sin autorización del tutor; informes siguen al tutor | Implementado (la tutela no se corta al cumplir 18) |
+| Cambio de tutor | Solo desde la cuenta del tutor | Implementado (agregar/revocar exige sesión de tutor activo) |
+| Terceros autorizados | No existen | Cerrado, no se construye |
+| Comunicaciones extraordinarias | También al correo del tutor | Pendiente de dominio de correo verificado |
+| Consentimientos por país | — | Pendiente de aclaración del propietario |
