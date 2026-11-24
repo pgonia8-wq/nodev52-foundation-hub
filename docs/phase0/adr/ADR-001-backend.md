@@ -1,6 +1,6 @@
 # ADR-001 — Backend central en Lovable Cloud, portable
 
-Estado: PROPUESTO (decisión del propietario 24-11-2026; pendiente firma)
+Estado: APROBADO por el propietario (24-11-2026). Lovable Cloud activado. Requisito: preparado para migrar a otro servidor cuando el propietario decida.
 
 ## Decisión
 Los servicios centrales (identidad, suscripciones/entitlements, orquestador IA, sesiones activas, contenidos comunes, auditoría) se alojan en Lovable Cloud, diseñados para migrar a otra nube sin reescritura.

@@ -1,5 +1,8 @@
-# Sistema visual — Propuesta v0.1 (Moderna y tecnológica)
-- Fondo tinta profunda, alto contraste; señal eléctrica turquesa→azul; acento lima.
-- Tipografía: Sora (títulos), Geist (texto), Geist Mono (datos/notas).
-- Tokens en src/styles.css; estados semánticos: éxito, aviso, error, evidencia insuficiente, sincronización.
-- Pendiente: grilla, iconografía, accesibilidad AA verificada, variante para Primaria (5–7 años).
+# Sistema visual — v0.2 (según referencias del propietario)
+Rechazado v0.1 (oscuro y plano). Referencia: apps móviles modernas con superficies claras.
+- Fondo gris muy claro, tarjetas blancas muy redondeadas (radio 20–24 px), sombras suaves.
+- Tarjetas de acción con degradados vivos (océano, amanecer, menta).
+- Barra de navegación inferior flotante tipo píldora, con estado activo resaltado.
+- Saludo + avatar arriba, botones circulares de notificación/menú.
+- Tipografía: Sora (títulos), Geist (texto).
+- Pendiente: variante para Primaria, accesibilidad AA verificada, iconografía final.
