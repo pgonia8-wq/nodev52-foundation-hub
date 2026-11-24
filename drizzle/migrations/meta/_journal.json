@@ -29,6 +29,20 @@
       "when": 1795559244923,
       "tag": "0003_modulo_legal_multipais",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795559459444,
+      "tag": "0004_fase2_catalogo_academico",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795559504521,
+      "tag": "0005_fase2_fix_editorial_guard",
+      "breakpoints": true
     }
   ]
 }

@@ -47,6 +47,35 @@ export type Database = {
         }
         Relationships: []
       }
+      competencies: {
+        Row: {
+          description: string
+          id: string
+          stable_key: string
+          subject_id: string
+        }
+        Insert: {
+          description: string
+          id?: string
+          stable_key: string
+          subject_id: string
+        }
+        Update: {
+          description?: string
+          id?: string
+          stable_key?: string
+          subject_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "competencies_subject_id_fkey"
+            columns: ["subject_id"]
+            isOneToOne: false
+            referencedRelation: "subjects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       consents: {
         Row: {
           created_at: string
@@ -84,6 +113,114 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      content_sources: {
+        Row: {
+          country: string | null
+          created_at: string
+          id: string
+          is_official: boolean
+          level: Database["public"]["Enums"]["edu_level"] | null
+          license: string
+          publisher: string | null
+          retrieved_at: string
+          reviewed_at: string | null
+          title: string
+          url: string | null
+        }
+        Insert: {
+          country?: string | null
+          created_at?: string
+          id?: string
+          is_official?: boolean
+          level?: Database["public"]["Enums"]["edu_level"] | null
+          license: string
+          publisher?: string | null
+          retrieved_at: string
+          reviewed_at?: string | null
+          title: string
+          url?: string | null
+        }
+        Update: {
+          country?: string | null
+          created_at?: string
+          id?: string
+          is_official?: boolean
+          level?: Database["public"]["Enums"]["edu_level"] | null
+          license?: string
+          publisher?: string | null
+          retrieved_at?: string
+          reviewed_at?: string | null
+          title?: string
+          url?: string | null
+        }
+        Relationships: []
+      }
+      curriculum_packages: {
+        Row: {
+          code: string
+          country: string | null
+          created_at: string
+          id: string
+          locale: string
+          scope: string
+          status: Database["public"]["Enums"]["editorial_status"]
+          version: string
+        }
+        Insert: {
+          code: string
+          country?: string | null
+          created_at?: string
+          id?: string
+          locale: string
+          scope: string
+          status?: Database["public"]["Enums"]["editorial_status"]
+          version: string
+        }
+        Update: {
+          code?: string
+          country?: string | null
+          created_at?: string
+          id?: string
+          locale?: string
+          scope?: string
+          status?: Database["public"]["Enums"]["editorial_status"]
+          version?: string
+        }
+        Relationships: []
+      }
+      editorial_events: {
+        Row: {
+          actor_id: string | null
+          created_at: string
+          entity: string
+          entity_id: string
+          from_status: Database["public"]["Enums"]["editorial_status"] | null
+          id: string
+          note: string | null
+          to_status: Database["public"]["Enums"]["editorial_status"]
+        }
+        Insert: {
+          actor_id?: string | null
+          created_at?: string
+          entity: string
+          entity_id: string
+          from_status?: Database["public"]["Enums"]["editorial_status"] | null
+          id?: string
+          note?: string | null
+          to_status: Database["public"]["Enums"]["editorial_status"]
+        }
+        Update: {
+          actor_id?: string | null
+          created_at?: string
+          entity?: string
+          entity_id?: string
+          from_status?: Database["public"]["Enums"]["editorial_status"] | null
+          id?: string
+          note?: string | null
+          to_status?: Database["public"]["Enums"]["editorial_status"]
+        }
+        Relationships: []
       }
       entitlements: {
         Row: {
@@ -169,6 +306,42 @@ export type Database = {
             columns: ["student_id"]
             isOneToOne: false
             referencedRelation: "student_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      learning_objectives: {
+        Row: {
+          competency_id: string | null
+          description: string
+          id: string
+          unit_id: string
+        }
+        Insert: {
+          competency_id?: string | null
+          description: string
+          id?: string
+          unit_id: string
+        }
+        Update: {
+          competency_id?: string | null
+          description?: string
+          id?: string
+          unit_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "learning_objectives_competency_id_fkey"
+            columns: ["competency_id"]
+            isOneToOne: false
+            referencedRelation: "competencies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "learning_objectives_unit_id_fkey"
+            columns: ["unit_id"]
+            isOneToOne: false
+            referencedRelation: "subject_units"
             referencedColumns: ["id"]
           },
         ]
@@ -323,6 +496,42 @@ export type Database = {
         }
         Relationships: []
       }
+      programs: {
+        Row: {
+          created_at: string
+          id: string
+          kind: string
+          map_complete: boolean
+          map_reviewed: boolean
+          name: string
+          rmdr_ref: string | null
+          stable_key: string
+          status: Database["public"]["Enums"]["editorial_status"]
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          kind: string
+          map_complete?: boolean
+          map_reviewed?: boolean
+          name: string
+          rmdr_ref?: string | null
+          stable_key: string
+          status?: Database["public"]["Enums"]["editorial_status"]
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          kind?: string
+          map_complete?: boolean
+          map_reviewed?: boolean
+          name?: string
+          rmdr_ref?: string | null
+          stable_key?: string
+          status?: Database["public"]["Enums"]["editorial_status"]
+        }
+        Relationships: []
+      }
       student_profiles: {
         Row: {
           birth_date: string | null
@@ -368,6 +577,153 @@ export type Database = {
           level?: Database["public"]["Enums"]["edu_level"]
           locale?: string
           owner_user_id?: string | null
+        }
+        Relationships: []
+      }
+      subject_prerequisites: {
+        Row: {
+          requires_subject_id: string
+          subject_id: string
+        }
+        Insert: {
+          requires_subject_id: string
+          subject_id: string
+        }
+        Update: {
+          requires_subject_id?: string
+          subject_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subject_prerequisites_requires_subject_id_fkey"
+            columns: ["requires_subject_id"]
+            isOneToOne: false
+            referencedRelation: "subjects"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "subject_prerequisites_subject_id_fkey"
+            columns: ["subject_id"]
+            isOneToOne: false
+            referencedRelation: "subjects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      subject_units: {
+        Row: {
+          id: string
+          name: string
+          position: number
+          subject_id: string
+        }
+        Insert: {
+          id?: string
+          name: string
+          position: number
+          subject_id: string
+        }
+        Update: {
+          id?: string
+          name?: string
+          position?: number
+          subject_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subject_units_subject_id_fkey"
+            columns: ["subject_id"]
+            isOneToOne: false
+            referencedRelation: "subjects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      subjects: {
+        Row: {
+          created_at: string
+          grade: string | null
+          id: string
+          level: Database["public"]["Enums"]["edu_level"]
+          name: string
+          package_id: string | null
+          program_id: string | null
+          source_id: string | null
+          stable_key: string
+          status: Database["public"]["Enums"]["editorial_status"]
+          version: number
+        }
+        Insert: {
+          created_at?: string
+          grade?: string | null
+          id?: string
+          level: Database["public"]["Enums"]["edu_level"]
+          name: string
+          package_id?: string | null
+          program_id?: string | null
+          source_id?: string | null
+          stable_key: string
+          status?: Database["public"]["Enums"]["editorial_status"]
+          version?: number
+        }
+        Update: {
+          created_at?: string
+          grade?: string | null
+          id?: string
+          level?: Database["public"]["Enums"]["edu_level"]
+          name?: string
+          package_id?: string | null
+          program_id?: string | null
+          source_id?: string | null
+          stable_key?: string
+          status?: Database["public"]["Enums"]["editorial_status"]
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subjects_package_id_fkey"
+            columns: ["package_id"]
+            isOneToOne: false
+            referencedRelation: "curriculum_packages"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "subjects_program_id_fkey"
+            columns: ["program_id"]
+            isOneToOne: false
+            referencedRelation: "programs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "subjects_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "content_sources"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      term_variants: {
+        Row: {
+          country: string
+          id: string
+          label: string
+          locale: string
+          term_key: string
+        }
+        Insert: {
+          country: string
+          id?: string
+          label: string
+          locale: string
+          term_key: string
+        }
+        Update: {
+          country?: string
+          id?: string
+          label?: string
+          locale?: string
+          term_key?: string
         }
         Relationships: []
       }
@@ -504,6 +860,12 @@ export type Database = {
     Enums: {
       account_type: "adult" | "guardian"
       app_role: "owner" | "employee" | "guardian" | "student"
+      editorial_status:
+        | "draft"
+        | "in_review"
+        | "approved"
+        | "published"
+        | "retired"
       edu_level: "primaria" | "secundaria" | "universidad"
       payment_status: "active" | "past_due" | "canceled" | "trial"
       study_program: "intensivo" | "intermedio" | "basico"
@@ -636,6 +998,13 @@ export const Constants = {
     Enums: {
       account_type: ["adult", "guardian"],
       app_role: ["owner", "employee", "guardian", "student"],
+      editorial_status: [
+        "draft",
+        "in_review",
+        "approved",
+        "published",
+        "retired",
+      ],
       edu_level: ["primaria", "secundaria", "universidad"],
       payment_status: ["active", "past_due", "canceled", "trial"],
       study_program: ["intensivo", "intermedio", "basico"],
