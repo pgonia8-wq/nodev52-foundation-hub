@@ -60,7 +60,7 @@ function Page() {
       ) : (
         <div className="mt-6">
           <StudentForm expect="adult" defaultCountry={country} submitLabel="Crear mi perfil" onSubmit={async (v) => {
-            const { error } = await supabase.rpc("create_self_student", { _name: v.name, _country: v.country, _locale: v.locale, _birth_year: v.birthYear, _level: v.level, _grade: v.grade });
+            const { error } = await supabase.rpc("create_self_student", { _name: v.name, _country: v.country, _locale: v.locale, _birth_date: v.birthDate, _level: v.level, _grade: v.grade });
             if (error) { toast.error(error.message); return; }
             navigate({ to: "/cuenta" });
           }} />

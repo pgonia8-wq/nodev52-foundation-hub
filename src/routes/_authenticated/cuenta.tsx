@@ -80,6 +80,7 @@ function Page() {
                 {e ? `Plan ${e.plan} · ${e.program} · hasta ${new Date(e.valid_until).toLocaleDateString()}` : "Sin suscripción activa"}
               </div>
               {s.is_minor && <p className="mt-3 text-xs text-muted-foreground">Recibirás informes educativos de este estudiante, no sus conversaciones privadas.</p>}
+              {isGuardian && d.rels.some((r) => r.student_id === s.id && !r.revoked_at) && <GuardianActions studentId={s.id} onDone={() => qc.invalidateQueries({ queryKey: ["account"] })} />}
             </div>
           );
         })}
@@ -91,7 +92,7 @@ function Page() {
             <StudentForm expect="minor" defaultCountry={(d.profile?.country ?? "MX") as never} submitLabel="Registrar estudiante"
               extra={<label className="flex items-start gap-2 text-sm"><input type="checkbox" required className="mt-1" />Declaro ser padre, madre o tutor legal y doy mi consentimiento ({CONSENT_VERSION}). Recibiré informes educativos, no las conversaciones privadas del estudiante.</label>}
               onSubmit={async (v) => {
-                const { error } = await supabase.rpc("create_minor_student", { _name: v.name, _country: v.country, _locale: v.locale, _birth_year: v.birthYear, _level: v.level, _grade: v.grade, _consent_version: CONSENT_VERSION });
+                const { error } = await supabase.rpc("create_minor_student", { _name: v.name, _country: v.country, _locale: v.locale, _birth_date: v.birthDate, _level: v.level, _grade: v.grade, _consent_version: CONSENT_VERSION });
                 if (error) { toast.error(error.message); return; }
                 toast.success("Estudiante registrado"); setAdding(false); qc.invalidateQueries({ queryKey: ["account"] });
               }} />
@@ -109,6 +110,30 @@ function Page() {
       </div>
 
       {isStaff && (<><h2 className="mt-8 flex items-center gap-2 text-lg font-semibold"><ShieldCheck className="h-5 w-5" /> Seguridad de administrador</h2><MfaCard /></>)}
+    </div>
+  );
+}
+
+function GuardianActions({ studentId, onDone }: { studentId: string; onDone: () => void }) {
+  const [email, setEmail] = useState("");
+  return (
+    <div className="mt-4 space-y-2 border-t pt-4">
+      <p className="text-xs text-muted-foreground">Máximo 2 tutores, con las mismas facultades. El segundo tutor necesita su propia cuenta de tutor.</p>
+      <form className="flex gap-2" onSubmit={async (e) => {
+        e.preventDefault();
+        const { error } = await supabase.rpc("add_co_guardian", { _student: studentId, _email: email, _consent_version: CONSENT_VERSION });
+        if (error) { toast.error(error.message); return; }
+        toast.success("Segundo tutor agregado"); setEmail(""); onDone();
+      }}>
+        <input required type="email" aria-label="Correo del segundo tutor" placeholder="Correo del segundo tutor" value={email} onChange={(e) => setEmail(e.target.value)} className="min-w-0 flex-1 rounded-2xl border bg-background px-3 py-2 text-sm" />
+        <button className="rounded-2xl bg-primary px-3 text-sm font-semibold text-primary-foreground">Agregar</button>
+      </form>
+      <button className="text-xs text-destructive underline" onClick={async () => {
+        if (!confirm("¿Dejar de ser tutor de este estudiante?")) return;
+        const { error } = await supabase.rpc("revoke_guardianship", { _student: studentId, _reason: "self" });
+        if (error) { toast.error(error.message); return; }
+        toast.success("Tutela revocada"); onDone();
+      }}>Revocar mi tutela</button>
     </div>
   );
 }

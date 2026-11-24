@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { COUNTRIES, ageFromBirthYear, classifyAge, localeForCountry, type CountryCode } from "@/lib/identity/rules";
+import { COUNTRIES, ageFromBirthDate, classifyAge, localeForCountry, type CountryCode } from "@/lib/identity/rules";
 
-export interface StudentInput { name: string; country: CountryCode; birthYear: number; level: "primaria" | "secundaria" | "universidad"; grade: string; locale: "es" | "pt-BR" }
+export interface StudentInput { name: string; country: CountryCode; birthDate: string; level: "primaria" | "secundaria" | "universidad"; grade: string; locale: "es" | "pt-BR" }
 
 const field = "mt-1 w-full rounded-2xl border bg-background px-4 py-3 outline-none focus:border-primary";
 
@@ -11,11 +11,11 @@ export function StudentForm({ expect, defaultCountry, onSubmit, submitLabel, ext
 }) {
   const [name, setName] = useState("");
   const [country, setCountry] = useState<CountryCode>(defaultCountry ?? "MX");
-  const [birthYear, setBirthYear] = useState<number | "">("");
+  const [birthDate, setBirthDate] = useState("");
   const [level, setLevel] = useState<StudentInput["level"]>("primaria");
   const [grade, setGrade] = useState("");
   const [busy, setBusy] = useState(false);
-  const age = typeof birthYear === "number" ? classifyAge(ageFromBirthYear(birthYear)) : null;
+  const age = birthDate ? classifyAge(ageFromBirthDate(birthDate)) : null;
   const ageError =
     age === "too_young" ? "La edad mínima es 5 años." :
     age === "too_old" ? "La edad máxima es 99 años." :
@@ -26,9 +26,9 @@ export function StudentForm({ expect, defaultCountry, onSubmit, submitLabel, ext
       className="space-y-3 rounded-3xl bg-card p-5 shadow-soft"
       onSubmit={async (e) => {
         e.preventDefault();
-        if (ageError || typeof birthYear !== "number") return;
+        if (ageError || !birthDate) return;
         setBusy(true);
-        try { await onSubmit({ name, country, birthYear, level, grade, locale: localeForCountry(country) }); } finally { setBusy(false); }
+        try { await onSubmit({ name, country, birthDate, level, grade, locale: localeForCountry(country) }); } finally { setBusy(false); }
       }}
     >
       <label className="block text-sm font-medium">Nombre del estudiante
@@ -40,8 +40,8 @@ export function StudentForm({ expect, defaultCountry, onSubmit, submitLabel, ext
             {COUNTRIES.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
           </select>
         </label>
-        <label className="block text-sm font-medium">Año de nacimiento
-          <input required type="number" inputMode="numeric" value={birthYear} onChange={(e) => setBirthYear(e.target.value ? Number(e.target.value) : "")} className={field} />
+        <label className="block text-sm font-medium">Fecha de nacimiento
+          <input required type="date" max={new Date().toISOString().slice(0, 10)} value={birthDate} onChange={(e) => setBirthDate(e.target.value)} className={field} />
         </label>
       </div>
       {ageError && <p className="text-sm text-destructive">{ageError}</p>}

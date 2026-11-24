@@ -15,6 +15,13 @@
       "when": 1795557146833,
       "tag": "0001_fase1_anexo_tutores",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795558311714,
+      "tag": "0002_fase1_dos_tutores_fecha_nacimiento",
+      "breakpoints": true
     }
   ]
 }

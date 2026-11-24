@@ -15,6 +15,12 @@ export type CountryCode = (typeof COUNTRIES)[number]["code"];
 export function ageFromBirthYear(birthYear: number, now = new Date()): number {
   return now.getFullYear() - birthYear;
 }
+export function ageFromBirthDate(birthDate: string, now = new Date()): number {
+  const [y, m, d] = birthDate.split("-").map(Number) as [number, number, number];
+  let age = now.getFullYear() - y;
+  if (now.getMonth() + 1 < m || (now.getMonth() + 1 === m && now.getDate() < d)) age--;
+  return age;
+}
 export function classifyAge(age: number): "too_young" | "minor" | "adult" | "too_old" {
   if (age < MIN_AGE) return "too_young";
   if (age > MAX_AGE) return "too_old";

@@ -229,6 +229,7 @@ export type Database = {
       }
       student_profiles: {
         Row: {
+          birth_date: string | null
           birth_year: number
           country: string
           created_at: string
@@ -243,6 +244,7 @@ export type Database = {
           owner_user_id: string | null
         }
         Insert: {
+          birth_date?: string | null
           birth_year: number
           country: string
           created_at?: string
@@ -257,6 +259,7 @@ export type Database = {
           owner_user_id?: string | null
         }
         Update: {
+          birth_date?: string | null
           birth_year?: number
           country?: string
           created_at?: string
@@ -298,7 +301,12 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      add_co_guardian: {
+        Args: { _consent_version: string; _email: string; _student: string }
+        Returns: undefined
+      }
       adult_age: { Args: never; Returns: number }
+      age_from_date: { Args: { _d: string }; Returns: number }
       audit: {
         Args: { _action: string; _reason?: string; _resource: string }
         Returns: undefined
@@ -316,29 +324,54 @@ export type Database = {
         }
         Returns: undefined
       }
-      create_minor_student: {
-        Args: {
-          _birth_year: number
-          _consent_version: string
-          _country: string
-          _grade: string
-          _level: Database["public"]["Enums"]["edu_level"]
-          _locale: string
-          _name: string
-        }
-        Returns: string
-      }
-      create_self_student: {
-        Args: {
-          _birth_year: number
-          _country: string
-          _grade: string
-          _level: Database["public"]["Enums"]["edu_level"]
-          _locale: string
-          _name: string
-        }
-        Returns: string
-      }
+      create_minor_student:
+        | {
+            Args: {
+              _birth_date: string
+              _consent_version: string
+              _country: string
+              _grade: string
+              _level: Database["public"]["Enums"]["edu_level"]
+              _locale: string
+              _name: string
+            }
+            Returns: string
+          }
+        | {
+            Args: {
+              _birth_year: number
+              _consent_version: string
+              _country: string
+              _grade: string
+              _level: Database["public"]["Enums"]["edu_level"]
+              _locale: string
+              _name: string
+            }
+            Returns: string
+          }
+      create_self_student:
+        | {
+            Args: {
+              _birth_date: string
+              _country: string
+              _grade: string
+              _level: Database["public"]["Enums"]["edu_level"]
+              _locale: string
+              _name: string
+            }
+            Returns: string
+          }
+        | {
+            Args: {
+              _birth_year: number
+              _country: string
+              _grade: string
+              _level: Database["public"]["Enums"]["edu_level"]
+              _locale: string
+              _name: string
+            }
+            Returns: string
+          }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -358,6 +391,7 @@ export type Database = {
         Args: { _reason: string; _student: string }
         Returns: undefined
       }
+      sync_majority: { Args: never; Returns: number }
     }
     Enums: {
       account_type: "adult" | "guardian"
