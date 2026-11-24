@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AulaRouteImport } from './routes/aula'
+import { Route as ClaseRouteImport } from './routes/clase'
+import { Route as EvaluacionRouteImport } from './routes/evaluacion'
+import { Route as InformeRouteImport } from './routes/informe'
+import { Route as MateriasRouteImport } from './routes/materias'
+import { Route as PanelRouteImport } from './routes/panel'
+import { Route as SincronizacionRouteImport } from './routes/sincronizacion'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AulaRoute = AulaRouteImport.update({
+  id: '/aula',
+  path: '/aula',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClaseRoute = ClaseRouteImport.update({
+  id: '/clase',
+  path: '/clase',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EvaluacionRoute = EvaluacionRouteImport.update({
+  id: '/evaluacion',
+  path: '/evaluacion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InformeRoute = InformeRouteImport.update({
+  id: '/informe',
+  path: '/informe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MateriasRoute = MateriasRouteImport.update({
+  id: '/materias',
+  path: '/materias',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PanelRoute = PanelRouteImport.update({
+  id: '/panel',
+  path: '/panel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SincronizacionRoute = SincronizacionRouteImport.update({
+  id: '/sincronizacion',
+  path: '/sincronizacion',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/aula': typeof AulaRoute
+  '/clase': typeof ClaseRoute
+  '/evaluacion': typeof EvaluacionRoute
+  '/informe': typeof InformeRoute
+  '/materias': typeof MateriasRoute
+  '/panel': typeof PanelRoute
+  '/sincronizacion': typeof SincronizacionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/aula': typeof AulaRoute
+  '/clase': typeof ClaseRoute
+  '/evaluacion': typeof EvaluacionRoute
+  '/informe': typeof InformeRoute
+  '/materias': typeof MateriasRoute
+  '/panel': typeof PanelRoute
+  '/sincronizacion': typeof SincronizacionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/aula': typeof AulaRoute
+  '/clase': typeof ClaseRoute
+  '/evaluacion': typeof EvaluacionRoute
+  '/informe': typeof InformeRoute
+  '/materias': typeof MateriasRoute
+  '/panel': typeof PanelRoute
+  '/sincronizacion': typeof SincronizacionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/aula'
+    | '/clase'
+    | '/evaluacion'
+    | '/informe'
+    | '/materias'
+    | '/panel'
+    | '/sincronizacion'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/aula'
+    | '/clase'
+    | '/evaluacion'
+    | '/informe'
+    | '/materias'
+    | '/panel'
+    | '/sincronizacion'
+  id:
+    | '__root__'
+    | '/'
+    | '/aula'
+    | '/clase'
+    | '/evaluacion'
+    | '/informe'
+    | '/materias'
+    | '/panel'
+    | '/sincronizacion'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AulaRoute: typeof AulaRoute
+  ClaseRoute: typeof ClaseRoute
+  EvaluacionRoute: typeof EvaluacionRoute
+  InformeRoute: typeof InformeRoute
+  MateriasRoute: typeof MateriasRoute
+  PanelRoute: typeof PanelRoute
+  SincronizacionRoute: typeof SincronizacionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/aula': {
+      id: '/aula'
+      path: '/aula'
+      fullPath: '/aula'
+      preLoaderRoute: typeof AulaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clase': {
+      id: '/clase'
+      path: '/clase'
+      fullPath: '/clase'
+      preLoaderRoute: typeof ClaseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/evaluacion': {
+      id: '/evaluacion'
+      path: '/evaluacion'
+      fullPath: '/evaluacion'
+      preLoaderRoute: typeof EvaluacionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/informe': {
+      id: '/informe'
+      path: '/informe'
+      fullPath: '/informe'
+      preLoaderRoute: typeof InformeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/materias': {
+      id: '/materias'
+      path: '/materias'
+      fullPath: '/materias'
+      preLoaderRoute: typeof MateriasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/panel': {
+      id: '/panel'
+      path: '/panel'
+      fullPath: '/panel'
+      preLoaderRoute: typeof PanelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sincronizacion': {
+      id: '/sincronizacion'
+      path: '/sincronizacion'
+      fullPath: '/sincronizacion'
+      preLoaderRoute: typeof SincronizacionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AulaRoute: AulaRoute,
+  ClaseRoute: ClaseRoute,
+  EvaluacionRoute: EvaluacionRoute,
+  InformeRoute: InformeRoute,
+  MateriasRoute: MateriasRoute,
+  PanelRoute: PanelRoute,
+  SincronizacionRoute: SincronizacionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

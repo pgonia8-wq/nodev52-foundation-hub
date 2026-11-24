@@ -1,7 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { AppShell } from "@/components/proto/AppShell";
 import {
   Bell, Menu, ArrowRight, Sparkles, Calculator, BookOpen, FlaskConical, Globe2,
-  Home, GraduationCap, LineChart, User, CloudCheck, Target,
+  Target,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -28,9 +29,8 @@ const subjects = [
 
 function Index() {
   return (
-    <div className="min-h-screen bg-background">
-      <div className="mx-auto max-w-md px-5 pb-32 pt-6">
-        <header className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
+    <AppShell>
+        <header className="mb-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
           <div className="flex min-w-0 items-center gap-3">
             <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-signal font-display text-sm font-bold text-primary-foreground">
               N
@@ -50,27 +50,24 @@ function Index() {
           </div>
         </header>
 
-        <div className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1 text-xs text-muted-foreground shadow-soft">
-          <CloudCheck className="h-3.5 w-3.5 text-success" /> Prototipo · datos de ejemplo
-        </div>
 
         <section className="mt-6 space-y-3">
-          <button className="flex w-full items-center gap-4 rounded-3xl bg-ocean p-5 text-left text-primary-foreground shadow-float transition-transform active:scale-[0.98]">
+          <Link to="/aula" className="flex w-full items-center gap-4 rounded-3xl bg-ocean p-5 text-left text-primary-foreground shadow-float transition-transform active:scale-[0.98]">
             <Sparkles className="h-7 w-7 shrink-0" />
             <div className="min-w-0 flex-1">
               <p className="font-display text-lg font-semibold">Continuar clase</p>
               <p className="text-sm opacity-90">Matemáticas · Fracciones equivalentes</p>
             </div>
             <ArrowRight className="h-5 w-5 shrink-0" />
-          </button>
-          <button className="flex w-full items-center gap-4 rounded-3xl bg-sunrise p-5 text-left text-primary-foreground shadow-float transition-transform active:scale-[0.98]">
+          </Link>
+          <Link to="/evaluacion" className="flex w-full items-center gap-4 rounded-3xl bg-sunrise p-5 text-left text-primary-foreground shadow-float transition-transform active:scale-[0.98]">
             <Target className="h-7 w-7 shrink-0" />
             <div className="min-w-0 flex-1">
               <p className="font-display text-lg font-semibold">Evaluación semanal</p>
               <p className="text-sm opacity-90">Comprueba lo que ya dominas</p>
             </div>
             <ArrowRight className="h-5 w-5 shrink-0" />
-          </button>
+          </Link>
         </section>
 
         <section className="mt-8">
@@ -104,25 +101,6 @@ function Index() {
             ))}
           </div>
         </section>
-      </div>
-
-      <nav className="fixed inset-x-0 bottom-4 z-10 mx-auto w-[calc(100%-2rem)] max-w-sm rounded-full bg-card/90 p-1.5 shadow-float backdrop-blur">
-        <ul className="grid grid-cols-4">
-          {[
-            { l: "Inicio", I: Home, on: true },
-            { l: "Aulas", I: GraduationCap },
-            { l: "Progreso", I: LineChart },
-            { l: "Perfil", I: User },
-          ].map(({ l, I, on }) => (
-            <li key={l}>
-              <button className={`flex w-full flex-col items-center gap-0.5 rounded-full py-2 text-[11px] font-medium ${on ? "bg-accent text-accent-foreground" : "text-muted-foreground"}`}>
-                <I className="h-5 w-5" />
-                {l}
-              </button>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </div>
+    </AppShell>
   );
 }

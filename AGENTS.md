@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## NODEV52 project rules
+- Monorepo: web React at root (`src/`), Flutter in `mobile/`, portable domain in `backend/`, shared versioned contracts in `contracts/v1`, docs/ADRs in `docs/` — one codebase, per-platform folders (owner decision, ADR-002).
+- Backend logic goes through ports/adapters with standard SQL so Lovable Cloud can be swapped later (ADR-001).
+- Phase 0 screens under `src/routes/{materias,aula,clase,evaluacion,informe,sincronizacion,panel}.tsx` are prototypes with example data only, built on `src/components/proto/AppShell.tsx`.
