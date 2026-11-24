@@ -46,11 +46,6 @@ function Page() {
   const isGuardian = d.roles.includes("guardian");
   const isStaff = d.roles.includes("owner") || d.roles.includes("employee");
 
-  async function revoke(studentId: string) {
-    if (!confirm("¿Revocar tu relación como tutor? Dejarás de ver a este estudiante.")) return;
-    const { error } = await supabase.rpc("revoke_guardianship", { _student: studentId, _reason: "revocado por el tutor" });
-    if (error) toast.error(error.message); else { toast.success("Relación revocada"); qc.invalidateQueries({ queryKey: ["account"] }); }
-  }
   async function togglePref(key: "product_updates", value: boolean) {
     const { error } = await supabase.from("notification_prefs").update({ [key]: value, updated_at: new Date().toISOString() }).eq("user_id", d.profile!.id);
     if (error) toast.error(error.message); else qc.invalidateQueries({ queryKey: ["account"] });
@@ -71,7 +66,6 @@ function Page() {
         {d.students.length === 0 && <p className="rounded-3xl bg-card p-5 text-sm text-muted-foreground shadow-soft">Aún no hay estudiantes registrados.</p>}
         {d.students.map((s) => {
           const e = ent.data?.find((x) => x.student_id === s.id && x.active);
-          const rel = d.rels.find((r) => r.student_id === s.id && !r.revoked_at);
           return (
             <div key={s.id} className="rounded-3xl bg-card p-5 shadow-soft">
               <div className="flex items-start justify-between gap-3">
@@ -85,7 +79,7 @@ function Page() {
                 <BadgeCheck className={`h-4 w-4 ${e ? "text-success" : "text-muted-foreground"}`} />
                 {e ? `Plan ${e.plan} · ${e.program} · hasta ${new Date(e.valid_until).toLocaleDateString()}` : "Sin suscripción activa"}
               </div>
-              {rel && <button onClick={() => revoke(s.id)} className="mt-3 text-xs text-destructive">Revocar mi relación de tutor</button>}
+              {s.is_minor && <p className="mt-3 text-xs text-muted-foreground">Recibirás informes educativos de este estudiante, no sus conversaciones privadas.</p>}
             </div>
           );
         })}
