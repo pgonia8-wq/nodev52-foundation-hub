@@ -173,6 +173,102 @@ export type Database = {
           },
         ]
       }
+      legal_acceptances: {
+        Row: {
+          accepted: boolean
+          country: string
+          created_at: string
+          document_id: string
+          holder: string
+          id: string
+          purpose: string
+          student_id: string | null
+          user_id: string
+        }
+        Insert: {
+          accepted: boolean
+          country: string
+          created_at?: string
+          document_id: string
+          holder: string
+          id?: string
+          purpose: string
+          student_id?: string | null
+          user_id: string
+        }
+        Update: {
+          accepted?: boolean
+          country?: string
+          created_at?: string
+          document_id?: string
+          holder?: string
+          id?: string
+          purpose?: string
+          student_id?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "legal_acceptances_document_id_fkey"
+            columns: ["document_id"]
+            isOneToOne: false
+            referencedRelation: "legal_documents"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "legal_acceptances_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "student_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      legal_documents: {
+        Row: {
+          acceptance_type: string
+          audience: string
+          body: string | null
+          country: string
+          created_at: string
+          effective_from: string | null
+          id: string
+          kind: string
+          locale: string
+          required: boolean
+          status: string
+          version: string
+        }
+        Insert: {
+          acceptance_type: string
+          audience?: string
+          body?: string | null
+          country: string
+          created_at?: string
+          effective_from?: string | null
+          id?: string
+          kind: string
+          locale: string
+          required?: boolean
+          status?: string
+          version: string
+        }
+        Update: {
+          acceptance_type?: string
+          audience?: string
+          body?: string | null
+          country?: string
+          created_at?: string
+          effective_from?: string | null
+          id?: string
+          kind?: string
+          locale?: string
+          required?: boolean
+          status?: string
+          version?: string
+        }
+        Relationships: []
+      }
       notification_prefs: {
         Row: {
           product_updates: boolean
@@ -386,6 +482,18 @@ export type Database = {
       is_active_guardian: {
         Args: { _student: string; _user: string }
         Returns: boolean
+      }
+      legal_readiness: {
+        Args: { _country: string }
+        Returns: {
+          kind: string
+          locale: string
+          missing: boolean
+        }[]
+      }
+      record_legal_decision: {
+        Args: { _accepted: boolean; _document: string; _student?: string }
+        Returns: undefined
       }
       revoke_guardianship: {
         Args: { _reason: string; _student: string }

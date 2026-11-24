@@ -22,6 +22,13 @@
       "when": 1795558311714,
       "tag": "0002_fase1_dos_tutores_fecha_nacimiento",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795559244923,
+      "tag": "0003_modulo_legal_multipais",
+      "breakpoints": true
     }
   ]
 }
