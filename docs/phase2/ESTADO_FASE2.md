@@ -66,3 +66,4 @@ Fuente: `docs/foundation/08_MAPA_UNIVERSITARIO_PROFESORES_IA.md` (registrada com
 ## Corrección del propietario (25-nov-2026)
 - La cifra 15/385/425 fue un desvío y deja de ser un candado. El catálogo base son las 163 materias de la biblioteca (30 primaria, 36 secundaria, 77 universidad, 20 especialización).
 - El catálogo queda abierto: se pueden añadir materias en cualquier momento con código único (`backend/curriculum/catalog.ts`). Las referencias anteriores a 385/334 en esta página son históricas.
+- Fusión aplicada en la base de datos: 163 nuevas + 251 anteriores no repetidas activas; 134 repetidas retiradas con historial. Detalle: `docs/phase2/FUSION_CATALOGO.md`.
