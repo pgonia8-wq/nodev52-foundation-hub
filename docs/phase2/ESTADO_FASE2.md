@@ -52,3 +52,13 @@ Fuente: `docs/foundation/08_MAPA_UNIVERSITARIO_PROFESORES_IA.md` (registrada com
 - La preparación repetida devuelve `unchanged`; cambios del mismo borrador se rechazan en lugar de sobrescribirlo. No confundir esta comprobación de archivos con una importación repetida en la base de datos.
 - Evidencia y comandos: `docs/phase2/RECEPCION_DOCUMENTO_ACADEMICO.md`.
 - **G2 sigue abierta:** recibir un archivo parcial no cumple los criterios de cobertura, revisión, publicación ni aceptación final de la fase.
+
+## Biblioteca pedagógica complementaria (25-nov-2026)
+- Directiva del propietario conservada en `docs/foundation/10_DIRECTIVA_BIBLIOTECA_PEDAGOGICA.md`: referencias nacionales orientativas, diagnóstico individual y calidad del aprendizaje; no programa institucional obligatorio.
+- Seis originales Word/Excel íntegros y versionados en `docs/academic-library/sources/`; biblioteca portable de diez documentos reconstruible por `scripts/prepare_reference_library.py`, con extracción estructurada y SHA-256. La extracción supera 10 MB y se genera en el directorio temporal del sistema; no es durable, pero se reconstruye desde los originales versionados y al ejecutar las pruebas.
+- Conservadas 163 referencias (30 Primaria, 36 Secundaria, 77 Universidad, 20 Especializaciones), 332 resultados, 271 dependencias y 17 fuentes. Son 259 relaciones de tipo documental «OBLIGATORIO» más 12 paralelas; ninguna se transforma en requisito de acceso/avance.
+- Consulta portable por código documental y país, contexto individual y política pedagógica en `backend/curriculum/reference-library.ts`; sin equivalencias automáticas, nivel inferido por país/grado, umbrales documentales ni activación de contratos originales.
+- Mapa canónico 15/385/425 intacto. Repetición `unchanged`; 32 pruebas aprobadas. Las referencias cruzadas examinadas se resuelven; exactitud, vigencia y licencias no se dan por verificadas.
+- La biblioteca no limita los contenidos enseñables. Los pendientes de cobertura anteriores describen preparación/revisión del catálogo, no un programa obligatorio para cada alumno.
+- Integración durante clases aún no realizada: pertenece al orquestador de profesores IA y requiere revisión, selección trazable y pruebas de calidad; no se afirma uso en vivo ni se cierra G2.
+- Evidencias, comandos y límites: `docs/phase2/BIBLIOTECA_REFERENCIAS_PEDAGOGICAS.md`.

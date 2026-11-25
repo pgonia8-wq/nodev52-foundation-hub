@@ -19,6 +19,9 @@
 - [ ] Puntos §8 del anexo — bloqueados: decisión del propietario
 
 # Roadmap — Fase 2 (documento académico recibido)
+- [x] Conservar los seis archivos complementarios como biblioteca estructurada, sin reemplazar el mapa aprobado.
+- [x] Incorporar la directiva pedagógica y probar contexto nacional sin nivel automático ni requisitos institucionales impuestos.
+- [x] Verificar conservación, referencias cruzadas e idempotencia; documentar límites de la biblioteca y conexión futura al profesor IA (32 pruebas aprobadas).
 - [x] Conservar el documento del propietario y comprobarlo contra el mapa aprobado.
 - [x] Preparar fichas, contratos y referencias nacionales como borradores portables, sin publicación ni alteración del catálogo vigente.
 - [x] Probar integridad, referencias, estados y repetición de la preparación; actualizar la matriz de Fase 2 (20 pruebas aprobadas).
