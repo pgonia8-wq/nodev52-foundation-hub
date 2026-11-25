@@ -45,3 +45,4 @@ use the editor.
 - Commercial tariffs are versioned rows in `commercial_tariffs` (published rows immutable, changes logged in `tariff_changes`) read via `tariff_current`; clients never hard-code prices, and accepted prices live immutably in `subscription_contracts` written only by a verified payment adapter.
 - Student tasks/history are Local First: encrypted on-device (web AES-GCM+PBKDF2 in IndexedDB, Flutter AES-GCM with Keychain/Keystore key), never stored in Cloud.
 - AI teachers call the model only through a provider port with a Lovable AI Gateway adapter (server-side); keeps the provider swappable per ADR-001.
+- AI-teacher access is decided only by the `ai_session` SQL orchestrator (enrollment, level, active subscription or staff test mode); conversation text stays encrypted on device and the server logs only metadata and safety signals.

@@ -66,3 +66,10 @@
 - [ ] Límites internos de uso/costo sin cobrar IA adicional.
 - [ ] Filtros de seguridad y escalamiento — requiere políticas aprobadas.
 - [ ] Pruebas G4 (aislamiento, adversariales, sustitución, timeout, secretos, memoria, carga) y aprobación.
+
+## Fase 4 — Profesores IA
+- [x] Orquestador, puerto/adaptador Lovable AI, aula cifrada local, señales y revisión humana
+- [ ] Política maestra de seguridad (borrador listo, espera aprobación)
+- [ ] Límites de uso/costo (valores pendientes del propietario)
+- [ ] Memoria pedagógica/progreso, streaming, cancelación, adaptador OpenAI, carga, Flutter
+- [ ] Aprobación G4

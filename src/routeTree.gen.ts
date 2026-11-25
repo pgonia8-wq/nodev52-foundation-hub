@@ -22,6 +22,8 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SincronizacionRouteImport } from './routes/sincronizacion'
 import { Route as AuthenticatedAcademiaRouteImport } from './routes/_authenticated/academia'
 import { Route as AuthenticatedAlcanceMateriasRouteImport } from './routes/_authenticated/alcance-materias'
+import { Route as AuthenticatedAlertasRouteImport } from './routes/_authenticated/alertas'
+import { Route as AuthenticatedAulaIaRouteImport } from './routes/_authenticated/aula-ia'
 import { Route as AuthenticatedCuentaRouteImport } from './routes/_authenticated/cuenta'
 import { Route as AuthenticatedEstudioRouteImport } from './routes/_authenticated/estudio'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
@@ -92,6 +94,16 @@ const AuthenticatedAlcanceMateriasRoute =
     path: '/alcance-materias',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
+const AuthenticatedAlertasRoute = AuthenticatedAlertasRouteImport.update({
+  id: '/alertas',
+  path: '/alertas',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedAulaIaRoute = AuthenticatedAulaIaRouteImport.update({
+  id: '/aula-ia',
+  path: '/aula-ia',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 const AuthenticatedCuentaRoute = AuthenticatedCuentaRouteImport.update({
   id: '/cuenta',
   path: '/cuenta',
@@ -126,6 +138,8 @@ export interface FileRoutesByFullPath {
   '/sincronizacion': typeof SincronizacionRoute
   '/academia': typeof AuthenticatedAcademiaRoute
   '/alcance-materias': typeof AuthenticatedAlcanceMateriasRoute
+  '/alertas': typeof AuthenticatedAlertasRoute
+  '/aula-ia': typeof AuthenticatedAulaIaRoute
   '/cuenta': typeof AuthenticatedCuentaRoute
   '/estudio': typeof AuthenticatedEstudioRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
@@ -144,6 +158,8 @@ export interface FileRoutesByTo {
   '/sincronizacion': typeof SincronizacionRoute
   '/academia': typeof AuthenticatedAcademiaRoute
   '/alcance-materias': typeof AuthenticatedAlcanceMateriasRoute
+  '/alertas': typeof AuthenticatedAlertasRoute
+  '/aula-ia': typeof AuthenticatedAulaIaRoute
   '/cuenta': typeof AuthenticatedCuentaRoute
   '/estudio': typeof AuthenticatedEstudioRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
@@ -164,6 +180,8 @@ export interface FileRoutesById {
   '/sincronizacion': typeof SincronizacionRoute
   '/_authenticated/academia': typeof AuthenticatedAcademiaRoute
   '/_authenticated/alcance-materias': typeof AuthenticatedAlcanceMateriasRoute
+  '/_authenticated/alertas': typeof AuthenticatedAlertasRoute
+  '/_authenticated/aula-ia': typeof AuthenticatedAulaIaRoute
   '/_authenticated/cuenta': typeof AuthenticatedCuentaRoute
   '/_authenticated/estudio': typeof AuthenticatedEstudioRoute
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
@@ -184,6 +202,8 @@ export interface FileRouteTypes {
     | '/sincronizacion'
     | '/academia'
     | '/alcance-materias'
+    | '/alertas'
+    | '/aula-ia'
     | '/cuenta'
     | '/estudio'
     | '/onboarding'
@@ -202,6 +222,8 @@ export interface FileRouteTypes {
     | '/sincronizacion'
     | '/academia'
     | '/alcance-materias'
+    | '/alertas'
+    | '/aula-ia'
     | '/cuenta'
     | '/estudio'
     | '/onboarding'
@@ -221,6 +243,8 @@ export interface FileRouteTypes {
     | '/sincronizacion'
     | '/_authenticated/academia'
     | '/_authenticated/alcance-materias'
+    | '/_authenticated/alertas'
+    | '/_authenticated/aula-ia'
     | '/_authenticated/cuenta'
     | '/_authenticated/estudio'
     | '/_authenticated/onboarding'
@@ -334,6 +358,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAlcanceMateriasRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/alertas': {
+      id: '/_authenticated/alertas'
+      path: '/alertas'
+      fullPath: '/alertas'
+      preLoaderRoute: typeof AuthenticatedAlertasRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/aula-ia': {
+      id: '/_authenticated/aula-ia'
+      path: '/aula-ia'
+      fullPath: '/aula-ia'
+      preLoaderRoute: typeof AuthenticatedAulaIaRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/cuenta': {
       id: '/_authenticated/cuenta'
       path: '/cuenta'
@@ -368,6 +406,8 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteChildren {
   AuthenticatedAcademiaRoute: typeof AuthenticatedAcademiaRoute
   AuthenticatedAlcanceMateriasRoute: typeof AuthenticatedAlcanceMateriasRoute
+  AuthenticatedAlertasRoute: typeof AuthenticatedAlertasRoute
+  AuthenticatedAulaIaRoute: typeof AuthenticatedAulaIaRoute
   AuthenticatedCuentaRoute: typeof AuthenticatedCuentaRoute
   AuthenticatedEstudioRoute: typeof AuthenticatedEstudioRoute
   AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
@@ -377,6 +417,8 @@ interface AuthenticatedRouteChildren {
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedAcademiaRoute: AuthenticatedAcademiaRoute,
   AuthenticatedAlcanceMateriasRoute: AuthenticatedAlcanceMateriasRoute,
+  AuthenticatedAlertasRoute: AuthenticatedAlertasRoute,
+  AuthenticatedAulaIaRoute: AuthenticatedAulaIaRoute,
   AuthenticatedCuentaRoute: AuthenticatedCuentaRoute,
   AuthenticatedEstudioRoute: AuthenticatedEstudioRoute,
   AuthenticatedOnboardingRoute: AuthenticatedOnboardingRoute,

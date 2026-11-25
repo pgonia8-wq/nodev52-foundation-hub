@@ -14,6 +14,120 @@ export type Database = {
   }
   public: {
     Tables: {
+      ai_classrooms: {
+        Row: {
+          created_at: string
+          id: string
+          student_id: string
+          subject_stable_key: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          student_id: string
+          subject_stable_key: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          student_id?: string
+          subject_stable_key?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_classrooms_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "student_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ai_request_log: {
+        Row: {
+          created_at: string
+          error_code: string | null
+          id: string
+          input_tokens: number | null
+          latency_ms: number | null
+          model: string
+          output_tokens: number | null
+          provider: string
+          run_id: string | null
+          session_id: string
+          status: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          error_code?: string | null
+          id?: string
+          input_tokens?: number | null
+          latency_ms?: number | null
+          model: string
+          output_tokens?: number | null
+          provider: string
+          run_id?: string | null
+          session_id: string
+          status: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          error_code?: string | null
+          id?: string
+          input_tokens?: number | null
+          latency_ms?: number | null
+          model?: string
+          output_tokens?: number | null
+          provider?: string
+          run_id?: string | null
+          session_id?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_request_log_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "ai_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ai_sessions: {
+        Row: {
+          access_mode: string
+          classroom_id: string
+          created_at: string
+          id: string
+          opened_by: string
+        }
+        Insert: {
+          access_mode: string
+          classroom_id: string
+          created_at?: string
+          id?: string
+          opened_by: string
+        }
+        Update: {
+          access_mode?: string
+          classroom_id?: string
+          created_at?: string
+          id?: string
+          opened_by?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_sessions_classroom_id_fkey"
+            columns: ["classroom_id"]
+            isOneToOne: false
+            referencedRelation: "ai_classrooms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       audit_events: {
         Row: {
           action: string
@@ -618,6 +732,102 @@ export type Database = {
           status?: Database["public"]["Enums"]["editorial_status"]
         }
         Relationships: []
+      }
+      safety_signal_events: {
+        Row: {
+          actor: string
+          created_at: string
+          from_stage: string
+          id: string
+          note: string
+          signal_id: string
+          to_stage: string
+        }
+        Insert: {
+          actor: string
+          created_at?: string
+          from_stage: string
+          id?: string
+          note: string
+          signal_id: string
+          to_stage: string
+        }
+        Update: {
+          actor?: string
+          created_at?: string
+          from_stage?: string
+          id?: string
+          note?: string
+          signal_id?: string
+          to_stage?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "safety_signal_events_signal_id_fkey"
+            columns: ["signal_id"]
+            isOneToOne: false
+            referencedRelation: "safety_signals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      safety_signals: {
+        Row: {
+          ai_analysis: string
+          classroom_id: string
+          created_at: string
+          evidence_excerpt: string | null
+          id: string
+          kind: string
+          request_id: string | null
+          session_id: string
+          stage: string
+        }
+        Insert: {
+          ai_analysis: string
+          classroom_id: string
+          created_at?: string
+          evidence_excerpt?: string | null
+          id?: string
+          kind: string
+          request_id?: string | null
+          session_id: string
+          stage?: string
+        }
+        Update: {
+          ai_analysis?: string
+          classroom_id?: string
+          created_at?: string
+          evidence_excerpt?: string | null
+          id?: string
+          kind?: string
+          request_id?: string | null
+          session_id?: string
+          stage?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "safety_signals_classroom_id_fkey"
+            columns: ["classroom_id"]
+            isOneToOne: false
+            referencedRelation: "ai_classrooms"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "safety_signals_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "ai_request_log"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "safety_signals_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "ai_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       student_profiles: {
         Row: {
@@ -1243,6 +1453,10 @@ export type Database = {
       }
       adult_age: { Args: never; Returns: number }
       age_from_date: { Args: { _d: string }; Returns: number }
+      ai_session: {
+        Args: { _session?: string; _student: string; _subject: string }
+        Returns: Json
+      }
       audit: {
         Args: { _action: string; _reason?: string; _resource: string }
         Returns: undefined
@@ -1338,6 +1552,10 @@ export type Database = {
       require_academic_editor: { Args: never; Returns: undefined }
       revoke_guardianship: {
         Args: { _reason: string; _student: string }
+        Returns: undefined
+      }
+      safety_review: {
+        Args: { _id: string; _note: string; _stage: string }
         Returns: undefined
       }
       select_student_subject: {
