@@ -42,3 +42,5 @@ use the editor.
 - Subject selections use an enrollment port and an authenticated, level-checked database adapter, separate from payment entitlements, so choosing a subject never grants paid AI access.
 - Editorial writes use guarded SQL RPCs requiring a protected staff role and aal2; immutable published subjects are revised by copying dependent academic records into a new draft version, preserving stable-key selections and audit history.
 - Study-program choices and weekly workload calculations live in provider-free contracts and backend/clients modules, separate from subscriptions and entitlements, so planning a rhythm cannot grant paid access.
+- Commercial tariffs are versioned rows in `commercial_tariffs` (published rows immutable, changes logged in `tariff_changes`) read via `tariff_current`; clients never hard-code prices, and accepted prices live immutably in `subscription_contracts` written only by a verified payment adapter.
+- Student tasks/history are Local First: encrypted on-device (web AES-GCM+PBKDF2 in IndexedDB, Flutter AES-GCM with Keychain/Keystore key), never stored in Cloud.

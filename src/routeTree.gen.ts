@@ -23,7 +23,9 @@ import { Route as SincronizacionRouteImport } from './routes/sincronizacion'
 import { Route as AuthenticatedAcademiaRouteImport } from './routes/_authenticated/academia'
 import { Route as AuthenticatedAlcanceMateriasRouteImport } from './routes/_authenticated/alcance-materias'
 import { Route as AuthenticatedCuentaRouteImport } from './routes/_authenticated/cuenta'
+import { Route as AuthenticatedEstudioRouteImport } from './routes/_authenticated/estudio'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
+import { Route as AuthenticatedTarifasRouteImport } from './routes/_authenticated/tarifas'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -95,9 +97,19 @@ const AuthenticatedCuentaRoute = AuthenticatedCuentaRouteImport.update({
   path: '/cuenta',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedEstudioRoute = AuthenticatedEstudioRouteImport.update({
+  id: '/estudio',
+  path: '/estudio',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 const AuthenticatedOnboardingRoute = AuthenticatedOnboardingRouteImport.update({
   id: '/onboarding',
   path: '/onboarding',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedTarifasRoute = AuthenticatedTarifasRouteImport.update({
+  id: '/tarifas',
+  path: '/tarifas',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
 
@@ -115,7 +127,9 @@ export interface FileRoutesByFullPath {
   '/academia': typeof AuthenticatedAcademiaRoute
   '/alcance-materias': typeof AuthenticatedAlcanceMateriasRoute
   '/cuenta': typeof AuthenticatedCuentaRoute
+  '/estudio': typeof AuthenticatedEstudioRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
+  '/tarifas': typeof AuthenticatedTarifasRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -131,7 +145,9 @@ export interface FileRoutesByTo {
   '/academia': typeof AuthenticatedAcademiaRoute
   '/alcance-materias': typeof AuthenticatedAlcanceMateriasRoute
   '/cuenta': typeof AuthenticatedCuentaRoute
+  '/estudio': typeof AuthenticatedEstudioRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
+  '/tarifas': typeof AuthenticatedTarifasRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -149,7 +165,9 @@ export interface FileRoutesById {
   '/_authenticated/academia': typeof AuthenticatedAcademiaRoute
   '/_authenticated/alcance-materias': typeof AuthenticatedAlcanceMateriasRoute
   '/_authenticated/cuenta': typeof AuthenticatedCuentaRoute
+  '/_authenticated/estudio': typeof AuthenticatedEstudioRoute
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
+  '/_authenticated/tarifas': typeof AuthenticatedTarifasRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -167,7 +185,9 @@ export interface FileRouteTypes {
     | '/academia'
     | '/alcance-materias'
     | '/cuenta'
+    | '/estudio'
     | '/onboarding'
+    | '/tarifas'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -183,7 +203,9 @@ export interface FileRouteTypes {
     | '/academia'
     | '/alcance-materias'
     | '/cuenta'
+    | '/estudio'
     | '/onboarding'
+    | '/tarifas'
   id:
     | '__root__'
     | '/'
@@ -200,7 +222,9 @@ export interface FileRouteTypes {
     | '/_authenticated/academia'
     | '/_authenticated/alcance-materias'
     | '/_authenticated/cuenta'
+    | '/_authenticated/estudio'
     | '/_authenticated/onboarding'
+    | '/_authenticated/tarifas'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -317,11 +341,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCuentaRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/estudio': {
+      id: '/_authenticated/estudio'
+      path: '/estudio'
+      fullPath: '/estudio'
+      preLoaderRoute: typeof AuthenticatedEstudioRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/onboarding': {
       id: '/_authenticated/onboarding'
       path: '/onboarding'
       fullPath: '/onboarding'
       preLoaderRoute: typeof AuthenticatedOnboardingRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/tarifas': {
+      id: '/_authenticated/tarifas'
+      path: '/tarifas'
+      fullPath: '/tarifas'
+      preLoaderRoute: typeof AuthenticatedTarifasRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
   }
@@ -331,14 +369,18 @@ interface AuthenticatedRouteChildren {
   AuthenticatedAcademiaRoute: typeof AuthenticatedAcademiaRoute
   AuthenticatedAlcanceMateriasRoute: typeof AuthenticatedAlcanceMateriasRoute
   AuthenticatedCuentaRoute: typeof AuthenticatedCuentaRoute
+  AuthenticatedEstudioRoute: typeof AuthenticatedEstudioRoute
   AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
+  AuthenticatedTarifasRoute: typeof AuthenticatedTarifasRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedAcademiaRoute: AuthenticatedAcademiaRoute,
   AuthenticatedAlcanceMateriasRoute: AuthenticatedAlcanceMateriasRoute,
   AuthenticatedCuentaRoute: AuthenticatedCuentaRoute,
+  AuthenticatedEstudioRoute: AuthenticatedEstudioRoute,
   AuthenticatedOnboardingRoute: AuthenticatedOnboardingRoute,
+  AuthenticatedTarifasRoute: AuthenticatedTarifasRoute,
 }
 
 const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(

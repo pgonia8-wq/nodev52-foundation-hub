@@ -1,11 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { Home, GraduationCap, LineChart, RefreshCw, ArrowLeft } from "lucide-react";
+import { Home, GraduationCap, BookOpenCheck, RefreshCw, ArrowLeft } from "lucide-react";
 
 const nav = [
   { to: "/", l: "Inicio", I: Home },
   { to: "/materias", l: "Aulas", I: GraduationCap },
-  { to: "/informe", l: "Progreso", I: LineChart },
+  { to: "/estudio", l: "Estudio", I: BookOpenCheck },
   { to: "/sincronizacion", l: "Sincronía", I: RefreshCw },
 ] as const;
 
@@ -28,7 +28,7 @@ export function AppShell({ title, back, children, prototype = true, locale = "es
         </p>}
         {children}
       </div>
-      <nav className="fixed inset-x-0 bottom-4 z-10 mx-auto w-[calc(100%-2rem)] max-w-sm rounded-full bg-card/90 p-1.5 shadow-float backdrop-blur">
+      <nav aria-label="Navegación principal" className="fixed inset-x-0 bottom-4 z-10 mx-auto w-[calc(100%-2rem)] max-w-sm rounded-full bg-card/90 p-1.5 shadow-float backdrop-blur">
         <ul className="grid grid-cols-4">
           {nav.map(({ to, l, I }) => (
             <li key={to}>
@@ -39,7 +39,7 @@ export function AppShell({ title, back, children, prototype = true, locale = "es
                 activeProps={{ className: "bg-accent text-accent-foreground" }}
               >
                 <I className="h-5 w-5" />
-                {locale === "pt-BR" ? ({ Inicio: "Início", Aulas: "Aulas", Progreso: "Progresso", Sincronía: "Sincronia" }[l]) : l}
+                {locale === "pt-BR" ? (({ Inicio: "Início", Aulas: "Aulas", Estudio: "Estudo", Sincronía: "Sincronia" } as Record<string,string>)[l]) : l}
               </Link>
             </li>
           ))}

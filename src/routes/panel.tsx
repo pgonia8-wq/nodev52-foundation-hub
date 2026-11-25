@@ -30,6 +30,7 @@ function Page() {
             <div key={l} className="rounded-3xl bg-card p-5 shadow-soft">
               <div className="grid h-11 w-11 place-items-center rounded-2xl bg-accent text-accent-foreground"><I className="h-5 w-5" /></div>
               <p className="mt-4 font-semibold">{l}</p>
+              {l === "Suscripciones" && <Link to="/tarifas" className="mt-3 inline-block text-sm font-semibold text-primary">Gestión de tarifas</Link>}
               {l === "Academia" && <Link to="/academia" className="mt-3 inline-block text-sm font-semibold text-primary">Revisión editorial</Link>}
             </div>
           ))}

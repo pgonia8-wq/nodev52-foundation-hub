@@ -51,6 +51,7 @@ function Index() {
         </header>
 
 
+        <Link to="/estudio" className="mb-4 flex items-center justify-between rounded-3xl bg-card p-5 font-semibold shadow-soft">Abrir mi estudio real <ArrowRight className="h-5 w-5" /></Link>
         <section className="mt-6 space-y-3">
           <Link to="/aula" className="flex w-full items-center gap-4 rounded-3xl bg-ocean p-5 text-left text-primary-foreground shadow-float transition-transform active:scale-[0.98]">
             <Sparkles className="h-7 w-7 shrink-0" />

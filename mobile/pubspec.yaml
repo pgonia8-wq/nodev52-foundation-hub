@@ -1,12 +1,17 @@
 name: nodev52
 description: NODEV52 — apoyo educativo extracurricular con IA.
 publish_to: none
-version: 0.1.0+1
+version: 0.3.0+3
 environment:
   sdk: ">=3.4.0 <4.0.0"
 dependencies:
   flutter:
     sdk: flutter
+  supabase_flutter: ^2.8.0
+  flutter_secure_storage: ^9.2.2
+  cryptography: ^2.7.0
+  connectivity_plus: ^6.1.0
+  path_provider: ^2.1.4
 dev_dependencies:
   flutter_test:
     sdk: flutter
