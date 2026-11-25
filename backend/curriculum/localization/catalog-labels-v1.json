@@ -1,0 +1,2756 @@
+[
+  {
+    "key": "ESP-CIB-101",
+    "es": "Fundamentos de Seguridad de la Información y Criptografía Aplicada",
+    "pt": "Fundamentos de Segurança da Informação e Criptografia Aplicada",
+    "level": "universidad"
+  },
+  {
+    "key": "ESP-CIB-201",
+    "es": "Seguridad en Redes, Nube y Desarrollo Seguro (DevSecOps)",
+    "pt": "Segurança em Redes, Nuvem e Desenvolvimento Seguro (DevSecOps)",
+    "level": "universidad"
+  },
+  {
+    "key": "ESP-CIB-301",
+    "es": "Gestión de Vulnerabilidades, Respuesta a Incidentes y Forense Digital",
+    "pt": "Gestão de Vulnerabilidades, Resposta a Incidentes e Forense Digital",
+    "level": "universidad"
+  },
+  {
+    "key": "ESP-CIB-401",
+    "es": "Gobernanza, Riesgos, Cumplimiento (GRC) y Auditoría ISO 27001",
+    "pt": "Governança, Riscos, Conformidade (GRC) e Auditoria ISO 27001",
+    "level": "universidad"
+  },
+  {
+    "key": "ESP-FIN-101",
+    "es": "Ecosistema Fintech, Banca Digital y Sistemas de Pago",
+    "pt": "Ecossistema Fintech, Serviços Bancários Digitais e Sistemas de Pagamento",
+    "level": "universidad"
+  },
+  {
+    "key": "ESP-FIN-201",
+    "es": "Finanzas Cuantitativas, Riesgo Crediticio y Scoring Alternativo",
+    "pt": "Finanças Quantitativas, Risco de Crédito e Pontuação Alternativa de Crédito",
+    "level": "universidad"
+  },
+  {
+    "key": "ESP-FIN-301",
+    "es": "Blockchain, Activos Digitales y Tokenización Financiera",
+    "pt": "Blockchain, Ativos Digitais e Tokenização Financeira",
+    "level": "universidad"
+  },
+  {
+    "key": "ESP-FIN-401",
+    "es": "Regulación Financiera (RegTech), Valoración Fintech y Proyecto Aplicado",
+    "pt": "Regulação Financeira (RegTech), Avaliação de Fintechs e Projeto Aplicado",
+    "level": "universidad"
+  },
+  {
+    "key": "ESP-IAC-101",
+    "es": "Fundamentos Matemáticos y Programación Científica para IA",
+    "pt": "Fundamentos Matemáticos e Programação Científica para IA",
+    "level": "universidad"
+  },
+  {
+    "key": "ESP-IAC-201",
+    "es": "Aprendizaje Automático Supervisado y No Supervisado (Machine Learning)",
+    "pt": "Aprendizado de Máquina Supervisionado e Não Supervisionado (Machine Learning)",
+    "level": "universidad"
+  },
+  {
+    "key": "ESP-IAC-301",
+    "es": "Aprendizaje Profundo (Deep Learning), NLP e IA Generativa",
+    "pt": "Aprendizado Profundo (Deep Learning), PLN e IA Generativa",
+    "level": "universidad"
+  },
+  {
+    "key": "ESP-IAC-401",
+    "es": "MLOps, Gobernanza de IA, Ética y Proyecto Aplicado de Datos",
+    "pt": "MLOps, Governança de IA, Ética e Projeto Aplicado de Dados",
+    "level": "universidad"
+  },
+  {
+    "key": "ESP-PRO-101",
+    "es": "Dirección de Proyectos Predictivos y Ágiles (PMI / Agile)",
+    "pt": "Gestão de Projetos Preditivos e Ágeis (PMI / Agile)",
+    "level": "universidad"
+  },
+  {
+    "key": "ESP-PRO-201",
+    "es": "Gestión Estratégica de Cadena de Suministro (Supply Chain Management)",
+    "pt": "Gestão Estratégica da Cadeia de Suprimentos (Supply Chain Management)",
+    "level": "universidad"
+  },
+  {
+    "key": "ESP-PRO-301",
+    "es": "Logística Integral, Transporte, Almacenamiento y Logística 4.0",
+    "pt": "Logística Integrada, Transporte, Armazenagem e Logística 4.0",
+    "level": "universidad"
+  },
+  {
+    "key": "ESP-PRO-401",
+    "es": "Excelencia Operacional (Lean/TOC) y Proyecto Integrador de Operaciones",
+    "pt": "Excelência Operacional (Lean/TOC) e Projeto Integrador de Operações",
+    "level": "universidad"
+  },
+  {
+    "key": "ESP-SAL-101",
+    "es": "Epidemiología Aplicada y Bioestadística en Salud Pública",
+    "pt": "Epidemiologia Aplicada e Bioestatística em Saúde Pública",
+    "level": "universidad"
+  },
+  {
+    "key": "ESP-SAL-201",
+    "es": "Sistemas de Salud Comparados, Políticas Públicas y Economía de la Salud",
+    "pt": "Sistemas de Saúde Comparados, Políticas Públicas e Economia da Saúde",
+    "level": "universidad"
+  },
+  {
+    "key": "ESP-SAL-301",
+    "es": "Gestión Hospitalaria, Calidad Asistencial y Seguridad del Paciente",
+    "pt": "Gestão Hospitalar, Qualidade Assistencial e Segurança do Paciente",
+    "level": "universidad"
+  },
+  {
+    "key": "ESP-SAL-401",
+    "es": "Planificación Estratégica en Salud y Proyecto de Intervención Sanitaria",
+    "pt": "Planejamento Estratégico em Saúde e Projeto de Intervenção em Saúde",
+    "level": "universidad"
+  },
+  {
+    "key": "PRI-ART-01",
+    "es": "Educación Artística, Tecnológica y Socioemocional — 1° Grado",
+    "pt": "Educação Artística, Tecnológica e Socioemocional — Ano 1",
+    "level": "primaria"
+  },
+  {
+    "key": "PRI-ART-02",
+    "es": "Educación Artística, Tecnológica y Socioemocional — 2° Grado",
+    "pt": "Educação Artística, Tecnológica e Socioemocional — Ano 2",
+    "level": "primaria"
+  },
+  {
+    "key": "PRI-ART-03",
+    "es": "Educación Artística, Tecnológica y Socioemocional — 3° Grado",
+    "pt": "Educação Artística, Tecnológica e Socioemocional — Ano 3",
+    "level": "primaria"
+  },
+  {
+    "key": "PRI-ART-04",
+    "es": "Educación Artística, Tecnológica y Socioemocional — 4° Grado",
+    "pt": "Educação Artística, Tecnológica e Socioemocional — Ano 4",
+    "level": "primaria"
+  },
+  {
+    "key": "PRI-ART-05",
+    "es": "Educación Artística, Tecnológica y Socioemocional — 5° Grado",
+    "pt": "Educação Artística, Tecnológica e Socioemocional — Ano 5",
+    "level": "primaria"
+  },
+  {
+    "key": "PRI-ART-06",
+    "es": "Educación Artística, Tecnológica y Socioemocional — 6° Grado",
+    "pt": "Educação Artística, Tecnológica e Socioemocional — Ano 6",
+    "level": "primaria"
+  },
+  {
+    "key": "PRI-CNA-01",
+    "es": "Ciencias Naturales y Educación Ambiental — 1° Grado",
+    "pt": "Ciências da Natureza e Educação Ambiental — Ano 1",
+    "level": "primaria"
+  },
+  {
+    "key": "PRI-CNA-02",
+    "es": "Ciencias Naturales y Educación Ambiental — 2° Grado",
+    "pt": "Ciências da Natureza e Educação Ambiental — Ano 2",
+    "level": "primaria"
+  },
+  {
+    "key": "PRI-CNA-03",
+    "es": "Ciencias Naturales y Educación Ambiental — 3° Grado",
+    "pt": "Ciências da Natureza e Educação Ambiental — Ano 3",
+    "level": "primaria"
+  },
+  {
+    "key": "PRI-CNA-04",
+    "es": "Ciencias Naturales y Educación Ambiental — 4° Grado",
+    "pt": "Ciências da Natureza e Educação Ambiental — Ano 4",
+    "level": "primaria"
+  },
+  {
+    "key": "PRI-CNA-05",
+    "es": "Ciencias Naturales y Educación Ambiental — 5° Grado",
+    "pt": "Ciências da Natureza e Educação Ambiental — Ano 5",
+    "level": "primaria"
+  },
+  {
+    "key": "PRI-CNA-06",
+    "es": "Ciencias Naturales y Educación Ambiental — 6° Grado",
+    "pt": "Ciências da Natureza e Educação Ambiental — Ano 6",
+    "level": "primaria"
+  },
+  {
+    "key": "PRI-CSO-01",
+    "es": "Ciencias Sociales, Historia y Ciudadanía — 1° Grado",
+    "pt": "Ciências Humanas, História e Cidadania — Ano 1",
+    "level": "primaria"
+  },
+  {
+    "key": "PRI-CSO-02",
+    "es": "Ciencias Sociales, Historia y Ciudadanía — 2° Grado",
+    "pt": "Ciências Humanas, História e Cidadania — Ano 2",
+    "level": "primaria"
+  },
+  {
+    "key": "PRI-CSO-03",
+    "es": "Ciencias Sociales, Historia y Ciudadanía — 3° Grado",
+    "pt": "Ciências Humanas, História e Cidadania — Ano 3",
+    "level": "primaria"
+  },
+  {
+    "key": "PRI-CSO-04",
+    "es": "Ciencias Sociales, Historia y Ciudadanía — 4° Grado",
+    "pt": "Ciências Humanas, História e Cidadania — Ano 4",
+    "level": "primaria"
+  },
+  {
+    "key": "PRI-CSO-05",
+    "es": "Ciencias Sociales, Historia y Ciudadanía — 5° Grado",
+    "pt": "Ciências Humanas, História e Cidadania — Ano 5",
+    "level": "primaria"
+  },
+  {
+    "key": "PRI-CSO-06",
+    "es": "Ciencias Sociales, Historia y Ciudadanía — 6° Grado",
+    "pt": "Ciências Humanas, História e Cidadania — Ano 6",
+    "level": "primaria"
+  },
+  {
+    "key": "PRI-LEN-01",
+    "es": "Lengua, Lectura y Comunicación — 1° Grado",
+    "pt": "Língua, Leitura e Comunicação — Ano 1",
+    "level": "primaria"
+  },
+  {
+    "key": "PRI-LEN-02",
+    "es": "Lengua, Lectura y Comunicación — 2° Grado",
+    "pt": "Língua, Leitura e Comunicação — Ano 2",
+    "level": "primaria"
+  },
+  {
+    "key": "PRI-LEN-03",
+    "es": "Lengua, Lectura y Comunicación — 3° Grado",
+    "pt": "Língua, Leitura e Comunicação — Ano 3",
+    "level": "primaria"
+  },
+  {
+    "key": "PRI-LEN-04",
+    "es": "Lengua, Lectura y Comunicación — 4° Grado",
+    "pt": "Língua, Leitura e Comunicação — Ano 4",
+    "level": "primaria"
+  },
+  {
+    "key": "PRI-LEN-05",
+    "es": "Lengua, Lectura y Comunicación — 5° Grado",
+    "pt": "Língua, Leitura e Comunicação — Ano 5",
+    "level": "primaria"
+  },
+  {
+    "key": "PRI-LEN-06",
+    "es": "Lengua, Lectura y Comunicación — 6° Grado",
+    "pt": "Língua, Leitura e Comunicação — Ano 6",
+    "level": "primaria"
+  },
+  {
+    "key": "PRI-MAT-01",
+    "es": "Matemática Primaria — 1° Grado",
+    "pt": "Matemática — Educação Primária — Ano 1",
+    "level": "primaria"
+  },
+  {
+    "key": "PRI-MAT-02",
+    "es": "Matemática Primaria — 2° Grado",
+    "pt": "Matemática — Educação Primária — Ano 2",
+    "level": "primaria"
+  },
+  {
+    "key": "PRI-MAT-03",
+    "es": "Matemática Primaria — 3° Grado",
+    "pt": "Matemática — Educação Primária — Ano 3",
+    "level": "primaria"
+  },
+  {
+    "key": "PRI-MAT-04",
+    "es": "Matemática Primaria — 4° Grado",
+    "pt": "Matemática — Educação Primária — Ano 4",
+    "level": "primaria"
+  },
+  {
+    "key": "PRI-MAT-05",
+    "es": "Matemática Primaria — 5° Grado",
+    "pt": "Matemática — Educação Primária — Ano 5",
+    "level": "primaria"
+  },
+  {
+    "key": "PRI-MAT-06",
+    "es": "Matemática Primaria — 6° Grado",
+    "pt": "Matemática — Educação Primária — Ano 6",
+    "level": "primaria"
+  },
+  {
+    "key": "SEC-CNA-01",
+    "es": "Ciencias Naturales (Biología, Física y Química) — Año 1 (7° Escolar)",
+    "pt": "Ciências da Natureza (Biologia, Física e Química) — Ano 1",
+    "level": "secundaria"
+  },
+  {
+    "key": "SEC-CNA-02",
+    "es": "Ciencias Naturales (Biología, Física y Química) — Año 2 (8° Escolar)",
+    "pt": "Ciências da Natureza (Biologia, Física e Química) — Ano 2",
+    "level": "secundaria"
+  },
+  {
+    "key": "SEC-CNA-03",
+    "es": "Ciencias Naturales (Biología, Física y Química) — Año 3 (9° Escolar)",
+    "pt": "Ciências da Natureza (Biologia, Física e Química) — Ano 3",
+    "level": "secundaria"
+  },
+  {
+    "key": "SEC-CNA-04",
+    "es": "Ciencias Naturales (Biología, Física y Química) — Año 4 (10° Escolar)",
+    "pt": "Ciências da Natureza (Biologia, Física e Química) — Ano 4",
+    "level": "secundaria"
+  },
+  {
+    "key": "SEC-CNA-05",
+    "es": "Ciencias Naturales (Biología, Física y Química) — Año 5 (11° Escolar)",
+    "pt": "Ciências da Natureza (Biologia, Física e Química) — Ano 5",
+    "level": "secundaria"
+  },
+  {
+    "key": "SEC-CNA-06",
+    "es": "Ciencias Naturales (Biología, Física y Química) — Año 6 (12° Escolar)",
+    "pt": "Ciências da Natureza (Biologia, Física e Química) — Ano 6",
+    "level": "secundaria"
+  },
+  {
+    "key": "SEC-CSO-01",
+    "es": "Historia, Geografía y Ciencias Sociales — Año 1 (7° Escolar)",
+    "pt": "História, Geografia e Ciências Humanas — Ano 1",
+    "level": "secundaria"
+  },
+  {
+    "key": "SEC-CSO-02",
+    "es": "Historia, Geografía y Ciencias Sociales — Año 2 (8° Escolar)",
+    "pt": "História, Geografia e Ciências Humanas — Ano 2",
+    "level": "secundaria"
+  },
+  {
+    "key": "SEC-CSO-03",
+    "es": "Historia, Geografía y Ciencias Sociales — Año 3 (9° Escolar)",
+    "pt": "História, Geografia e Ciências Humanas — Ano 3",
+    "level": "secundaria"
+  },
+  {
+    "key": "SEC-CSO-04",
+    "es": "Historia, Geografía y Ciencias Sociales — Año 4 (10° Escolar)",
+    "pt": "História, Geografia e Ciências Humanas — Ano 4",
+    "level": "secundaria"
+  },
+  {
+    "key": "SEC-CSO-05",
+    "es": "Historia, Geografía y Ciencias Sociales — Año 5 (11° Escolar)",
+    "pt": "História, Geografia e Ciências Humanas — Ano 5",
+    "level": "secundaria"
+  },
+  {
+    "key": "SEC-CSO-06",
+    "es": "Historia, Geografía y Ciencias Sociales — Año 6 (12° Escolar)",
+    "pt": "História, Geografia e Ciências Humanas — Ano 6",
+    "level": "secundaria"
+  },
+  {
+    "key": "SEC-ING-01",
+    "es": "Lengua Extranjera (Inglés — Marco MCER A1 a B2) — Año 1 (7° Escolar)",
+    "pt": "Língua Estrangeira (Inglês — Referencial QECR A1 a B2) — Ano 1",
+    "level": "secundaria"
+  },
+  {
+    "key": "SEC-ING-02",
+    "es": "Lengua Extranjera (Inglés — Marco MCER A1 a B2) — Año 2 (8° Escolar)",
+    "pt": "Língua Estrangeira (Inglês — Referencial QECR A1 a B2) — Ano 2",
+    "level": "secundaria"
+  },
+  {
+    "key": "SEC-ING-03",
+    "es": "Lengua Extranjera (Inglés — Marco MCER A1 a B2) — Año 3 (9° Escolar)",
+    "pt": "Língua Estrangeira (Inglês — Referencial QECR A1 a B2) — Ano 3",
+    "level": "secundaria"
+  },
+  {
+    "key": "SEC-ING-04",
+    "es": "Lengua Extranjera (Inglés — Marco MCER A1 a B2) — Año 4 (10° Escolar)",
+    "pt": "Língua Estrangeira (Inglês — Referencial QECR A1 a B2) — Ano 4",
+    "level": "secundaria"
+  },
+  {
+    "key": "SEC-ING-05",
+    "es": "Lengua Extranjera (Inglés — Marco MCER A1 a B2) — Año 5 (11° Escolar)",
+    "pt": "Língua Estrangeira (Inglês — Referencial QECR A1 a B2) — Ano 5",
+    "level": "secundaria"
+  },
+  {
+    "key": "SEC-ING-06",
+    "es": "Lengua Extranjera (Inglés — Marco MCER A1 a B2) — Año 6 (12° Escolar)",
+    "pt": "Língua Estrangeira (Inglês — Referencial QECR A1 a B2) — Ano 6",
+    "level": "secundaria"
+  },
+  {
+    "key": "SEC-LEN-01",
+    "es": "Lengua, Literatura y Argumentación — Año 1 (7° Escolar)",
+    "pt": "Língua, Literatura e Argumentação — Ano 1",
+    "level": "secundaria"
+  },
+  {
+    "key": "SEC-LEN-02",
+    "es": "Lengua, Literatura y Argumentación — Año 2 (8° Escolar)",
+    "pt": "Língua, Literatura e Argumentação — Ano 2",
+    "level": "secundaria"
+  },
+  {
+    "key": "SEC-LEN-03",
+    "es": "Lengua, Literatura y Argumentación — Año 3 (9° Escolar)",
+    "pt": "Língua, Literatura e Argumentação — Ano 3",
+    "level": "secundaria"
+  },
+  {
+    "key": "SEC-LEN-04",
+    "es": "Lengua, Literatura y Argumentación — Año 4 (10° Escolar)",
+    "pt": "Língua, Literatura e Argumentação — Ano 4",
+    "level": "secundaria"
+  },
+  {
+    "key": "SEC-LEN-05",
+    "es": "Lengua, Literatura y Argumentación — Año 5 (11° Escolar)",
+    "pt": "Língua, Literatura e Argumentação — Ano 5",
+    "level": "secundaria"
+  },
+  {
+    "key": "SEC-LEN-06",
+    "es": "Lengua, Literatura y Argumentación — Año 6 (12° Escolar)",
+    "pt": "Língua, Literatura e Argumentação — Ano 6",
+    "level": "secundaria"
+  },
+  {
+    "key": "SEC-MAT-01",
+    "es": "Matemática Secundaria — Año 1 (7° Escolar)",
+    "pt": "Matemática — Educação Secundária — Ano 1",
+    "level": "secundaria"
+  },
+  {
+    "key": "SEC-MAT-02",
+    "es": "Matemática Secundaria — Año 2 (8° Escolar)",
+    "pt": "Matemática — Educação Secundária — Ano 2",
+    "level": "secundaria"
+  },
+  {
+    "key": "SEC-MAT-03",
+    "es": "Matemática Secundaria — Año 3 (9° Escolar)",
+    "pt": "Matemática — Educação Secundária — Ano 3",
+    "level": "secundaria"
+  },
+  {
+    "key": "SEC-MAT-04",
+    "es": "Matemática Secundaria — Año 4 (10° Escolar)",
+    "pt": "Matemática — Educação Secundária — Ano 4",
+    "level": "secundaria"
+  },
+  {
+    "key": "SEC-MAT-05",
+    "es": "Matemática Secundaria — Año 5 (11° Escolar)",
+    "pt": "Matemática — Educação Secundária — Ano 5",
+    "level": "secundaria"
+  },
+  {
+    "key": "SEC-MAT-06",
+    "es": "Matemática Secundaria — Año 6 (12° Escolar)",
+    "pt": "Matemática — Educação Secundária — Ano 6",
+    "level": "secundaria"
+  },
+  {
+    "key": "SEC-TEC-01",
+    "es": "Tecnología, Pensamiento Computacional y Ciudadanía Digital — Año 1 (7° Escolar)",
+    "pt": "Tecnologia, Pensamento Computacional e Cidadania Digital — Ano 1",
+    "level": "secundaria"
+  },
+  {
+    "key": "SEC-TEC-02",
+    "es": "Tecnología, Pensamiento Computacional y Ciudadanía Digital — Año 2 (8° Escolar)",
+    "pt": "Tecnologia, Pensamento Computacional e Cidadania Digital — Ano 2",
+    "level": "secundaria"
+  },
+  {
+    "key": "SEC-TEC-03",
+    "es": "Tecnología, Pensamiento Computacional y Ciudadanía Digital — Año 3 (9° Escolar)",
+    "pt": "Tecnologia, Pensamento Computacional e Cidadania Digital — Ano 3",
+    "level": "secundaria"
+  },
+  {
+    "key": "SEC-TEC-04",
+    "es": "Tecnología, Pensamiento Computacional y Ciudadanía Digital — Año 4 (10° Escolar)",
+    "pt": "Tecnologia, Pensamento Computacional e Cidadania Digital — Ano 4",
+    "level": "secundaria"
+  },
+  {
+    "key": "SEC-TEC-05",
+    "es": "Tecnología, Pensamiento Computacional y Ciudadanía Digital — Año 5 (11° Escolar)",
+    "pt": "Tecnologia, Pensamento Computacional e Cidadania Digital — Ano 5",
+    "level": "secundaria"
+  },
+  {
+    "key": "SEC-TEC-06",
+    "es": "Tecnología, Pensamiento Computacional y Ciudadanía Digital — Año 6 (12° Escolar)",
+    "pt": "Tecnologia, Pensamento Computacional e Cidadania Digital — Ano 6",
+    "level": "secundaria"
+  },
+  {
+    "key": "sub-activos-digitales-fundamentos-y-riesgos",
+    "es": "Activos digitales: fundamentos y riesgos",
+    "pt": "Ativos digitais: fundamentos e riscos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-administracion",
+    "es": "Administración",
+    "pt": "Administração",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-alcance-cronograma-y-costos",
+    "es": "Alcance, cronograma y costos",
+    "pt": "Escopo, cronograma e custos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-algebra-lineal",
+    "es": "Álgebra lineal",
+    "pt": "Álgebra linear",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-analisis-de-estados-financieros",
+    "es": "Análisis de estados financieros",
+    "pt": "Análise de demonstrações financeiras",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-analisis-de-jurisprudencia",
+    "es": "Análisis de jurisprudencia",
+    "pt": "Análise de jurisprudência",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-analisis-de-vulnerabilidades",
+    "es": "Análisis de vulnerabilidades",
+    "pt": "Análise de vulnerabilidades",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-analisis-forense-digital-fundamentos",
+    "es": "Análisis forense digital: fundamentos",
+    "pt": "Análise forense digital: fundamentos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-analitica-de-operaciones",
+    "es": "Analítica de operaciones",
+    "pt": "Análise de operações",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-analitica-financiera",
+    "es": "Analítica financiera",
+    "pt": "Análise financeira",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-analitica-operacional",
+    "es": "Analítica operacional",
+    "pt": "Análise operacional",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-analitica-para-decisiones",
+    "es": "Analítica para decisiones",
+    "pt": "Análise para decisões",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-anatomia-y-fisiologia",
+    "es": "Anatomía y fisiología",
+    "pt": "Anatomia e fisiologia",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-antropologia-educativa",
+    "es": "Antropología educativa",
+    "pt": "Antropologia educacional",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-aprendizaje-automatico",
+    "es": "Aprendizaje automático",
+    "pt": "Aprendizado de máquina",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-argumentacion-y-escritura-juridica",
+    "es": "Argumentación y escritura jurídica",
+    "pt": "Argumentação e escrita jurídica",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-arquitectura-fintech",
+    "es": "Arquitectura fintech",
+    "pt": "Arquitetura fintech",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-auditoria-basada-en-casos",
+    "es": "Auditoría basada en casos",
+    "pt": "Auditoria baseada em casos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-auditoria-de-codigo",
+    "es": "Auditoría de código",
+    "pt": "Auditoria de código",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-automatizacion-industrial",
+    "es": "Automatización industrial",
+    "pt": "Automação industrial",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-bases-de-datos",
+    "es": "Bases de datos",
+    "pt": "Bancos de dados",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-bioestadistica",
+    "es": "Bioestadística",
+    "pt": "Bioestatística",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-biologia-celular",
+    "es": "Biología celular",
+    "pt": "Biologia celular",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-biologia-y-conducta",
+    "es": "Biología y conducta",
+    "pt": "Biologia e comportamento",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-bioquimica-basica",
+    "es": "Bioquímica básica",
+    "pt": "Bioquímica básica",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-cadena-de-suministro",
+    "es": "Cadena de suministro",
+    "pt": "Cadeia de suprimentos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-calculo",
+    "es": "Cálculo",
+    "pt": "Cálculo",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-calidad",
+    "es": "Calidad",
+    "pt": "Qualidade",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-calidad-asistencial",
+    "es": "Calidad asistencial",
+    "pt": "Qualidade assistencial",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-ciencia-de-materiales",
+    "es": "Ciencia de materiales",
+    "pt": "Ciência dos materiais",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-cirugia-fundamentos",
+    "es": "Cirugía: fundamentos",
+    "pt": "Cirurgia: fundamentos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-clinica-juridica-simulada",
+    "es": "Clínica jurídica simulada",
+    "pt": "Clínica jurídica simulada",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-comercio-internacional",
+    "es": "Comercio internacional",
+    "pt": "Comércio internacional",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-compras-y-contratos",
+    "es": "Compras y contratos",
+    "pt": "Compras e contratos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-comunicacion",
+    "es": "Comunicación",
+    "pt": "Comunicação",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-comunicacion-educativa",
+    "es": "Comunicación educativa",
+    "pt": "Comunicação educacional",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-comunicacion-profesional",
+    "es": "Comunicación profesional",
+    "pt": "Comunicação profissional",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-comunicacion-tecnica",
+    "es": "Comunicación técnica",
+    "pt": "Comunicação técnica",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-comunicacion-terapeutica",
+    "es": "Comunicación terapéutica",
+    "pt": "Comunicação terapêutica",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-contabilidad-basica",
+    "es": "Contabilidad básica",
+    "pt": "Contabilidade básica",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-contabilidad-de-costos",
+    "es": "Contabilidad de costos",
+    "pt": "Contabilidade de custos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-contabilidad-de-gestion",
+    "es": "Contabilidad de gestión",
+    "pt": "Contabilidade gerencial",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-contabilidad-de-sociedades",
+    "es": "Contabilidad de sociedades",
+    "pt": "Contabilidade de sociedades",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-contabilidad-intermedia",
+    "es": "Contabilidad intermedia",
+    "pt": "Contabilidade intermediária",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-contabilidad-para-negocios",
+    "es": "Contabilidad para negocios",
+    "pt": "Contabilidade para negócios",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-contabilidad-publica",
+    "es": "Contabilidad pública",
+    "pt": "Contabilidade pública",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-continuidad-del-cuidado",
+    "es": "Continuidad del cuidado",
+    "pt": "Continuidade do cuidado",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-control-de-infecciones",
+    "es": "Control de infecciones",
+    "pt": "Controle de infecções",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-control-estadistico-de-procesos",
+    "es": "Control estadístico de procesos",
+    "pt": "Controle estatístico de processos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-costos-y-presupuestos",
+    "es": "Costos y presupuestos",
+    "pt": "Custos e orçamentos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-crm",
+    "es": "CRM",
+    "pt": "CRM",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-cuidados-criticos-fundamentos",
+    "es": "Cuidados críticos: fundamentos",
+    "pt": "Cuidados intensivos: fundamentos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-datos-financieros",
+    "es": "Datos financieros",
+    "pt": "Dados financeiros",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-derecho-ambiental",
+    "es": "Derecho ambiental",
+    "pt": "Direito ambiental",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-derecho-de-familia-y-sucesiones",
+    "es": "Derecho de familia y sucesiones",
+    "pt": "Direito de família e sucessões",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-derecho-del-consumidor",
+    "es": "Derecho del consumidor",
+    "pt": "Direito do consumidor",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-derecho-digital-y-proteccion-de-datos",
+    "es": "Derecho digital y protección de datos",
+    "pt": "Direito digital e proteção de dados",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-derecho-empresarial",
+    "es": "Derecho empresarial",
+    "pt": "Direito empresarial",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-derecho-internacional-privado",
+    "es": "Derecho internacional privado",
+    "pt": "Direito internacional privado",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-derecho-internacional-publico",
+    "es": "Derecho internacional público",
+    "pt": "Direito internacional público",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-derecho-laboral",
+    "es": "Derecho laboral",
+    "pt": "Direito do trabalho",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-derecho-penal-parte-general",
+    "es": "Derecho penal: parte general",
+    "pt": "Direito penal: parte geral",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-derecho-probatorio",
+    "es": "Derecho probatorio",
+    "pt": "Direito probatório",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-derecho-tributario",
+    "es": "Derecho tributario",
+    "pt": "Direito tributário",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-dermatologia",
+    "es": "Dermatología",
+    "pt": "Dermatologia",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-desarrollo-movil",
+    "es": "Desarrollo móvil",
+    "pt": "Desenvolvimento móvel",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-despliegue-de-modelos",
+    "es": "Despliegue de modelos",
+    "pt": "Implantação de modelos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-devops",
+    "es": "DevOps",
+    "pt": "DevOps",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-diagnostico-diferencial-en-casos-simulados",
+    "es": "Diagnóstico diferencial en casos simulados",
+    "pt": "Diagnóstico diferencial em casos simulados",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-dibujo-tecnico",
+    "es": "Dibujo técnico",
+    "pt": "Desenho técnico",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-dictamen-y-comunicacion-de-hallazgos",
+    "es": "Dictamen y comunicación de hallazgos",
+    "pt": "Parecer e comunicação de achados",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-didacticas-especificas",
+    "es": "Didácticas específicas",
+    "pt": "Didáticas específicas",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-diseno-de-apis",
+    "es": "Diseño de APIs",
+    "pt": "Projeto de APIs",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-diseno-de-instalaciones",
+    "es": "Diseño de instalaciones",
+    "pt": "Projeto de instalações",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-diseno-de-programas-preventivos",
+    "es": "Diseño de programas preventivos",
+    "pt": "Elaboração de programas preventivos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-diseno-de-recursos",
+    "es": "Diseño de recursos",
+    "pt": "Elaboração de recursos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-diseno-de-secuencias-didacticas",
+    "es": "Diseño de secuencias didácticas",
+    "pt": "Elaboração de sequências didáticas",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-diseno-de-software",
+    "es": "Diseño de software",
+    "pt": "Projeto de software",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-diseno-universal-para-el-aprendizaje",
+    "es": "Diseño universal para el aprendizaje",
+    "pt": "Desenho universal para a aprendizagem",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-economia",
+    "es": "Economía",
+    "pt": "Economia",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-economia-digital",
+    "es": "Economía digital",
+    "pt": "Economia digital",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-economia-general",
+    "es": "Economía general",
+    "pt": "Economia geral",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-educacion-de-adultos",
+    "es": "Educación de adultos",
+    "pt": "Educação de adultos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-educacion-infantil",
+    "es": "Educación infantil",
+    "pt": "Educação infantil",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-educacion-intercultural",
+    "es": "Educación intercultural",
+    "pt": "Educação intercultural",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-educacion-para-la-salud",
+    "es": "Educación para la salud",
+    "pt": "Educação em saúde",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-educacion-primaria",
+    "es": "Educación primaria",
+    "pt": "Ensino fundamental — anos iniciais",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-educacion-secundaria",
+    "es": "Educación secundaria",
+    "pt": "Educação secundária",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-emprendimiento-e-innovacion",
+    "es": "Emprendimiento e innovación",
+    "pt": "Empreendedorismo e inovação",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-endocrinologia",
+    "es": "Endocrinología",
+    "pt": "Endocrinologia",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-enfermeria-en-salud-mental",
+    "es": "Enfermería en salud mental",
+    "pt": "Enfermagem em saúde mental",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-enfermeria-geriatrica",
+    "es": "Enfermería geriátrica",
+    "pt": "Enfermagem geriátrica",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-enfermeria-materno-perinatal",
+    "es": "Enfermería materno-perinatal",
+    "pt": "Enfermagem materno-perinatal",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-enfermeria-pediatrica",
+    "es": "Enfermería pediátrica",
+    "pt": "Enfermagem pediátrica",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-entrevista-psicologica",
+    "es": "Entrevista psicológica",
+    "pt": "Entrevista psicológica",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-epidemiologia",
+    "es": "Epidemiología",
+    "pt": "Epidemiologia",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-estadistica",
+    "es": "Estadística",
+    "pt": "Estatística",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-estadistica-aplicada-a-educacion",
+    "es": "Estadística aplicada a educación",
+    "pt": "Estatística aplicada à educação",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-estadistica-inferencial",
+    "es": "Estadística inferencial",
+    "pt": "Estatística inferencial",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-estrategia-omnicanal",
+    "es": "Estrategia omnicanal",
+    "pt": "Estratégia omnicanal",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-etica-docente",
+    "es": "Ética docente",
+    "pt": "Ética docente",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-etica-privacidad-y-regulacion-publicitaria",
+    "es": "Ética, privacidad y regulación publicitaria",
+    "pt": "Ética, privacidade e regulação publicitária",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-etica-profesional",
+    "es": "Ética profesional",
+    "pt": "Ética profissional",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-etica-y-bioetica",
+    "es": "Ética y bioética",
+    "pt": "Ética e bioética",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-etica-y-legislacion-profesional",
+    "es": "Ética y legislación profesional",
+    "pt": "Ética e legislação profissional",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-etica-y-legislacion-sanitaria",
+    "es": "Ética y legislación sanitaria",
+    "pt": "Ética e legislação em saúde",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-etica-y-legislacion-tecnologica",
+    "es": "Ética y legislación tecnológica",
+    "pt": "Ética e legislação tecnológica",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-etica-y-privacidad",
+    "es": "Ética y privacidad",
+    "pt": "Ética e privacidade",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-etica-y-responsabilidad-social",
+    "es": "Ética y responsabilidad social",
+    "pt": "Ética e responsabilidade social",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-evaluacion-de-instrumentos",
+    "es": "Evaluación de instrumentos",
+    "pt": "Avaliação de instrumentos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-evaluacion-de-programas",
+    "es": "Evaluación de programas",
+    "pt": "Avaliação de programas",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-evaluacion-economica-de-proyectos",
+    "es": "Evaluación económica de proyectos",
+    "pt": "Avaliação econômica de projetos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-evaluacion-y-explicabilidad",
+    "es": "Evaluación y explicabilidad",
+    "pt": "Avaliação e explicabilidade",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-experiencia-del-cliente",
+    "es": "Experiencia del cliente",
+    "pt": "Experiência do cliente",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-experimentos-y-pruebas-a-b",
+    "es": "Experimentos y pruebas A/B",
+    "pt": "Experimentos e testes A/B",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-farmacologia-general",
+    "es": "Farmacología general",
+    "pt": "Farmacologia geral",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-farmacologia-para-enfermeria",
+    "es": "Farmacología para enfermería",
+    "pt": "Farmacologia para enfermagem",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-filosofia-del-derecho",
+    "es": "Filosofía del Derecho",
+    "pt": "Filosofia do Direito",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-finanzas-abiertas",
+    "es": "Finanzas abiertas",
+    "pt": "Finanças abertas",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-finanzas-corporativas",
+    "es": "Finanzas corporativas",
+    "pt": "Finanças corporativas",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-finanzas-internacionales",
+    "es": "Finanzas internacionales",
+    "pt": "Finanças internacionais",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-fisica",
+    "es": "Física",
+    "pt": "Física",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-fisica-biomedica",
+    "es": "Física biomédica",
+    "pt": "Física biomédica",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-formulacion-de-casos-simulados",
+    "es": "Formulación de casos simulados",
+    "pt": "Formulação de casos simulados",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-fundamentos-de-proyectos",
+    "es": "Fundamentos de proyectos",
+    "pt": "Fundamentos de projetos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-fundamentos-de-redes",
+    "es": "Fundamentos de redes",
+    "pt": "Fundamentos de redes",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-gastroenterologia",
+    "es": "Gastroenterología",
+    "pt": "Gastroenterologia",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-genetica",
+    "es": "Genética",
+    "pt": "Genética",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-geriatria",
+    "es": "Geriatría",
+    "pt": "Geriatria",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-gestion-agil-de-proyectos",
+    "es": "Gestión ágil de proyectos",
+    "pt": "Gestão ágil de projetos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-gestion-ambiental",
+    "es": "Gestión ambiental",
+    "pt": "Gestão ambiental",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-gestion-comercial",
+    "es": "Gestión comercial",
+    "pt": "Gestão comercial",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-gestion-de-aula",
+    "es": "Gestión de aula",
+    "pt": "Gestão de sala de aula",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-gestion-de-calidad",
+    "es": "Gestión de calidad",
+    "pt": "Gestão da qualidade",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-gestion-de-datos-de-salud",
+    "es": "Gestión de datos de salud",
+    "pt": "Gestão de dados de saúde",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-gestion-de-identidades-y-accesos",
+    "es": "Gestión de identidades y accesos",
+    "pt": "Gestão de identidades e acessos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-gestion-de-operaciones",
+    "es": "Gestión de operaciones",
+    "pt": "Gestão de operações",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-gestion-de-personas",
+    "es": "Gestión de personas",
+    "pt": "Gestão de pessoas",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-gestion-de-portafolios",
+    "es": "Gestión de portafolios",
+    "pt": "Gestão de portfólios",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-gestion-de-proyectos",
+    "es": "Gestión de proyectos",
+    "pt": "Gestão de projetos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-gestion-de-riesgos",
+    "es": "Gestión de riesgos",
+    "pt": "Gestão de riscos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-gestion-de-servicios",
+    "es": "Gestión de servicios",
+    "pt": "Gestão de serviços",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-gestion-y-liderazgo-escolar",
+    "es": "Gestión y liderazgo escolar",
+    "pt": "Gestão e liderança escolar",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-ginecologia-y-obstetricia-teoria",
+    "es": "Ginecología y obstetricia: teoría",
+    "pt": "Ginecologia e obstetrícia: teoria",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-gobierno-corporativo",
+    "es": "Gobierno corporativo",
+    "pt": "Governança corporativa",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-gobierno-riesgo-y-cumplimiento",
+    "es": "Gobierno, riesgo y cumplimiento",
+    "pt": "Governança, risco e conformidade",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-hematologia",
+    "es": "Hematología",
+    "pt": "Hematologia",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-historia-del-derecho",
+    "es": "Historia del Derecho",
+    "pt": "História do Direito",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-historia-y-teorias-de-enfermeria",
+    "es": "Historia y teorías de enfermería",
+    "pt": "História e teorias de enfermagem",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-inclusion-financiera",
+    "es": "Inclusión financiera",
+    "pt": "Inclusão financeira",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-inclusion-y-diversidad",
+    "es": "Inclusión y diversidad",
+    "pt": "Inclusão e diversidade",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-infectologia",
+    "es": "Infectología",
+    "pt": "Infectologia",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-ingenieria-de-datos",
+    "es": "Ingeniería de datos",
+    "pt": "Engenharia de dados",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-ingenieria-de-metodos",
+    "es": "Ingeniería de métodos",
+    "pt": "Engenharia de métodos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-ingenieria-de-requisitos",
+    "es": "Ingeniería de requisitos",
+    "pt": "Engenharia de requisitos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-integracion-clinico-patologica",
+    "es": "Integración clínico-patológica",
+    "pt": "Integração clínico-patológica",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-inteligencia-artificial",
+    "es": "Inteligencia artificial",
+    "pt": "Inteligência artificial",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-interaccion-humano-computadora",
+    "es": "Interacción humano-computadora",
+    "pt": "Interação humano-computador",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-intervenciones-basadas-en-evidencia-teoria",
+    "es": "Intervenciones basadas en evidencia: teoría",
+    "pt": "Intervenções baseadas em evidências: teoria",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-introduccion-a-la-administracion",
+    "es": "Introducción a la administración",
+    "pt": "Introdução à administração",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-introduccion-a-la-economia",
+    "es": "Introducción a la economía",
+    "pt": "Introdução à economia",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-introduccion-a-la-educacion",
+    "es": "Introducción a la educación",
+    "pt": "Introdução à educação",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-introduccion-a-la-programacion",
+    "es": "Introducción a la programación",
+    "pt": "Introdução à programação",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-introduccion-a-la-psicologia",
+    "es": "Introducción a la Psicología",
+    "pt": "Introdução à Psicologia",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-introduccion-al-derecho",
+    "es": "Introducción al Derecho",
+    "pt": "Introdução ao Direito",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-introduccion-al-marketing",
+    "es": "Introducción al marketing",
+    "pt": "Introdução ao marketing",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-inventarios",
+    "es": "Inventarios",
+    "pt": "Estoques",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-investigacion-aplicada",
+    "es": "Investigación aplicada",
+    "pt": "Pesquisa aplicada",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-investigacion-de-mercados",
+    "es": "Investigación de mercados",
+    "pt": "Pesquisa de mercado",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-investigacion-en-enfermeria",
+    "es": "Investigación en enfermería",
+    "pt": "Pesquisa em enfermagem",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-investigacion-juridica",
+    "es": "Investigación jurídica",
+    "pt": "Pesquisa jurídica",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-lean-y-mejora-continua",
+    "es": "Lean y mejora continua",
+    "pt": "Lean e melhoria contínua",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-lectura-critica-de-evidencia",
+    "es": "Lectura crítica de evidencia",
+    "pt": "Leitura crítica de evidências",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-lectura-critica-de-investigacion",
+    "es": "Lectura crítica de investigación",
+    "pt": "Leitura crítica de pesquisa",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-liderazgo-de-equipos",
+    "es": "Liderazgo de equipos",
+    "pt": "Liderança de equipes",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-litigacion-y-argumentacion-oral-simulada",
+    "es": "Litigación y argumentación oral simulada",
+    "pt": "Litigância e argumentação oral simulada",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-logistica",
+    "es": "Logística",
+    "pt": "Logística",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-mantenimiento",
+    "es": "Mantenimiento",
+    "pt": "Manutenção",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-marketing",
+    "es": "Marketing",
+    "pt": "Marketing",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-marketing-b2b",
+    "es": "Marketing B2B",
+    "pt": "Marketing B2B",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-marketing-de-servicios",
+    "es": "Marketing de servicios",
+    "pt": "Marketing de serviços",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-marketing-internacional",
+    "es": "Marketing internacional",
+    "pt": "Marketing internacional",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-marketing-operativo",
+    "es": "Marketing operativo",
+    "pt": "Marketing operacional",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-matematica-financiera",
+    "es": "Matemática financiera",
+    "pt": "Matemática financeira",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-matematica-financiera-avanzada",
+    "es": "Matemática financiera avanzada",
+    "pt": "Matemática financeira avançada",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-matematica-para-ia",
+    "es": "Matemática para IA",
+    "pt": "Matemática para IA",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-mecanica",
+    "es": "Mecánica",
+    "pt": "Mecânica",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-mecanismos-alternativos-de-solucion-de-conflictos",
+    "es": "Mecanismos alternativos de solución de conflictos",
+    "pt": "Mecanismos alternativos de resolução de conflitos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-medicina-cardiovascular",
+    "es": "Medicina cardiovascular",
+    "pt": "Medicina cardiovascular",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-medicina-familiar-y-comunitaria",
+    "es": "Medicina familiar y comunitaria",
+    "pt": "Medicina de família e comunidade",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-mejora-continua",
+    "es": "Mejora continua",
+    "pt": "Melhoria contínua",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-mercado-de-capitales",
+    "es": "Mercado de capitales",
+    "pt": "Mercado de capitais",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-mercados-e-instrumentos",
+    "es": "Mercados e instrumentos",
+    "pt": "Mercados e instrumentos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-metodologia-de-investigacion-juridica",
+    "es": "Metodología de investigación jurídica",
+    "pt": "Metodologia de pesquisa jurídica",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-metodos-de-investigacion",
+    "es": "Métodos de investigación",
+    "pt": "Métodos de pesquisa",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-metrologia",
+    "es": "Metrología",
+    "pt": "Metrologia",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-microbiologia",
+    "es": "Microbiología",
+    "pt": "Microbiologia",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-modelado-de-amenazas",
+    "es": "Modelado de amenazas",
+    "pt": "Modelagem de ameaças",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-nefrologia",
+    "es": "Nefrología",
+    "pt": "Nefrologia",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-negociacion",
+    "es": "Negociación",
+    "pt": "Negociação",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-neumologia",
+    "es": "Neumología",
+    "pt": "Pneumologia",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-neurociencias",
+    "es": "Neurociencias",
+    "pt": "Neurociências",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-neurologia",
+    "es": "Neurología",
+    "pt": "Neurologia",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-neuropsicologia-fundamentos",
+    "es": "Neuropsicología: fundamentos",
+    "pt": "Neuropsicologia: fundamentos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-normas-internacionales-de-informacion-financiera-fundamentos",
+    "es": "Normas internacionales de información financiera: fundamentos",
+    "pt": "Normas internacionais de informação financeira: fundamentos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-nutricion",
+    "es": "Nutrición",
+    "pt": "Nutrição",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-nutricion-humana",
+    "es": "Nutrición humana",
+    "pt": "Nutrição humana",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-observabilidad-y-confiabilidad",
+    "es": "Observabilidad y confiabilidad",
+    "pt": "Observabilidade e confiabilidade",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-oncologia-fundamentos",
+    "es": "Oncología: fundamentos",
+    "pt": "Oncologia: fundamentos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-orientacion-educativa",
+    "es": "Orientación educativa",
+    "pt": "Orientação educacional",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-pagos-digitales",
+    "es": "Pagos digitales",
+    "pt": "Pagamentos digitais",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-patologia-general",
+    "es": "Patología general",
+    "pt": "Patologia geral",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-pediatria-teoria",
+    "es": "Pediatría: teoría",
+    "pt": "Pediatria: teoria",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-pensamiento-computacional",
+    "es": "Pensamiento computacional",
+    "pt": "Pensamento computacional",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-planeacion-estrategica",
+    "es": "Planeación estratégica",
+    "pt": "Planejamento estratégico",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-planeacion-financiera",
+    "es": "Planeación financiera",
+    "pt": "Planejamento financeiro",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-planes-de-cuidado-basados-en-casos-simulados",
+    "es": "Planes de cuidado basados en casos simulados",
+    "pt": "Planos de cuidados baseados em casos simulados",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-planificacion-educativa",
+    "es": "Planificación educativa",
+    "pt": "Planejamento educacional",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-politica-y-legislacion-educativa",
+    "es": "Política y legislación educativa",
+    "pt": "Política e legislação educacional",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-politicas-sanitarias",
+    "es": "Políticas sanitarias",
+    "pt": "Políticas de saúde",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-presupuesto-y-roi",
+    "es": "Presupuesto y ROI",
+    "pt": "Orçamento e ROI",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-presupuestos",
+    "es": "Presupuestos",
+    "pt": "Orçamentos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-prevencion-de-fraude",
+    "es": "Prevención de fraude",
+    "pt": "Prevenção de fraudes",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-pricing",
+    "es": "Pricing",
+    "pt": "Pricing",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-probabilidad-y-estadistica",
+    "es": "Probabilidad y estadística",
+    "pt": "Probabilidade e estatística",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-procesamiento-de-lenguaje-natural",
+    "es": "Procesamiento de lenguaje natural",
+    "pt": "Processamento de linguagem natural",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-proceso-de-atencion-de-enfermeria",
+    "es": "Proceso de atención de enfermería",
+    "pt": "Processo de assistência de enfermagem",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-procesos-de-manufactura",
+    "es": "Procesos de manufactura",
+    "pt": "Processos de fabricação",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-programacion",
+    "es": "Programación",
+    "pt": "Programação",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-programacion-orientada-a-objetos",
+    "es": "Programación orientada a objetos",
+    "pt": "Programação orientada a objetos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-programacion-para-datos",
+    "es": "Programación para datos",
+    "pt": "Programação para dados",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-programacion-web",
+    "es": "Programación web",
+    "pt": "Programação web",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-promocion-y-prevencion",
+    "es": "Promoción y prevención",
+    "pt": "Promoção e prevenção",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-proyecto-aplicado",
+    "es": "Proyecto aplicado",
+    "pt": "Projeto aplicado",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-proyecto-de-defensa",
+    "es": "Proyecto de defensa",
+    "pt": "Projeto de defesa",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-proyecto-de-integracion",
+    "es": "Proyecto de integración",
+    "pt": "Projeto de integração",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-proyecto-de-investigacion",
+    "es": "Proyecto de investigación",
+    "pt": "Projeto de pesquisa",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-proyecto-de-lanzamiento",
+    "es": "Proyecto de lanzamiento",
+    "pt": "Projeto de lançamento",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-proyecto-de-optimizacion",
+    "es": "Proyecto de optimización",
+    "pt": "Projeto de otimização",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-proyecto-educativo-integrador",
+    "es": "Proyecto educativo integrador",
+    "pt": "Projeto educacional integrador",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-proyecto-final",
+    "es": "Proyecto final",
+    "pt": "Projeto final",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-proyecto-integrador",
+    "es": "Proyecto integrador",
+    "pt": "Projeto integrador",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-pruebas-y-calidad",
+    "es": "Pruebas y calidad",
+    "pt": "Testes e qualidade",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-psicologia-aplicada",
+    "es": "Psicología aplicada",
+    "pt": "Psicologia aplicada",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-psicologia-clinica-modelos-teoricos",
+    "es": "Psicología clínica: modelos teóricos",
+    "pt": "Psicologia clínica: modelos teóricos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-psicologia-cognitiva",
+    "es": "Psicología cognitiva",
+    "pt": "Psicologia cognitiva",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-psicologia-de-la-personalidad",
+    "es": "Psicología de la personalidad",
+    "pt": "Psicologia da personalidade",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-psicologia-de-la-salud",
+    "es": "Psicología de la salud",
+    "pt": "Psicologia da saúde",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-psicologia-del-aprendizaje",
+    "es": "Psicología del aprendizaje",
+    "pt": "Psicologia da aprendizagem",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-psicologia-del-desarrollo",
+    "es": "Psicología del desarrollo",
+    "pt": "Psicologia do desenvolvimento",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-psicologia-educativa",
+    "es": "Psicología educativa",
+    "pt": "Psicologia educacional",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-psicologia-experimental",
+    "es": "Psicología experimental",
+    "pt": "Psicologia experimental",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-psicologia-juridica",
+    "es": "Psicología jurídica",
+    "pt": "Psicologia jurídica",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-psicologia-organizacional",
+    "es": "Psicología organizacional",
+    "pt": "Psicologia organizacional",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-psiquiatria-fundamentos",
+    "es": "Psiquiatría: fundamentos",
+    "pt": "Psiquiatria: fundamentos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-publicidad-y-medios",
+    "es": "Publicidad y medios",
+    "pt": "Publicidade e mídia",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-quimica",
+    "es": "Química",
+    "pt": "Química",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-quimica-general-y-organica",
+    "es": "Química general y orgánica",
+    "pt": "Química geral e orgânica",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-regulacion-financiera-comparada",
+    "es": "Regulación financiera comparada",
+    "pt": "Regulação financeira comparada",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-reumatologia",
+    "es": "Reumatología",
+    "pt": "Reumatologia",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-riesgos",
+    "es": "Riesgos",
+    "pt": "Riscos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-salud-ambiental",
+    "es": "Salud ambiental",
+    "pt": "Saúde ambiental",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-salud-publica",
+    "es": "Salud pública",
+    "pt": "Saúde pública",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-salud-y-sociedad",
+    "es": "Salud y sociedad",
+    "pt": "Saúde e sociedade",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-seguridad-de-aplicaciones",
+    "es": "Seguridad de aplicaciones",
+    "pt": "Segurança de aplicações",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-seguridad-de-datos",
+    "es": "Seguridad de datos",
+    "pt": "Segurança de dados",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-seguridad-del-paciente",
+    "es": "Seguridad del paciente",
+    "pt": "Segurança do paciente",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-seguridad-en-nube",
+    "es": "Seguridad en nube",
+    "pt": "Segurança em nuvem",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-seguridad-informatica",
+    "es": "Seguridad informática",
+    "pt": "Segurança da informação",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-seguridad-web",
+    "es": "Seguridad web",
+    "pt": "Segurança web",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-seguridad-y-salud-ocupacional",
+    "es": "Seguridad y salud ocupacional",
+    "pt": "Segurança e saúde ocupacional",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-seminario-de-integracion",
+    "es": "Seminario de integración",
+    "pt": "Seminário de integração",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-seo-y-contenidos",
+    "es": "SEO y contenidos",
+    "pt": "SEO e conteúdos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-simulacion-de-sistemas",
+    "es": "Simulación de sistemas",
+    "pt": "Simulação de sistemas",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-simulacion-empresarial",
+    "es": "Simulación empresarial",
+    "pt": "Simulação empresarial",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-sistemas-contables",
+    "es": "Sistemas contables",
+    "pt": "Sistemas contábeis",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-sistemas-de-informacion",
+    "es": "Sistemas de información",
+    "pt": "Sistemas de informação",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-sistemas-de-informacion-gerencial",
+    "es": "Sistemas de información gerencial",
+    "pt": "Sistemas de informação gerencial",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-sistemas-operativos-seguros",
+    "es": "Sistemas operativos seguros",
+    "pt": "Sistemas operacionais seguros",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-sociologia-juridica",
+    "es": "Sociología jurídica",
+    "pt": "Sociologia jurídica",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-taller-de-dictamenes-y-contratos",
+    "es": "Taller de dictámenes y contratos",
+    "pt": "Oficina de pareceres e contratos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-teoria-de-las-organizaciones",
+    "es": "Teoría de las organizaciones",
+    "pt": "Teoria das organizações",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-teoria-del-estado",
+    "es": "Teoría del Estado",
+    "pt": "Teoria do Estado",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-teorias-pedagogicas",
+    "es": "Teorías pedagógicas",
+    "pt": "Teorias pedagógicas",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-termodinamica",
+    "es": "Termodinámica",
+    "pt": "Termodinâmica",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-trabajo-final-aplicado",
+    "es": "Trabajo final aplicado",
+    "pt": "Trabalho final aplicado",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-transporte-y-distribucion",
+    "es": "Transporte y distribución",
+    "pt": "Transporte e distribuição",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-tributacion-i",
+    "es": "Tributación I",
+    "pt": "Tributação I",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-tributacion-ii",
+    "es": "Tributación II",
+    "pt": "Tributação II",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-urgencias-fundamentos",
+    "es": "Urgencias: fundamentos",
+    "pt": "Urgências: fundamentos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-urgencias-reconocimiento-y-teoria",
+    "es": "Urgencias: reconocimiento y teoría",
+    "pt": "Urgências: reconhecimento e teoria",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-valoracion-de-enfermeria",
+    "es": "Valoración de enfermería",
+    "pt": "Avaliação de enfermagem",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-valuacion-de-empresas-fundamentos",
+    "es": "Valuación de empresas: fundamentos",
+    "pt": "Avaliação de empresas: fundamentos",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-ventas-y-negociacion",
+    "es": "Ventas y negociación",
+    "pt": "Vendas e negociação",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-vigilancia-epidemiologica",
+    "es": "Vigilancia epidemiológica",
+    "pt": "Vigilância epidemiológica",
+    "level": "universidad"
+  },
+  {
+    "key": "sub-vision-por-computadora",
+    "es": "Visión por computadora",
+    "pt": "Visão computacional",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-ADM-101",
+    "es": "Fundamentos de Administración y Teoría Organizacional",
+    "pt": "Fundamentos de Administração e Teoria Organizacional",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-ADM-102",
+    "es": "Matemática Financiera y Estadística Empresarial",
+    "pt": "Matemática Financeira e Estatística Empresarial",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-ADM-103",
+    "es": "Microeconomía y Macroeconomía para la Gestión",
+    "pt": "Microeconomia e Macroeconomia para a Gestão",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-ADM-201",
+    "es": "Contabilidad Financiera y Análisis de Costos",
+    "pt": "Contabilidade Financeira e Análise de Custos",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-ADM-202",
+    "es": "Finanzas Corporativas y Evaluación de Proyectos",
+    "pt": "Finanças Corporativas e Avaliação de Projetos",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-ADM-203",
+    "es": "Gestión del Talento Humano y Comportamiento Organizacional",
+    "pt": "Gestão de Pessoas e Comportamento Organizacional",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-ADM-204",
+    "es": "Fundamentos de Mercadotecnia e Investigación de Mercados",
+    "pt": "Fundamentos de Marketing e Pesquisa de Mercado",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-ADM-301",
+    "es": "Dirección Estratégica y Ventaja Competitiva",
+    "pt": "Gestão Estratégica e Vantagem Competitiva",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-ADM-302",
+    "es": "Gestión de Operaciones, Cadena de Suministro y Calidad",
+    "pt": "Gestão de Operações, Cadeia de Suprimentos e Qualidade",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-ADM-401",
+    "es": "Plan de Negocios, Emprendimiento y Simulación Gerencial",
+    "pt": "Plano de Negócios, Empreendedorismo e Simulação Gerencial",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-CON-101",
+    "es": "Contabilidad Superior y Normas Internacionales (NIIF / IFRS)",
+    "pt": "Contabilidade Avançada e Normas Internacionais (NIIF / IFRS)",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-CON-201",
+    "es": "Contabilidad de Costos Avanzada y Control Presupuestario",
+    "pt": "Contabilidade de Custos Avançada e Controle Orçamentário",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-CON-202",
+    "es": "Derecho Tributario y Régimen Fiscal Comparado",
+    "pt": "Direito Tributário e Regime Fiscal Comparado",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-CON-203",
+    "es": "Mercados Financieros, Valoración de Activos y Gestión de Riesgos",
+    "pt": "Mercados Financeiros, Avaliação de Ativos e Gestão de Riscos",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-CON-301",
+    "es": "Auditoría Financiera, Control Interno y Aseguramiento (NIA)",
+    "pt": "Auditoria Financeira, Controle Interno e Asseguração (NIA)",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-CON-302",
+    "es": "Consolidación de Estados Financieros y Análisis Forense",
+    "pt": "Consolidação de Demonstrações Financeiras e Análise Forense",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-CON-401",
+    "es": "Gobierno Corporativo, Ética Contable (IESBA) y Consultoría Financiera",
+    "pt": "Governança Corporativa, Ética Contábil (IESBA) e Consultoria Financeira",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-DER-101",
+    "es": "Teoría General del Derecho e Introducción a las Ciencias Jurídicas",
+    "pt": "Teoria Geral do Direito e Introdução às Ciências Jurídicas",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-DER-102",
+    "es": "Derecho Constitucional y Derechos Humanos",
+    "pt": "Direito Constitucional e Direitos Humanos",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-DER-201",
+    "es": "Derecho Civil: Personas, Bienes, Obligaciones y Contratos",
+    "pt": "Direito Civil: Pessoas, Bens, Obrigações e Contratos",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-DER-202",
+    "es": "Derecho Penal: Teoría del Delito y Parte Especial",
+    "pt": "Direito Penal: Teoria do Crime e Parte Especial",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-DER-203",
+    "es": "Derecho Administrativo y Regulación Pública",
+    "pt": "Direito Administrativo e Regulação Pública",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-DER-204",
+    "es": "Derecho Mercantil, Societario y del Trabajo",
+    "pt": "Direito Comercial, Societário e do Trabalho",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-DER-301",
+    "es": "Derecho Procesal Civil y Penal (Teoría General del Proceso)",
+    "pt": "Direito Processual Civil e Penal (Teoria Geral do Processo)",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-DER-401",
+    "es": "Argumentación Jurídica, Ética Profesional y Clínica de Casos",
+    "pt": "Argumentação Jurídica, Ética Profissional e Clínica de Casos",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-EDU-101",
+    "es": "Filosofía, Sociología e Historia de la Educación",
+    "pt": "Filosofia, Sociologia e História da Educação",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-EDU-102",
+    "es": "Psicología del Aprendizaje y Neuroeducación",
+    "pt": "Psicologia da Aprendizagem e Neuroeducação",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-EDU-201",
+    "es": "Didáctica General y Diseño Curricular por Competencias",
+    "pt": "Didática Geral e Desenho Curricular por Competências",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-EDU-202",
+    "es": "Evaluación de los Aprendizajes y Diseño de Rúbricas",
+    "pt": "Avaliação da Aprendizagem e Elaboração de Rubricas",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-EDU-203",
+    "es": "Educación Inclusiva, Atención a la Diversidad y DUA",
+    "pt": "Educação Inclusiva, Atenção à Diversidade e DUA",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-EDU-301",
+    "es": "Tecnología Educativa, Diseño Instruccional y Entornos Virtuales",
+    "pt": "Tecnologia Educacional, Design Instrucional e Ambientes Virtuais",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-EDU-401",
+    "es": "Gestión Educativa, Investigación-Acción y Práctica Pedagógica",
+    "pt": "Gestão Educacional, Pesquisa-Ação e Prática Pedagógica",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-ENF-101",
+    "es": "Bases Teóricas y Epistemológicas de la Enfermería",
+    "pt": "Bases Teóricas e Epistemológicas da Enfermagem",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-ENF-102",
+    "es": "Morfofisiología y Microbiología Aplicada a Enfermería",
+    "pt": "Morfofisiologia e Microbiologia Aplicada à Enfermagem",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-ENF-201",
+    "es": "Farmacología Clínica y Administración Segura de Medicamentos",
+    "pt": "Farmacologia Clínica e Administração Segura de Medicamentos",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-ENF-202",
+    "es": "Enfermería Médico-Quirúrgica del Adulto (Teórico)",
+    "pt": "Enfermagem Médico-Cirúrgica do Adulto (Teórico)",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-ENF-203",
+    "es": "Enfermería Materno-Infantil y del Adolescente (Teórico)",
+    "pt": "Enfermagem Materno-Infantil e do Adolescente (Teórico)",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-ENF-301",
+    "es": "Enfermería Comunitaria, Salud Familiar y Atención Primaria",
+    "pt": "Enfermagem Comunitária, Saúde da Família e Atenção Primária",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-ENF-401",
+    "es": "Gestión de Servicios de Enfermería, Calidad y Ética Profesional",
+    "pt": "Gestão de Serviços de Enfermagem, Qualidade e Ética Profissional",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-IND-101",
+    "es": "Cálculo, Álgebra Lineal y Probabilidad para Ingeniería",
+    "pt": "Cálculo, Álgebra Linear e Probabilidade para Engenharia",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-IND-201",
+    "es": "Estudio del Trabajo, Ergonomía y Seguridad Industrial",
+    "pt": "Estudo do Trabalho, Ergonomia e Segurança Industrial",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-IND-202",
+    "es": "Investigación de Operaciones (Programación Lineal y Redes)",
+    "pt": "Pesquisa Operacional (Programação Linear e Redes)",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-IND-203",
+    "es": "Modelos Estocásticos, Teoría de Colas y Simulación",
+    "pt": "Modelos Estocásticos, Teoria das Filas e Simulação",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-IND-301",
+    "es": "Planeación y Control de la Producción e Inventarios",
+    "pt": "Planejamento e Controle da Produção e Estoques",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-IND-302",
+    "es": "Control Estadístico de Calidad y Lean Six Sigma",
+    "pt": "Controle Estatístico da Qualidade e Lean Six Sigma",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-IND-401",
+    "es": "Diseño de Sistemas Productivos, Logísticos y Proyecto de Ingeniería",
+    "pt": "Projeto de Sistemas Produtivos, Logísticos e Projeto de Engenharia",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-MED-101",
+    "es": "Anatomía Humana Descriptiva y Topográfica",
+    "pt": "Anatomia Humana Descritiva e Topográfica",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-MED-102",
+    "es": "Histología, Embriología y Biología Celular Médica",
+    "pt": "Histologia, Embriologia e Biologia Celular Médica",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-MED-103",
+    "es": "Fisiología Médica y Bioquímica Clínica",
+    "pt": "Fisiologia Médica e Bioquímica Clínica",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-MED-201",
+    "es": "Microbiología, Parasitología e Inmunología Médica",
+    "pt": "Microbiologia, Parasitologia e Imunologia Médica",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-MED-202",
+    "es": "Fisiopatología y Anatomía Patológica",
+    "pt": "Fisiopatologia e Anatomia Patológica",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-MED-203",
+    "es": "Farmacología Médica y Terapéutica Racional",
+    "pt": "Farmacologia Médica e Terapêutica Racional",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-MED-301",
+    "es": "Semiología Médica y Razonamiento Clínico (Teórico)",
+    "pt": "Semiologia Médica e Raciocínio Clínico (Teórico)",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-MED-401",
+    "es": "Medicina Basada en la Evidencia, Epidemiología Clínica y Bioética",
+    "pt": "Medicina Baseada em Evidências, Epidemiologia Clínica e Bioética",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-MKT-101",
+    "es": "Comportamiento del Consumidor y Psicología del Mercado",
+    "pt": "Comportamento do Consumidor e Psicologia do Mercado",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-MKT-201",
+    "es": "Investigación de Mercados Cuantitativa, Cualitativa e Insights",
+    "pt": "Pesquisa de Mercado Quantitativa, Qualitativa e Insights",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-MKT-202",
+    "es": "Gestión Estratégica de Marca (Branding), Producto y Precios",
+    "pt": "Gestão Estratégica de Marca (Branding), Produto e Preços",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-MKT-203",
+    "es": "Canales de Distribución, Trade Marketing y Comercio Electrónico",
+    "pt": "Canais de Distribuição, Trade Marketing e Comércio Eletrônico",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-MKT-301",
+    "es": "Marketing Digital, Growth Marketing y Analítica Web",
+    "pt": "Marketing Digital, Growth Marketing e Análise Web",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-MKT-302",
+    "es": "Negocios Internacionales, Comercio Exterior y Ventas B2B",
+    "pt": "Negócios Internacionais, Comércio Exterior e Vendas B2B",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-MKT-401",
+    "es": "Plan Estratégico de Marketing y Dirección Comercial",
+    "pt": "Plano Estratégico de Marketing e Gestão Comercial",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-PSI-101",
+    "es": "Historia, Sistemas Psicológicos y Procesos Básicos",
+    "pt": "História, Sistemas Psicológicos e Processos Básicos",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-PSI-102",
+    "es": "Neurobiología, Neuroanatomía y Psicofisiología",
+    "pt": "Neurobiologia, Neuroanatomia e Psicofisiologia",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-PSI-201",
+    "es": "Psicología del Desarrollo del Ciclo Vital",
+    "pt": "Psicologia do Desenvolvimento ao Longo da Vida",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-PSI-202",
+    "es": "Psicopatología Descriptiva y Sistemas Diagnósticos",
+    "pt": "Psicopatologia Descritiva e Sistemas Diagnósticos",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-PSI-203",
+    "es": "Psicometría y Evaluación Psicológica",
+    "pt": "Psicometria e Avaliação Psicológica",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-PSI-204",
+    "es": "Psicología Social y Comunitaria",
+    "pt": "Psicologia Social e Comunitária",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-PSI-301",
+    "es": "Modelos de Intervención Psicoterapéutica",
+    "pt": "Modelos de Intervenção Psicoterapêutica",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-PSI-401",
+    "es": "Metodología de Investigación Psicológica y Ética Profesional",
+    "pt": "Metodologia de Pesquisa Psicológica e Ética Profissional",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-SIS-101",
+    "es": "Matemática Discreta y Lógica Computacional",
+    "pt": "Matemática Discreta e Lógica Computacional",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-SIS-102",
+    "es": "Fundamentos de Programación y Paradigma Orientado a Objetos",
+    "pt": "Fundamentos de Programação e Paradigma Orientado a Objetos",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-SIS-201",
+    "es": "Estructuras de Datos y Análisis de Algoritmos",
+    "pt": "Estruturas de Dados e Análise de Algoritmos",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-SIS-202",
+    "es": "Bases de Datos Relacionales y NoSQL",
+    "pt": "Bancos de Dados Relacionais e NoSQL",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-SIS-203",
+    "es": "Arquitectura de Computadoras, Sistemas Operativos y Redes",
+    "pt": "Arquitetura de Computadores, Sistemas Operacionais e Redes",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-SIS-301",
+    "es": "Ingeniería de Software y Arquitecturas Modernas",
+    "pt": "Engenharia de Software e Arquiteturas Modernas",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-SIS-302",
+    "es": "Sistemas Distribuidos, Computación en la Nube y Seguridad Aplicada",
+    "pt": "Sistemas Distribuídos, Computação em Nuvem e Segurança Aplicada",
+    "level": "universidad"
+  },
+  {
+    "key": "UNI-SIS-401",
+    "es": "Proyecto Integrador de Ingeniería de Software y Gestión Tecnológica",
+    "pt": "Projeto Integrador de Engenharia de Software e Gestão Tecnológica",
+    "level": "universidad"
+  }
+]

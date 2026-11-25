@@ -1,9 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Users, BookMarked, Cpu, ClipboardCheck, Library, CreditCard, ShieldCheck, Server, Settings, Gauge } from "lucide-react";
 import { protoHead } from "@/components/proto/AppShell";
 
 export const Route = createFileRoute("/panel")({
-  head: () => protoHead("Panel privado", "Prototipo del panel privado del propietario."),
+  head: () => protoHead("Panel privado", "Control privado y gestión editorial de NODEV52."),
   component: Page,
 });
 
@@ -30,6 +30,7 @@ function Page() {
             <div key={l} className="rounded-3xl bg-card p-5 shadow-soft">
               <div className="grid h-11 w-11 place-items-center rounded-2xl bg-accent text-accent-foreground"><I className="h-5 w-5" /></div>
               <p className="mt-4 font-semibold">{l}</p>
+              {l === "Academia" && <Link to="/academia" className="mt-3 inline-block text-sm font-semibold text-primary">Revisión editorial</Link>}
             </div>
           ))}
         </div>

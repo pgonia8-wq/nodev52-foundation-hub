@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { sourceMatchesCountry } from "../../backend/curriculum/source-country";
+import { sourceMatchesCountry, sourceCountryCode } from "../../backend/curriculum/source-country";
 
 describe("fuentes nacionales", () => {
+  it("el editor conserva países escritos como nombre completo y no convierte multipaís", () => {
+    expect(sourceCountryCode("Brasil")).toBe("BR");
+    expect(sourceCountryCode("Argentina")).toBe("AR");
+    expect(sourceCountryCode("Multi-país (ARG, CHL, BRA, COL, SLV, MEX)")).toBe(null);
+  });
   it("no sustituye una fuente mexicana por una argentina", () => {
     expect(sourceMatchesCountry("Argentina", "MX")).toBe(false);
     expect(sourceMatchesCountry("México", "MX")).toBe(true);

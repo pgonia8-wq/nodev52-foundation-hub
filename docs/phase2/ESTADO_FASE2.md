@@ -1,5 +1,9 @@
 # Fase 2 — Academia: estado
 
+## Estado vigente — 25 noviembre 2026
+
+Consultar `CIERRE_G2.md`: A/C/D implementados y probados, E entregado; B (296 materias sin competencias) diferida por el propietario. 459 materias publicadas en catálogo abierto. G2 espera aprobación formal; fase 03 no iniciada. Los apartados siguientes son registros históricos y no sustituyen este estado ni reintroducen el candado 385/334.
+
 Fuente: `docs/foundation/07_FASE_2_ACADEMIA.md`.
 
 | Tarea | Estado |

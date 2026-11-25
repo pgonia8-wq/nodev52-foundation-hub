@@ -25,10 +25,16 @@
 - [ ] Puntos §8 del anexo — bloqueados: decisión del propietario
 
 # Roadmap — Fase 2 (documento académico recibido)
+- [x] A. Catálogo pt-BR y variantes nacionales, sin atribuir fuentes extranjeras.
+- [x] C. Selección persistente de materias, sin pagos ni concesión de derechos comerciales.
+- [x] D. Pantalla editorial protegida con revisión, publicación, versiones e historial.
+- [x] E. Evidencias, pruebas y reporte G2 para aprobación del propietario.
+- [ ] B. Competencias de las 296 materias restantes — diferidas expresamente por el propietario.
+- [ ] Aprobación formal G2 — espera revisión del propietario; fase 03 no iniciada.
 - [x] Conservar los seis archivos complementarios como biblioteca estructurada, sin reemplazar el mapa aprobado.
 - [x] Incorporar la directiva pedagógica y probar contexto nacional sin nivel automático ni requisitos institucionales impuestos.
 - [x] Verificar conservación, referencias cruzadas e idempotencia; documentar límites de la biblioteca y conexión futura al profesor IA (32 pruebas aprobadas).
 - [x] Conservar el documento del propietario y comprobarlo contra el mapa aprobado.
 - [x] Preparar fichas, contratos y referencias nacionales como borradores portables, sin publicación ni alteración del catálogo vigente.
 - [x] Probar integridad, referencias, estados y repetición de la preparación; actualizar la matriz de Fase 2 (20 pruebas aprobadas).
-- [ ] Activación académica — bloqueada: faltan fichas escolares completas, 334 fichas universitarias, revisión curricular/localización y criterios de puntuación.
+- [x] Catálogo abierto activado por el propietario; las cifras históricas 385/334 no son requisitos.

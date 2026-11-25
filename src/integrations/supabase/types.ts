@@ -628,21 +628,27 @@ export type Database = {
           country: string
           id: string
           locale: string
+          origin: string
           subject_stable_key: string
+          version: number
         }
         Insert: {
           alias: string
           country: string
           id?: string
           locale: string
+          origin?: string
           subject_stable_key: string
+          version?: number
         }
         Update: {
           alias?: string
           country?: string
           id?: string
           locale?: string
+          origin?: string
           subject_stable_key?: string
+          version?: number
         }
         Relationships: []
       }
@@ -680,6 +686,35 @@ export type Database = {
             columns: ["source_id"]
             isOneToOne: false
             referencedRelation: "content_sources"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      subject_enrollments: {
+        Row: {
+          selected_at: string
+          selected_by: string
+          student_id: string
+          subject_stable_key: string
+        }
+        Insert: {
+          selected_at?: string
+          selected_by: string
+          student_id: string
+          subject_stable_key: string
+        }
+        Update: {
+          selected_at?: string
+          selected_by?: string
+          student_id?: string
+          subject_stable_key?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subject_enrollments_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "student_profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -964,6 +999,51 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      academic_link_source: {
+        Args: {
+          _country: string
+          _linked: boolean
+          _source: string
+          _subject: string
+        }
+        Returns: undefined
+      }
+      academic_new_version: {
+        Args: { _id: string; _name: string; _note: string }
+        Returns: string
+      }
+      academic_reference_form: { Args: { _fields: Json }; Returns: undefined }
+      academic_save_alias: {
+        Args: {
+          _country: string
+          _label: string
+          _locale: string
+          _subject: string
+        }
+        Returns: undefined
+      }
+      academic_save_source: {
+        Args: {
+          _country: string
+          _id: string
+          _license: string
+          _publisher: string
+          _retrieved: string
+          _reviewed: string
+          _title: string
+          _url: string
+        }
+        Returns: string
+      }
+      academic_source_form: { Args: { _fields: Json }; Returns: string }
+      academic_transition: {
+        Args: {
+          _id: string
+          _note: string
+          _status: Database["public"]["Enums"]["editorial_status"]
+        }
+        Returns: undefined
+      }
       add_co_guardian: {
         Args: { _consent_version: string; _email: string; _student: string }
         Returns: undefined
@@ -1062,8 +1142,13 @@ export type Database = {
         Args: { _accepted: boolean; _document: string; _student?: string }
         Returns: undefined
       }
+      require_academic_editor: { Args: never; Returns: undefined }
       revoke_guardianship: {
         Args: { _reason: string; _student: string }
+        Returns: undefined
+      }
+      select_student_subject: {
+        Args: { _selected: boolean; _student: string; _subject: string }
         Returns: undefined
       }
       sync_majority: { Args: never; Returns: number }

@@ -9,14 +9,14 @@ const nav = [
   { to: "/sincronizacion", l: "Sincronía", I: RefreshCw },
 ] as const;
 
-export function AppShell({ title, back, children, prototype = true }: { title?: string; back?: boolean; children: ReactNode; prototype?: boolean }) {
+export function AppShell({ title, back, children, prototype = true, locale = "es" }: { title?: string; back?: boolean; children: ReactNode; prototype?: boolean; locale?: string }) {
   return (
     <div className="min-h-screen bg-background">
       <div className="mx-auto max-w-md px-5 pb-32 pt-6">
         {title && (
           <header className="mb-6 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3">
             {back ? (
-              <Link to="/" aria-label="Volver" className="grid h-10 w-10 place-items-center rounded-full bg-card shadow-soft">
+              <Link to="/" aria-label={locale === "pt-BR" ? "Voltar" : "Volver"} className="grid h-10 w-10 place-items-center rounded-full bg-card shadow-soft">
                 <ArrowLeft className="h-4 w-4" />
               </Link>
             ) : <span />}
@@ -39,7 +39,7 @@ export function AppShell({ title, back, children, prototype = true }: { title?: 
                 activeProps={{ className: "bg-accent text-accent-foreground" }}
               >
                 <I className="h-5 w-5" />
-                {l}
+                {locale === "pt-BR" ? ({ Inicio: "Início", Aulas: "Aulas", Progreso: "Progresso", Sincronía: "Sincronia" }[l]) : l}
               </Link>
             </li>
           ))}

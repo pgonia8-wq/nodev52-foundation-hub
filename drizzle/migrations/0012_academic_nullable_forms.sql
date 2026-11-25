@@ -1,0 +1,6 @@
+CREATE OR REPLACE FUNCTION public.academic_source_form(_fields jsonb) RETURNS uuid LANGUAGE sql SET search_path=public AS $$ SELECT public.academic_save_source(nullif(_fields->>'id','')::uuid,_fields->>'title',nullif(_fields->>'url',''),nullif(_fields->>'publisher',''),_fields->>'license',nullif(_fields->>'country',''),nullif(_fields->>'retrieved','')::date,nullif(_fields->>'reviewed','')::date) $$;
+REVOKE ALL ON FUNCTION public.academic_source_form(jsonb) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.academic_source_form(jsonb) TO authenticated;
+CREATE OR REPLACE FUNCTION public.academic_reference_form(_fields jsonb) RETURNS void LANGUAGE sql SET search_path=public AS $$ SELECT public.academic_link_source((_fields->>'subject')::uuid,(_fields->>'source')::uuid,nullif(_fields->>'country',''),(_fields->>'linked')::boolean) $$;
+REVOKE ALL ON FUNCTION public.academic_reference_form(jsonb) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.academic_reference_form(jsonb) TO authenticated;
