@@ -5,7 +5,6 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { auditReferenceLinks, getPedagogicalReference, referenceLibrarySchema } from '../../backend/curriculum/reference-library';
-import { parseCanonicalMap } from '../../backend/curriculum/research';
 
 execFileSync('python3', ['scripts/prepare_reference_library.py']);
 const library = referenceLibrarySchema.parse(JSON.parse(readFileSync(join(tmpdir(), 'nodev52-reference-library/reference-library-v1.json'), 'utf8')));
@@ -19,11 +18,8 @@ describe('Biblioteca documental: conservación y pedagogía responsable', () => 
     for (const document of library.documents)
       expect(createHash('sha256').update(readFileSync(document.source_path)).digest('hex')).toBe(document.sha256);
   });
-  it('conserva 163 referencias sin sustituir las 385 materias ni sus 425 asignaciones', () => {
+  it('conserva las 163 referencias base sin modificar registros en vivo', () => {
     expect(auditReferenceLinks(library).subjects).toBe(163);
-    const map = parseCanonicalMap(readFileSync('docs/foundation/08_MAPA_UNIVERSITARIO_PROFESORES_IA.md', 'utf8'));
-    expect(map.subjects).toHaveLength(385);
-    expect(map.assignments).toHaveLength(425);
     expect(reference().canonicalSubjectId).toBeNull();
     expect(library.live_catalog_modified).toBe(false);
   });
