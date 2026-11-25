@@ -47,6 +47,51 @@ export type Database = {
         }
         Relationships: []
       }
+      commercial_tariffs: {
+        Row: {
+          amount_minor: number
+          available: boolean
+          country: string
+          created_at: string
+          created_by: string | null
+          currency: string
+          effective_at: string
+          id: string
+          program_code: string
+          published_at: string | null
+          published_by: string | null
+          status: string
+        }
+        Insert: {
+          amount_minor: number
+          available?: boolean
+          country: string
+          created_at?: string
+          created_by?: string | null
+          currency: string
+          effective_at?: string
+          id?: string
+          program_code: string
+          published_at?: string | null
+          published_by?: string | null
+          status?: string
+        }
+        Update: {
+          amount_minor?: number
+          available?: boolean
+          country?: string
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          effective_at?: string
+          id?: string
+          program_code?: string
+          published_at?: string | null
+          published_by?: string | null
+          status?: string
+        }
+        Relationships: []
+      }
       competencies: {
         Row: {
           description: string
@@ -622,6 +667,38 @@ export type Database = {
         }
         Relationships: []
       }
+      student_study_plans: {
+        Row: {
+          choice: Json
+          student_id: string
+          subject_stable_key: string
+          updated_at: string
+          updated_by: string
+        }
+        Insert: {
+          choice: Json
+          student_id: string
+          subject_stable_key: string
+          updated_at?: string
+          updated_by: string
+        }
+        Update: {
+          choice?: Json
+          student_id?: string
+          subject_stable_key?: string
+          updated_at?: string
+          updated_by?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "student_study_plans_student_id_subject_stable_key_fkey"
+            columns: ["student_id", "subject_stable_key"]
+            isOneToOne: true
+            referencedRelation: "subject_enrollments"
+            referencedColumns: ["student_id", "subject_stable_key"]
+          },
+        ]
+      }
       subject_aliases: {
         Row: {
           alias: string
@@ -949,6 +1026,122 @@ export type Database = {
           },
         ]
       }
+      subscription_contracts: {
+        Row: {
+          accepted_amount_minor: number
+          accepted_at: string
+          accepted_by: string
+          country: string
+          currency: string
+          id: string
+          period_end: string | null
+          period_start: string | null
+          provider: string
+          provider_subscription_id: string
+          status: string
+          student_id: string
+          subject_stable_key: string
+          tariff_id: string
+        }
+        Insert: {
+          accepted_amount_minor: number
+          accepted_at: string
+          accepted_by: string
+          country: string
+          currency: string
+          id?: string
+          period_end?: string | null
+          period_start?: string | null
+          provider: string
+          provider_subscription_id: string
+          status: string
+          student_id: string
+          subject_stable_key: string
+          tariff_id: string
+        }
+        Update: {
+          accepted_amount_minor?: number
+          accepted_at?: string
+          accepted_by?: string
+          country?: string
+          currency?: string
+          id?: string
+          period_end?: string | null
+          period_start?: string | null
+          provider?: string
+          provider_subscription_id?: string
+          status?: string
+          student_id?: string
+          subject_stable_key?: string
+          tariff_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subscription_contracts_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "student_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "subscription_contracts_tariff_id_fkey"
+            columns: ["tariff_id"]
+            isOneToOne: false
+            referencedRelation: "commercial_tariffs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tariff_changes: {
+        Row: {
+          action: string
+          actor_id: string | null
+          country: string
+          currency: string
+          effective_at: string
+          id: string
+          new_amount_minor: number
+          previous_amount_minor: number | null
+          program_code: string
+          recorded_at: string
+          tariff_id: string
+        }
+        Insert: {
+          action: string
+          actor_id?: string | null
+          country: string
+          currency: string
+          effective_at: string
+          id?: string
+          new_amount_minor: number
+          previous_amount_minor?: number | null
+          program_code: string
+          recorded_at?: string
+          tariff_id: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          country?: string
+          currency?: string
+          effective_at?: string
+          id?: string
+          new_amount_minor?: number
+          previous_amount_minor?: number | null
+          program_code?: string
+          recorded_at?: string
+          tariff_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tariff_changes_tariff_id_fkey"
+            columns: ["tariff_id"]
+            isOneToOne: false
+            referencedRelation: "commercial_tariffs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       term_variants: {
         Row: {
           country: string
@@ -1151,7 +1344,47 @@ export type Database = {
         Args: { _selected: boolean; _student: string; _subject: string }
         Returns: undefined
       }
+      study_plan_save: {
+        Args: { _choice: Json; _student: string; _subject: string }
+        Returns: undefined
+      }
       sync_majority: { Args: never; Returns: number }
+      tariff_current: {
+        Args: { _country: string }
+        Returns: {
+          amount_minor: number
+          available: boolean
+          country: string
+          created_at: string
+          created_by: string | null
+          currency: string
+          effective_at: string
+          id: string
+          program_code: string
+          published_at: string | null
+          published_by: string | null
+          status: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "commercial_tariffs"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      tariff_publish: { Args: { _id: string }; Returns: undefined }
+      tariff_save: {
+        Args: {
+          _amount: number
+          _available: boolean
+          _country: string
+          _currency: string
+          _effective: string
+          _id: string
+          _program: string
+        }
+        Returns: string
+      }
     }
     Enums: {
       account_type: "adult" | "guardian"

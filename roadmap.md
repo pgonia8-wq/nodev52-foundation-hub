@@ -42,6 +42,13 @@
 # Roadmap — Inicio de fase 3 (Clientes)
 - [x] Registrar aprobación G2 con B pendiente; recibir y conservar la especificación de fase 03.
 - [x] Contratos portables y pruebas de los programas de estudio ya aprobados — 5 pruebas nuevas y 37 de regresión G2 aprobadas; sin activar cobros ni IA.
-- [ ] Condiciones comerciales de suscripción — bloqueado: documento/decisiones del propietario, RMDR-081.
+- [x] Condiciones comerciales oficiales recibidas 25-nov-2026; incorporar documento definitivo.
+- [ ] Gestión de tarifas por país: edición, publicación, vigencia, disponibilidad e historial auditado.
+- [ ] Programa guardado por estudiante/materia y resumen de contratación sin conceder derechos de pago.
+- [ ] Experiencia web real: biblioteca, progreso sin notas ficticias, aulas, historial, tareas, calendario y notificaciones locales.
+- [ ] Experiencias por etapa educativa, conexión, recuperación de sesión y accesibilidad.
+- [ ] Cliente Flutter conectado a identidad y catálogo, planificación y expediente local; configuración Android/iOS.
+- [ ] Cobros de prueba — pendiente autorización del proveedor recomendado; cobros reales requieren verificación.
+- [ ] Pruebas web/móvil, evidencias y reporte de cobertura G3 con bloqueos reales.
 - [ ] Verificación Android/iOS — bloqueado: SDK, configuraciones nativas y dispositivos; no declarar los tres clientes verificados.
 - [ ] Implementación integral y aprobación G3 — siguiente alcance de fase 03; no incluida en la declaración de inicio. Dependencias de aulas/evaluación/sincronización real siguen fases G4/G5/G6.
