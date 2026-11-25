@@ -49,6 +49,20 @@
 - [x] Experiencias por etapa, estado sin conexión y sesión recuperable; auditoría con lectores reales pendiente.
 - [x] Cliente Flutter (código) conectado a identidad y catálogo, planificación y expediente local; configuración Android/iOS.
 - [ ] Cobros de prueba — autorizados, pero el formulario de alta se canceló; reintentar cuando el propietario lo complete; cobros reales requieren verificación.
-- [ ] Pruebas web/móvil, evidencias y reporte de cobertura G3 con bloqueos reales.
+- [x] Pruebas web, evidencias y reporte G3 (57 pruebas; ver docs/phase3/CIERRE_G3.md).
 - [ ] Verificación Android/iOS — bloqueado: SDK, configuraciones nativas y dispositivos; no declarar los tres clientes verificados.
-- [ ] Implementación integral y aprobación G3 — siguiente alcance de fase 03; no incluida en la declaración de inicio. Dependencias de aulas/evaluación/sincronización real siguen fases G4/G5/G6.
+- [x] Aprobación G3 — propietario cierra fase 03 el 25-nov-2026 con pendientes marcados.
+- [ ] PENDIENTE G3: verificación con personal de la pantalla de tarifas y rechazo a no personal.
+- [ ] PENDIENTE G3: Kotlin nativo Android, rotación y reinstalación en dispositivos.
+- [ ] PENDIENTE G3: auditoría con lectores de pantalla reales; subtítulos dependen de aulas.
+
+# Roadmap — Fase 4 (Profesores IA y orquestación)
+- [x] Conservar especificación (docs/foundation/12_FASE_4_IA.md) y abrir G4.
+- [ ] Orquestador backend: valida usuario, suscripción, materia, aula, sesión, edad y permisos.
+- [ ] Interfaz común de proveedores + adaptador OpenAI; claves solo en backend.
+- [ ] Memoria pedagógica, objetivos, historial y progreso persistidos en NODEV52.
+- [ ] Profesores aislados por materia/aula; contexto mínimo relevante.
+- [ ] Streaming, cancelación, timeouts, reintentos, fallback y trazabilidad.
+- [ ] Límites internos de uso/costo sin cobrar IA adicional.
+- [ ] Filtros de seguridad y escalamiento — requiere políticas aprobadas.
+- [ ] Pruebas G4 (aislamiento, adversariales, sustitución, timeout, secretos, memoria, carga) y aprobación.
