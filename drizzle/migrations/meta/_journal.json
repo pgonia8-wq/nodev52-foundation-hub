@@ -64,6 +64,20 @@
       "when": 1795576999653,
       "tag": "0008_migration",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1795578115977,
+      "tag": "0009_country_sources_and_incomplete_registration",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1795578243897,
+      "tag": "0010_validate_national_source_provenance",
+      "breakpoints": true
     }
   ]
 }

@@ -1,4 +1,5 @@
-import { createFileRoute, useNavigate, Navigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate, Navigate, Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
@@ -85,6 +86,8 @@ function Page() {
           );
         })}
       </div>
+
+      {!isGuardian && d.students.length === 0 && <Button asChild className="mt-4 h-12 w-full rounded-2xl"><Link to="/onboarding">Completar o corregir mi registro</Link></Button>}
 
       {isGuardian && (
         adding ? (

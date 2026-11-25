@@ -1,6 +1,7 @@
 /** Pure, offline reference lookup. No model, database, enrollment or grading calls. */
 import { z } from 'zod';
 import { COUNTRIES } from './research';
+import { sourceMatchesCountry } from './source-country';
 
 const rowSchema = z.object({ row: z.number(), fields: z.record(z.string(), z.string().nullable()) });
 const documentSchema = z.object({
@@ -104,7 +105,10 @@ export function getPedagogicalReference(library: ReferenceLibrary, referenceSubj
       .map(row => ({ documentId: row.document_id, row: row.row,
         referenceSubjectId: row.fields['Codigo_Materia_Provee'],
         knowledgeSuggestion: row.fields['Competencia_Requerida'], role: 'advisory', enforced: false })),
-    sourceReferences: sourceIds.map(id => {
+    sourceReferences: sourceIds.filter(id => {
+      const source = sources.find(row => row.fields['ID_Fuente'] === id);
+      return sourceMatchesCountry(source?.fields['Pais_o_Alcance'], learner.declaredCountry);
+    }).map(id => {
       const source = sources.find(row => row.fields['ID_Fuente'] === id);
       return { id, documentId: source?.document_id ?? null, row: source?.row ?? null,
         url: source?.fields['URL_Directa'] ?? null, resolved: Boolean(source),

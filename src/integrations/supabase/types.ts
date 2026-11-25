@@ -785,6 +785,39 @@ export type Database = {
         }
         Relationships: []
       }
+      subject_source_references: {
+        Row: {
+          country: string | null
+          source_id: string
+          subject_id: string
+        }
+        Insert: {
+          country?: string | null
+          source_id: string
+          subject_id: string
+        }
+        Update: {
+          country?: string | null
+          source_id?: string
+          subject_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subject_source_references_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "content_sources"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "subject_source_references_subject_id_fkey"
+            columns: ["subject_id"]
+            isOneToOne: false
+            referencedRelation: "subjects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       subject_units: {
         Row: {
           id: string

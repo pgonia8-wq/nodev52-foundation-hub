@@ -2,6 +2,12 @@
 export type EduLevel = "primaria" | "secundaria" | "universidad";
 export interface LevelSubject { id: string; name: string; level: EduLevel }
 
+export function searchSubjects(subjects: readonly LevelSubject[], query: string): LevelSubject[] {
+  const normalize = (text: string) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("es");
+  const terms = normalize(query).trim().split(/\s+/).filter(Boolean);
+  return subjects.filter((subject) => terms.every((term) => normalize(subject.name).includes(term)));
+}
+
 /** Extrae el número de año/grado de un texto declarado ("4.º", "2do") o del nombre ("— 1° Grado", "— Año 3"). */
 export function gradeNumber(text: string | null | undefined, fromName = false): number | null {
   if (!text) return null;

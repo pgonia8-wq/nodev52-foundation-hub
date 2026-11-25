@@ -30,6 +30,14 @@ describe('Biblioteca documental: conservación y pedagogía responsable', () => 
     expect(reference('MX').countryContext.observedTerminology).toContain('Saberes y Pensamiento Científico');
     expect(reference('MX').countryContext.isOfficialEquivalence).toBe(false);
   });
+  it('muestra solo la fuente documentada del país, sin reemplazo argentino', () => {
+    expect(reference('MX').sourceReferences.map(source => source.id)).toEqual(['SRC-MEX-001']);
+    expect(reference('CL').sourceReferences.map(source => source.id)).toEqual(['SRC-CHL-001']);
+    expect(reference('AR').sourceReferences.map(source => source.id)).toEqual(['SRC-ARG-001']);
+  });
+  it('no usa referencias universitarias multipaís como fuente mexicana específica', () => {
+    expect(getPedagogicalReference(library, 'UNI-ADM-101', { declaredCountry: 'MX' }).sourceReferences).toEqual([]);
+  });
   it('país y grado no producen diagnóstico ni excluyen a quien tiene cinco años', () => {
     const context = reference();
     expect(context.individualContext.age).toBe(5);

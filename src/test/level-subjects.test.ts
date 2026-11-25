@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { groupForStudent, type LevelSubject } from "@/lib/academia/levelSubjects";
+import { groupForStudent, searchSubjects, type LevelSubject } from "@/lib/academia/levelSubjects";
 
 const s = (id: string, name: string, level: LevelSubject["level"]): LevelSubject => ({ id, name, level });
 const all = [
@@ -19,5 +19,13 @@ describe("materias por nivel", () => {
   it("universidad no ve materias escolares", () => {
     const r = groupForStudent(all, "universidad", "");
     expect([...r.current, ...r.rest].map((x) => x.id)).toEqual(["4"]);
+  });
+  it("la búsqueda por nombre ignora acentos y no añade otros niveles", () => {
+    const groups = groupForStudent(all, "primaria", "4.º");
+    expect(searchSubjects(groups.current, "matematicas").map((x) => x.id)).toEqual(["1"]);
+    expect(searchSubjects([...groups.current, ...groups.rest], "calculo")).toEqual([]);
+  });
+  it("búsqueda vacía conserva el orden del año", () => {
+    expect(searchSubjects(all, " ").map((x) => x.id)).toEqual(["1", "2", "3", "4"]);
   });
 });

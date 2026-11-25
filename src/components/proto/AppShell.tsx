@@ -9,7 +9,7 @@ const nav = [
   { to: "/sincronizacion", l: "Sincronía", I: RefreshCw },
 ] as const;
 
-export function AppShell({ title, back, children }: { title?: string; back?: boolean; children: ReactNode }) {
+export function AppShell({ title, back, children, prototype = true }: { title?: string; back?: boolean; children: ReactNode; prototype?: boolean }) {
   return (
     <div className="min-h-screen bg-background">
       <div className="mx-auto max-w-md px-5 pb-32 pt-6">
@@ -23,9 +23,9 @@ export function AppShell({ title, back, children }: { title?: string; back?: boo
             <h1 className="truncate text-2xl font-semibold">{title}</h1>
           </header>
         )}
-        <p className="mb-4 inline-flex rounded-full bg-card px-3 py-1 text-xs text-muted-foreground shadow-soft">
+        {prototype && <p className="mb-4 inline-flex rounded-full bg-card px-3 py-1 text-xs text-muted-foreground shadow-soft">
           Prototipo · datos de ejemplo
-        </p>
+        </p>}
         {children}
       </div>
       <nav className="fixed inset-x-0 bottom-4 z-10 mx-auto w-[calc(100%-2rem)] max-w-sm rounded-full bg-card/90 p-1.5 shadow-float backdrop-blur">

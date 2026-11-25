@@ -1,4 +1,10 @@
 # Roadmap — Fase 0 (Fundamentos)
+## Ajustes solicitados 25-nov-2026
+- [x] Fuentes por país sin sustituciones extranjeras; conservar todas las referencias documentadas.
+- [x] Búsqueda visible de materias por nombre, respetando nivel y año.
+- [x] Permitir corregir el tipo de cuenta antes de registrar un estudiante; recorrido y protecciones probados con cuentas desechables (29 pruebas).
+- [x] Revisado el documento de Fase 02: no incluye suscripciones; no se añaden (decisión del propietario).
+
 - [x] 1. Inspección del estado real
 - [x] 2. ADRs (backend aprobado; resto propuestos)
 - [x] 3. Estructura de repositorio (carpetas por plataforma)
