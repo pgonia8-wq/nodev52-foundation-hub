@@ -2,9 +2,9 @@
 
 Fecha: 25 noviembre 2026. Alcance autorizado: A, C, D, E juntos; B pendiente.
 
-## Resultado para revisión del propietario
+## Resultado y aprobación del propietario
 
-A, C y D implementados y probados; E documentado en este informe. G2 queda **lista para revisión, no aprobada automáticamente**. La fase 03 no se ha iniciado. No se ha publicado el sitio.
+A, C y D implementados y probados; E documentado en este informe. **G2 aprobada y fase 02 cerrada por el propietario el 25 de noviembre de 2026**, mediante: «Fase 02 cerrada, marcar pendiente B de fase 02. Iniciamos fase 03». B permanece pendiente; el cierre no declara resueltas sus competencias. La fase 03 queda autorizada para iniciar según el documento recibido. No se ha publicado el sitio.
 
 | Punto | Entrega |
 |---|---|
@@ -64,4 +64,4 @@ La repetición de la biblioteca documental está cubierta por sus pruebas de ide
 
 **B pendiente** hasta recibir/documentar las competencias restantes. No se declara cumplimiento de ese criterio original: el propietario autorizó diferirlo. Fuentes sin revisión jurídica y licencias no confirmadas siguen explícitas; no se certifica un currículo nacional exhaustivo. Traducciones son del catálogo/navegación, no contratos IA ni contenido de clases. Flutter y aislamiento de ambientes son pendientes anteriores, fuera del alcance A/C/D/E.
 
-**Solicitud de aprobación:** revisar el catálogo y la gestión editorial, aceptar la deuda B y aprobar formalmente G2 antes de iniciar fase 03. El documento de construcción de fase 03 será necesario antes de implementarla.
+**Aprobación registrada:** el propietario acepta el cierre G2 manteniendo B pendiente y autoriza iniciar fase 03. Se recibió `08_FASE_3_CLIENTES.docx`; su incorporación y el estado inicial se documentan en `docs/phase3/INICIO_G3.md`. Esta aprobación no autoriza despliegue productivo.

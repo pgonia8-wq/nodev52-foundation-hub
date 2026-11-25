@@ -30,7 +30,7 @@
 - [x] D. Pantalla editorial protegida con revisión, publicación, versiones e historial.
 - [x] E. Evidencias, pruebas y reporte G2 para aprobación del propietario.
 - [ ] B. Competencias de las 296 materias restantes — diferidas expresamente por el propietario.
-- [ ] Aprobación formal G2 — espera revisión del propietario; fase 03 no iniciada.
+- [x] Aprobación formal G2 — propietario cierra fase 02 el 25-nov-2026 manteniendo B pendiente y autoriza iniciar fase 03.
 - [x] Conservar los seis archivos complementarios como biblioteca estructurada, sin reemplazar el mapa aprobado.
 - [x] Incorporar la directiva pedagógica y probar contexto nacional sin nivel automático ni requisitos institucionales impuestos.
 - [x] Verificar conservación, referencias cruzadas e idempotencia; documentar límites de la biblioteca y conexión futura al profesor IA (32 pruebas aprobadas).
@@ -38,3 +38,10 @@
 - [x] Preparar fichas, contratos y referencias nacionales como borradores portables, sin publicación ni alteración del catálogo vigente.
 - [x] Probar integridad, referencias, estados y repetición de la preparación; actualizar la matriz de Fase 2 (20 pruebas aprobadas).
 - [x] Catálogo abierto activado por el propietario; las cifras históricas 385/334 no son requisitos.
+
+# Roadmap — Inicio de fase 3 (Clientes)
+- [x] Registrar aprobación G2 con B pendiente; recibir y conservar la especificación de fase 03.
+- [x] Contratos portables y pruebas de los programas de estudio ya aprobados — 5 pruebas nuevas y 37 de regresión G2 aprobadas; sin activar cobros ni IA.
+- [ ] Condiciones comerciales de suscripción — bloqueado: documento/decisiones del propietario, RMDR-081.
+- [ ] Verificación Android/iOS — bloqueado: SDK, configuraciones nativas y dispositivos; no declarar los tres clientes verificados.
+- [ ] Implementación integral y aprobación G3 — siguiente alcance de fase 03; no incluida en la declaración de inicio. Dependencias de aulas/evaluación/sincronización real siguen fases G4/G5/G6.

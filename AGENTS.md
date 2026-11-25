@@ -41,3 +41,4 @@ use the editor.
 - Catalog names use versioned portable pt-BR labels and country-scoped editorial aliases, never national equivalences; paginate open-ended catalog reads to avoid silent truncation.
 - Subject selections use an enrollment port and an authenticated, level-checked database adapter, separate from payment entitlements, so choosing a subject never grants paid AI access.
 - Editorial writes use guarded SQL RPCs requiring a protected staff role and aal2; immutable published subjects are revised by copying dependent academic records into a new draft version, preserving stable-key selections and audit history.
+- Study-program choices and weekly workload calculations live in provider-free contracts and backend/clients modules, separate from subscriptions and entitlements, so planning a rhythm cannot grant paid access.
