@@ -44,3 +44,4 @@ use the editor.
 - Study-program choices and weekly workload calculations live in provider-free contracts and backend/clients modules, separate from subscriptions and entitlements, so planning a rhythm cannot grant paid access.
 - Commercial tariffs are versioned rows in `commercial_tariffs` (published rows immutable, changes logged in `tariff_changes`) read via `tariff_current`; clients never hard-code prices, and accepted prices live immutably in `subscription_contracts` written only by a verified payment adapter.
 - Student tasks/history are Local First: encrypted on-device (web AES-GCM+PBKDF2 in IndexedDB, Flutter AES-GCM with Keychain/Keystore key), never stored in Cloud.
+- AI teachers call the model only through a provider port with a Lovable AI Gateway adapter (server-side); keeps the provider swappable per ADR-001.
