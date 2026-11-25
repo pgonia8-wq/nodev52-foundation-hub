@@ -34,3 +34,4 @@ use the editor.
 - Backend logic goes through ports/adapters with standard SQL so Lovable Cloud can be swapped later (ADR-001).
 - Phase 0 screens under `src/routes/{materias,aula,clase,evaluacion,informe,sincronizacion,panel}.tsx` are prototypes with example data only, built on `src/components/proto/AppShell.tsx`.
 - Per-subject training scope/warning lives in `subject_scope_config` (staff-only, audited), never in AI-teacher contracts or as a visible subject label — keeps scope independent of contracts and publication.
+- Partial academic research is prepared through the provider-free `backend/curriculum/research.ts` validator and offline `scripts/import_academic_research.ts` into a versioned research bundle; it must match the approved canonical map and cannot write live catalog records or promote drafts — research receipt is not curricular approval.

@@ -4,11 +4,11 @@ Fuente: `docs/foundation/07_FASE_2_ACADEMIA.md`.
 
 | Tarea | Estado |
 |---|---|
-| 1. Importar especificación internacional + 6 paquetes nacionales | **Bloqueado**: falta el archivo del propietario |
+| 1. Importar especificación internacional + 6 paquetes nacionales | **Archivo recibido y preparación portable realizada (25-nov-2026)**. Referencia parcial internacional + seis nacionales en borrador; no cargadas al catálogo operativo ni aprobadas como paquetes completos |
 | 2. Modelo niveles/grados/materias/unidades/competencias/prerrequisitos/objetivos/versiones | Hecho |
-| 3. Variantes de idioma y términos por país | Estructura hecha; contenido bloqueado por (1) |
-| 4. Catálogo Primaria/Secundaria | **Bloqueado** por (1) |
-| 5. Catálogo universitario | 10 carreras + 5 especialidades cargadas como borrador (RMDR-019/020); materias y prerrequisitos bloqueados por RMDR-021 |
+| 3. Variantes de idioma y términos por país | Estructura hecha; denominaciones observadas conservadas en preparación. No importadas como alias/equivalencias oficiales; traducción nueva pt-BR pendiente |
+| 4. Catálogo Primaria/Secundaria | **Bloqueado por cobertura incompleta**, ya no por ausencia de archivo: faltan fichas por país/grado/materia y referentes completos |
+| 5. Catálogo universitario | 15 programas / 385 materias / 425 asignaciones vigentes sin alteración. Preparadas aparte 51 fichas y 51 contratos borrador; 334 fichas, revisión curricular y dependencias completas pendientes |
 | 6. Fuente, licencia, procedencia, fecha, revisión, país/nivel | Hecho |
 | 7. Flujo editorial borrador→revisión→aprobado→publicado→retirado + versiones | Hecho, con historial |
 
@@ -16,7 +16,7 @@ Fuente: `docs/foundation/07_FASE_2_ACADEMIA.md`.
 No publicar carrera sin mapa completo revisado · transiciones editoriales inválidas bloqueadas · sin ciclos de prerrequisitos · sin duplicados de identificador+versión · materia publicada exige fuente y competencias · publicada es inmutable (se crea versión nueva) · retiro conserva historial.
 
 ## Pendiente
-Importador (depende del formato del archivo curricular) · comparación con fuentes oficiales · pantalla editorial interna · evidencias visuales.
+Carga operativa posterior a revisión curricular · comparación exhaustiva con fuentes oficiales · pantalla editorial interna · evidencias visuales. La preparación documental idempotente ya existe, pero no sustituye una importación en Lovable Cloud.
 
 ## Importación del mapa universitario (24-nov-2026)
 Fuente: `docs/foundation/08_MAPA_UNIVERSITARIO_PROFESORES_IA.md` (registrada como fuente, licencia interna).
@@ -30,7 +30,7 @@ Fuente: `docs/foundation/08_MAPA_UNIVERSITARIO_PROFESORES_IA.md` (registrada com
 - Prerrequisitos y competencias de cada materia; por eso ninguna carrera tiene el mapa completo y ninguna puede publicarse.
 - Contenido de los contratos (resultados, unidades, rúbricas, fuentes por jurisdicción).
 - Alias locales por país.
-- Primaria y Secundaria: currículo internacional y 6 paquetes nacionales siguen sin recibirse.
+- Primaria y Secundaria: referencia internacional y seis referencias nacionales recibidas el 25-nov-2026; el propio documento declara que las fichas escolares y la cobertura completa aún no están desarrolladas.
 
 ## Corrección: alcance formativo y aviso desplegable (24-nov-2026)
 - La clasificación "teórica/simulada" ya no se muestra; queda retirada en datos (`subjects.practice_mode`, DEPRECATED) sin borrarse.
@@ -38,3 +38,17 @@ Fuente: `docs/foundation/08_MAPA_UNIVERSITARIO_PROFESORES_IA.md` (registrada com
 - 101 materias revisadas una por una: 45 con aviso, 56 sin aviso. Estado "propuesta" hasta aprobación del propietario. Competencias externas y supervisión se dejan vacías (no se inventan).
 - Aviso: `src/components/academia/ScopeNotice.tsx` (web), `mobile/lib/widgets/scope_notice.dart` (Android/iOS, sin compilar: falta SDK). Panel: `/alcance-materias`.
 - Pruebas: `src/test/academia-scope.test.ts`; `tests/db/aviso_alcance_regresion.sql` → importación repetida idéntica (15/385/425/385, huellas iguales), aviso no bloquea publicación, contrato incompleto bloqueado.
+
+## Recepción del documento maestro académico (25-nov-2026)
+- Original íntegro: `docs/foundation/09_DOCUMENTO_MAESTRO_ACADEMICO_v1.md`.
+- SHA-256 del archivo recibido: `34d4c8366096c67801e1d4ed90c204200925c18d3953fe04da7f7f7837281a14`.
+- Preparación portable: `backend/curriculum/research/nodev52-academic-v1.json`; validador `backend/curriculum/research.ts`; comando `scripts/import_academic_research.ts`.
+- Conserva el mapa aprobado exactamente, comprobado también con el importador Python anterior: 15 programas, 385 materias únicas, 425 asignaciones.
+- Extrae 51 fichas de 28 campos, 215 unidades, 169 resultados observables, 51 contratos de 25 claves, 218 referencias y 69 esquemas de especialización. Son **borradores de investigación**, no contenidos aprobados ni contratos operativos.
+- Referencia internacional y AR/CL/BR/CO/SV/MX separadas; idioma BR `pt-BR`. Los apartados nacionales originales se preservan sin convertir síntesis por ciclo en materias anuales o equivalencias.
+- Las 218 referencias incluyen citas/intentos/documentos internos; no significan 218 fuentes íntegramente revisadas, vigentes o con licencia comercial.
+- Prerrequisitos institucionales quedan como referencias documentales, no aristas obligatorias globales. No se asignan notas mínimas, ponderaciones ni homologaciones.
+- No se cambian datos de Lovable Cloud, contratos operativos, avisos, tutores, expedientes, conversaciones, pantallas ni publicación. La preparación debe revisarse antes de diseñar una carga operativa en el esquema existente.
+- La preparación repetida devuelve `unchanged`; cambios del mismo borrador se rechazan en lugar de sobrescribirlo. No confundir esta comprobación de archivos con una importación repetida en la base de datos.
+- Evidencia y comandos: `docs/phase2/RECEPCION_DOCUMENTO_ACADEMICO.md`.
+- **G2 sigue abierta:** recibir un archivo parcial no cumple los criterios de cobertura, revisión, publicación ni aceptación final de la fase.
