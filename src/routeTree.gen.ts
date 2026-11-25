@@ -24,10 +24,12 @@ import { Route as AuthenticatedAcademiaRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedAlcanceMateriasRouteImport } from './routes/_authenticated/alcance-materias'
 import { Route as AuthenticatedAlertasRouteImport } from './routes/_authenticated/alertas'
 import { Route as AuthenticatedAulaIaRouteImport } from './routes/_authenticated/aula-ia'
+import { Route as AuthenticatedAvisosRouteImport } from './routes/_authenticated/avisos'
 import { Route as AuthenticatedCuentaRouteImport } from './routes/_authenticated/cuenta'
 import { Route as AuthenticatedEstudioRouteImport } from './routes/_authenticated/estudio'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
 import { Route as AuthenticatedTarifasRouteImport } from './routes/_authenticated/tarifas'
+import { Route as ApiPublicTeacherRouteImport } from './routes/api/public/teacher'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -104,6 +106,11 @@ const AuthenticatedAulaIaRoute = AuthenticatedAulaIaRouteImport.update({
   path: '/aula-ia',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedAvisosRoute = AuthenticatedAvisosRouteImport.update({
+  id: '/avisos',
+  path: '/avisos',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 const AuthenticatedCuentaRoute = AuthenticatedCuentaRouteImport.update({
   id: '/cuenta',
   path: '/cuenta',
@@ -124,6 +131,11 @@ const AuthenticatedTarifasRoute = AuthenticatedTarifasRouteImport.update({
   path: '/tarifas',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const ApiPublicTeacherRoute = ApiPublicTeacherRouteImport.update({
+  id: '/api/public/teacher',
+  path: '/api/public/teacher',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -140,10 +152,12 @@ export interface FileRoutesByFullPath {
   '/alcance-materias': typeof AuthenticatedAlcanceMateriasRoute
   '/alertas': typeof AuthenticatedAlertasRoute
   '/aula-ia': typeof AuthenticatedAulaIaRoute
+  '/avisos': typeof AuthenticatedAvisosRoute
   '/cuenta': typeof AuthenticatedCuentaRoute
   '/estudio': typeof AuthenticatedEstudioRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/tarifas': typeof AuthenticatedTarifasRoute
+  '/api/public/teacher': typeof ApiPublicTeacherRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -160,10 +174,12 @@ export interface FileRoutesByTo {
   '/alcance-materias': typeof AuthenticatedAlcanceMateriasRoute
   '/alertas': typeof AuthenticatedAlertasRoute
   '/aula-ia': typeof AuthenticatedAulaIaRoute
+  '/avisos': typeof AuthenticatedAvisosRoute
   '/cuenta': typeof AuthenticatedCuentaRoute
   '/estudio': typeof AuthenticatedEstudioRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/tarifas': typeof AuthenticatedTarifasRoute
+  '/api/public/teacher': typeof ApiPublicTeacherRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -182,10 +198,12 @@ export interface FileRoutesById {
   '/_authenticated/alcance-materias': typeof AuthenticatedAlcanceMateriasRoute
   '/_authenticated/alertas': typeof AuthenticatedAlertasRoute
   '/_authenticated/aula-ia': typeof AuthenticatedAulaIaRoute
+  '/_authenticated/avisos': typeof AuthenticatedAvisosRoute
   '/_authenticated/cuenta': typeof AuthenticatedCuentaRoute
   '/_authenticated/estudio': typeof AuthenticatedEstudioRoute
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
   '/_authenticated/tarifas': typeof AuthenticatedTarifasRoute
+  '/api/public/teacher': typeof ApiPublicTeacherRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -204,10 +222,12 @@ export interface FileRouteTypes {
     | '/alcance-materias'
     | '/alertas'
     | '/aula-ia'
+    | '/avisos'
     | '/cuenta'
     | '/estudio'
     | '/onboarding'
     | '/tarifas'
+    | '/api/public/teacher'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -224,10 +244,12 @@ export interface FileRouteTypes {
     | '/alcance-materias'
     | '/alertas'
     | '/aula-ia'
+    | '/avisos'
     | '/cuenta'
     | '/estudio'
     | '/onboarding'
     | '/tarifas'
+    | '/api/public/teacher'
   id:
     | '__root__'
     | '/'
@@ -245,10 +267,12 @@ export interface FileRouteTypes {
     | '/_authenticated/alcance-materias'
     | '/_authenticated/alertas'
     | '/_authenticated/aula-ia'
+    | '/_authenticated/avisos'
     | '/_authenticated/cuenta'
     | '/_authenticated/estudio'
     | '/_authenticated/onboarding'
     | '/_authenticated/tarifas'
+    | '/api/public/teacher'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -263,6 +287,7 @@ export interface RootRouteChildren {
   PanelRoute: typeof PanelRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SincronizacionRoute: typeof SincronizacionRoute
+  ApiPublicTeacherRoute: typeof ApiPublicTeacherRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -372,6 +397,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAulaIaRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/avisos': {
+      id: '/_authenticated/avisos'
+      path: '/avisos'
+      fullPath: '/avisos'
+      preLoaderRoute: typeof AuthenticatedAvisosRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/cuenta': {
       id: '/_authenticated/cuenta'
       path: '/cuenta'
@@ -400,6 +432,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTarifasRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/api/public/teacher': {
+      id: '/api/public/teacher'
+      path: '/api/public/teacher'
+      fullPath: '/api/public/teacher'
+      preLoaderRoute: typeof ApiPublicTeacherRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -408,6 +447,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedAlcanceMateriasRoute: typeof AuthenticatedAlcanceMateriasRoute
   AuthenticatedAlertasRoute: typeof AuthenticatedAlertasRoute
   AuthenticatedAulaIaRoute: typeof AuthenticatedAulaIaRoute
+  AuthenticatedAvisosRoute: typeof AuthenticatedAvisosRoute
   AuthenticatedCuentaRoute: typeof AuthenticatedCuentaRoute
   AuthenticatedEstudioRoute: typeof AuthenticatedEstudioRoute
   AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
@@ -419,6 +459,7 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedAlcanceMateriasRoute: AuthenticatedAlcanceMateriasRoute,
   AuthenticatedAlertasRoute: AuthenticatedAlertasRoute,
   AuthenticatedAulaIaRoute: AuthenticatedAulaIaRoute,
+  AuthenticatedAvisosRoute: AuthenticatedAvisosRoute,
   AuthenticatedCuentaRoute: AuthenticatedCuentaRoute,
   AuthenticatedEstudioRoute: AuthenticatedEstudioRoute,
   AuthenticatedOnboardingRoute: AuthenticatedOnboardingRoute,
@@ -441,6 +482,7 @@ const rootRouteChildren: RootRouteChildren = {
   PanelRoute: PanelRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SincronizacionRoute: SincronizacionRoute,
+  ApiPublicTeacherRoute: ApiPublicTeacherRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

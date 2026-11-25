@@ -57,6 +57,7 @@
 - [ ] PENDIENTE G3: auditoría con lectores de pantalla reales; subtítulos dependen de aulas.
 
 # Roadmap — Fase 4 (Profesores IA y orquestación)
+- [ ] Solicitud 25-nov-2026: completar G4, sin cuotas comerciales; política maestra redactada; informes al cierre del día y alerta inmediata; verificar aula real, memoria, cancelación, aislamiento y carga.
 - [x] Conservar especificación (docs/foundation/12_FASE_4_IA.md) y abrir G4.
 - [ ] Orquestador backend: valida usuario, suscripción, materia, aula, sesión, edad y permisos.
 - [ ] Interfaz común de proveedores + adaptador OpenAI; claves solo en backend.

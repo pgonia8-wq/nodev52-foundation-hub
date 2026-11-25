@@ -43,6 +43,33 @@ export type Database = {
           },
         ]
       }
+      ai_provider_state: {
+        Row: {
+          blocked_at: string | null
+          blocked_message: string | null
+          blocked_status: number | null
+          blocked_type: string | null
+          provider: string
+          updated_at: string
+        }
+        Insert: {
+          blocked_at?: string | null
+          blocked_message?: string | null
+          blocked_status?: number | null
+          blocked_type?: string | null
+          provider: string
+          updated_at?: string
+        }
+        Update: {
+          blocked_at?: string | null
+          blocked_message?: string | null
+          blocked_status?: number | null
+          blocked_type?: string | null
+          provider?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       ai_request_log: {
         Row: {
           created_at: string
@@ -779,6 +806,8 @@ export type Database = {
           evidence_excerpt: string | null
           id: string
           kind: string
+          policy_version: string | null
+          priority: string
           request_id: string | null
           session_id: string
           stage: string
@@ -790,6 +819,8 @@ export type Database = {
           evidence_excerpt?: string | null
           id?: string
           kind: string
+          policy_version?: string | null
+          priority?: string
           request_id?: string | null
           session_id: string
           stage?: string
@@ -801,6 +832,8 @@ export type Database = {
           evidence_excerpt?: string | null
           id?: string
           kind?: string
+          policy_version?: string | null
+          priority?: string
           request_id?: string | null
           session_id?: string
           stage?: string
@@ -825,6 +858,64 @@ export type Database = {
             columns: ["session_id"]
             isOneToOne: false
             referencedRelation: "ai_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      student_notices: {
+        Row: {
+          created_at: string
+          email_status: string
+          id: string
+          kind: string
+          read_at: string | null
+          recipient_id: string
+          report_id: string | null
+          signal_id: string | null
+          student_id: string
+        }
+        Insert: {
+          created_at?: string
+          email_status?: string
+          id?: string
+          kind: string
+          read_at?: string | null
+          recipient_id: string
+          report_id?: string | null
+          signal_id?: string | null
+          student_id: string
+        }
+        Update: {
+          created_at?: string
+          email_status?: string
+          id?: string
+          kind?: string
+          read_at?: string | null
+          recipient_id?: string
+          report_id?: string | null
+          signal_id?: string | null
+          student_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "student_notices_report_id_fkey"
+            columns: ["report_id"]
+            isOneToOne: false
+            referencedRelation: "student_workday_reports"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "student_notices_signal_id_fkey"
+            columns: ["signal_id"]
+            isOneToOne: false
+            referencedRelation: "safety_signals"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "student_notices_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "student_profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -906,6 +997,47 @@ export type Database = {
             isOneToOne: true
             referencedRelation: "subject_enrollments"
             referencedColumns: ["student_id", "subject_stable_key"]
+          },
+        ]
+      }
+      student_workday_reports: {
+        Row: {
+          closed_at: string
+          closed_by: string
+          id: string
+          session_count: number
+          student_id: string
+          subjects: string[]
+          timezone: string
+          work_date: string
+        }
+        Insert: {
+          closed_at?: string
+          closed_by: string
+          id?: string
+          session_count: number
+          student_id: string
+          subjects: string[]
+          timezone: string
+          work_date: string
+        }
+        Update: {
+          closed_at?: string
+          closed_by?: string
+          id?: string
+          session_count?: number
+          student_id?: string
+          subjects?: string[]
+          timezone?: string
+          work_date?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "student_workday_reports_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "student_profiles"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -1453,6 +1585,7 @@ export type Database = {
       }
       adult_age: { Args: never; Returns: number }
       age_from_date: { Args: { _d: string }; Returns: number }
+      ai_provider_resume: { Args: never; Returns: undefined }
       ai_session: {
         Args: { _session?: string; _student: string; _subject: string }
         Returns: Json
@@ -1464,6 +1597,10 @@ export type Database = {
       can_access_student: {
         Args: { _student: string; _user: string }
         Returns: boolean
+      }
+      close_student_workday: {
+        Args: { _student: string; _timezone: string }
+        Returns: Json
       }
       complete_onboarding: {
         Args: {
