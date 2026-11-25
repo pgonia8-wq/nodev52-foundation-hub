@@ -142,3 +142,9 @@ Decisión del propietario: se conservan las materias anteriores que no estén re
 | Sistemas operativos | UNI-SIS-203 |
 | Sociología de la educación | UNI-EDU-101 |
 | Tecnología educativa | UNI-EDU-301 |
+
+## Revisión una por una (25-nov-2026, aprobada por el propietario)
+- **Reactivadas 22** (nueva versión en borrador; la versión retirada sigue en el historial): colisiones entre carreras — Bioquímica básica, Psicología aplicada, Análisis de estados financieros, Marketing, Programación, Gobierno corporativo, Investigación aplicada, Psicología del desarrollo, Calidad, Fundamentos de proyectos, Fundamentos de redes, Gestión de servicios, Inventarios, Riesgos, Seguridad en nube; materias de grado absorbidas por especializaciones — Salud pública, Calidad asistencial, Seguridad del paciente, Bioestadística, Economía, Aprendizaje automático, Logística.
+- **Compartidas (23), siguen retiradas pero su materia consolidada sirve a todas sus carreras de origen**: Administración, Álgebra lineal, Cálculo, Bases de datos, Biología celular, Cadena de suministro, Contabilidad básica, Contabilidad de costos, Derecho tributario, Epidemiología, Estadística, Ética profesional, Finanzas corporativas, Gestión de calidad, Gestión de operaciones, Gestión de proyectos, Gestión de riesgos, Investigación de mercados, Matemática financiera, Microbiología, Proyecto aplicado, Proyecto integrador, Psicología del aprendizaje. Asignación por carrera pendiente cuando se cargue el mapa de carreras del catálogo de 163.
+- **Repetidas reales (89)**: siguen retiradas.
+- Bioquímica en secundaria: integrada en Ciencias Naturales, sin materia propia (decisión del propietario).
