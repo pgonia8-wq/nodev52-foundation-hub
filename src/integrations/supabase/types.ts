@@ -641,6 +641,132 @@ export type Database = {
         }
         Relationships: []
       }
+      checkout_orders: {
+        Row: {
+          country: string
+          created_at: string
+          created_by: string
+          currency: string
+          id: string
+          lines: Json
+          paid_at: string | null
+          program_code: string
+          provider_id: string | null
+          provider_kind: string
+          provider_mode: string
+          provider_payment_id: string | null
+          provider_ref: string | null
+          status: string
+          student_id: string
+          total_minor: number
+        }
+        Insert: {
+          country: string
+          created_at?: string
+          created_by: string
+          currency: string
+          id?: string
+          lines: Json
+          paid_at?: string | null
+          program_code: string
+          provider_id?: string | null
+          provider_kind: string
+          provider_mode: string
+          provider_payment_id?: string | null
+          provider_ref?: string | null
+          status?: string
+          student_id: string
+          total_minor: number
+        }
+        Update: {
+          country?: string
+          created_at?: string
+          created_by?: string
+          currency?: string
+          id?: string
+          lines?: Json
+          paid_at?: string | null
+          program_code?: string
+          provider_id?: string | null
+          provider_kind?: string
+          provider_mode?: string
+          provider_payment_id?: string | null
+          provider_ref?: string | null
+          status?: string
+          student_id?: string
+          total_minor?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "checkout_orders_provider_id_fkey"
+            columns: ["provider_id"]
+            isOneToOne: false
+            referencedRelation: "payment_providers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "checkout_orders_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "student_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      commercial_addon_prices: {
+        Row: {
+          amount_minor: number
+          country: string
+          created_at: string
+          created_by: string | null
+          currency: string
+          id: string
+          program_code: string
+        }
+        Insert: {
+          amount_minor: number
+          country: string
+          created_at?: string
+          created_by?: string | null
+          currency: string
+          id?: string
+          program_code: string
+        }
+        Update: {
+          amount_minor?: number
+          country?: string
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          id?: string
+          program_code?: string
+        }
+        Relationships: []
+      }
+      commercial_bundle_settings: {
+        Row: {
+          id: number
+          included_by_program: Json
+          included_subjects: number
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          id?: number
+          included_by_program?: Json
+          included_subjects?: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          id?: number
+          included_by_program?: Json
+          included_subjects?: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
       commercial_tariffs: {
         Row: {
           amount_minor: number
@@ -1099,6 +1225,71 @@ export type Database = {
           transactional?: boolean
           updated_at?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      payment_provider_keys: {
+        Row: {
+          ciphertext: string
+          provider_id: string
+          updated_at: string
+        }
+        Insert: {
+          ciphertext: string
+          provider_id: string
+          updated_at?: string
+        }
+        Update: {
+          ciphertext?: string
+          provider_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payment_provider_keys_provider_id_fkey"
+            columns: ["provider_id"]
+            isOneToOne: true
+            referencedRelation: "payment_providers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payment_providers: {
+        Row: {
+          countries: string[]
+          created_at: string
+          created_by: string | null
+          enabled: boolean
+          id: string
+          is_default: boolean
+          kind: string
+          mode: string
+          name: string
+          updated_at: string
+        }
+        Insert: {
+          countries?: string[]
+          created_at?: string
+          created_by?: string | null
+          enabled?: boolean
+          id?: string
+          is_default?: boolean
+          kind: string
+          mode?: string
+          name: string
+          updated_at?: string
+        }
+        Update: {
+          countries?: string[]
+          created_at?: string
+          created_by?: string | null
+          enabled?: boolean
+          id?: string
+          is_default?: boolean
+          kind?: string
+          mode?: string
+          name?: string
+          updated_at?: string
         }
         Relationships: []
       }
@@ -1887,6 +2078,27 @@ export type Database = {
           },
         ]
       }
+      superuser_access: {
+        Row: {
+          created_at: string
+          granted_by: string | null
+          reason: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          granted_by?: string | null
+          reason: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          granted_by?: string | null
+          reason?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       sync_checkpoints: {
         Row: {
           created_at: string
@@ -2115,6 +2327,33 @@ export type Database = {
         Args: { _consent_version: string; _email: string; _student: string }
         Returns: undefined
       }
+      addon_price_current: {
+        Args: { _country: string }
+        Returns: {
+          amount_minor: number
+          country: string
+          created_at: string
+          created_by: string | null
+          currency: string
+          id: string
+          program_code: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "commercial_addon_prices"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      addon_price_save: {
+        Args: {
+          _amount: number
+          _country: string
+          _program: string
+          _reason: string
+        }
+        Returns: string
+      }
       admin_ai_provider_delete: {
         Args: { _id: string; _reason: string }
         Returns: undefined
@@ -2145,6 +2384,23 @@ export type Database = {
       }
       admin_export: { Args: { _request: string }; Returns: Json }
       admin_identity: { Args: never; Returns: Json }
+      admin_payment_provider_delete: {
+        Args: { _id: string; _reason: string }
+        Returns: undefined
+      }
+      admin_payment_provider_save: {
+        Args: {
+          _countries: string[]
+          _enabled: boolean
+          _id: string
+          _is_default: boolean
+          _kind: string
+          _mode: string
+          _name: string
+          _reason: string
+        }
+        Returns: string
+      }
       admin_provider_configure: {
         Args: {
           _api_version: string
@@ -2230,6 +2486,14 @@ export type Database = {
         Args: { _action: string; _reason?: string; _resource: string }
         Returns: undefined
       }
+      bundle_program_save: {
+        Args: { _included: number; _program: string; _reason: string }
+        Returns: undefined
+      }
+      bundle_settings_save: {
+        Args: { _included: number; _reason: string }
+        Returns: undefined
+      }
       can_access_student: {
         Args: { _student: string; _user: string }
         Returns: boolean
@@ -2310,12 +2574,22 @@ export type Database = {
         Args: { _student: string; _user: string }
         Returns: boolean
       }
+      is_superuser: { Args: { _user: string }; Returns: boolean }
       legal_readiness: {
         Args: { _country: string }
         Returns: {
           kind: string
           locale: string
           missing: boolean
+        }[]
+      }
+      payment_options: {
+        Args: { _country: string }
+        Returns: {
+          id: string
+          kind: string
+          mode: string
+          name: string
         }[]
       }
       record_legal_decision: {
@@ -2338,6 +2612,14 @@ export type Database = {
       study_plan_save: {
         Args: { _choice: Json; _student: string; _subject: string }
         Returns: undefined
+      }
+      subject_matches_grade: {
+        Args: {
+          _grade: string
+          _level: Database["public"]["Enums"]["edu_level"]
+          _subject: string
+        }
+        Returns: boolean
       }
       sync_ack_checkpoint: {
         Args: {

@@ -190,6 +190,20 @@
       "when": 1795674813302,
       "tag": "0026_ai_providers_encrypted_keys",
       "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1795678283475,
+      "tag": "0027_superuser_bundles_payment_providers",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1795678644532,
+      "tag": "0028_included_subjects_per_program",
+      "breakpoints": true
     }
   ]
 }

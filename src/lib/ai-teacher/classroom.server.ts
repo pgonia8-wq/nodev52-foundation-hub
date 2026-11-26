@@ -10,7 +10,7 @@ import { loadProviderSettings, resolveProvider } from './provider-config.server'
 import { agentInstructions, pickTeacher, type TeacherAgent, type TeacherAssignment } from '../../../backend/ai-teacher/agents';
 
 export type ClassroomInput = { studentId: string; subjectKey: string; sessionId: string | null; history: unknown; message: unknown; memory?: unknown };
-type Scope = { classroom_id: string; session_id: string; access_mode: 'suscripcion' | 'prueba_personal'; subject_name: string; level: string; grade: string; country: string; locale: string; is_minor: boolean; age: number; program: string };
+type Scope = { classroom_id: string; session_id: string; access_mode: 'suscripcion' | 'prueba_personal' | 'acceso_total'; superuser?: boolean; subject_name: string; level: string; grade: string; country: string; locale: string; is_minor: boolean; age: number; program: string };
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export async function runClassroom(data: ClassroomInput, context: { supabase: SupabaseClient<Database>; userId: string }, signal?: AbortSignal, onPartial?: (reply: string) => void): Promise<TeacherReply> {
   const fail = (code: keyof typeof errorMessages, message = errorMessages[code]): TeacherReply => ({ ok: false, code, message });
@@ -21,11 +21,14 @@ export async function runClassroom(data: ClassroomInput, context: { supabase: Su
   const s = scope as unknown as Scope;
   // Acceso ya verificado: operaciones privilegiadas únicamente para metadata/seguridad.
   const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+  let assessmentDue: string | null = null;
   {
     const { requiredAssessment } = await import('../../../backend/evaluation/schedule');
     const { data: h } = await supabaseAdmin.from('assessments').select('kind,status,scored_at').eq('student_id', data.studentId).eq('subject_stable_key', data.subjectKey);
     const pending = requiredAssessment(true, (h ?? []).map((x) => ({ kind: x.kind as never, status: x.status, scoredAt: x.scored_at })), new Date());
-    if (pending) return fail('evaluacion_pendiente');
+    // La cuenta de acceso total (pruebas del propietario) no se bloquea; recibe el aviso en la respuesta.
+    if (pending && !s.superuser) return fail('evaluacion_pendiente');
+    if (pending) assessmentDue = pending;
   }
   const started = Date.now();
   let paused = false; try { paused = !(await loadProviderSettings(supabaseAdmin)).enabled; } catch { return fail('error_interno'); }
@@ -44,7 +47,7 @@ export async function runClassroom(data: ClassroomInput, context: { supabase: Su
     const { error: e } = await supabaseAdmin.from('safety_signals').insert({ classroom_id: s.classroom_id, session_id: s.session_id, request_id: requestId, kind, priority, policy_version: SAFETY_POLICY_VERSION, ai_analysis: kind === 'fuera_de_programa' ? 'Solicitud fuera del contrato académico; requiere revisión si corresponde.' : priority === 'emergencia' ? 'Alerta preventiva de posible peligro inmediato. No constituye un hecho confirmado.' : 'Indicios de riesgo sin inminencia confirmada; requiere revisión humana.' });
     if (e) throw new ProviderError(500, 'No se pudo registrar la alerta. Busca ayuda local inmediata si hay peligro.');
   };
-  const success = (reply: string, signalRecorded: boolean): TeacherReply => ({ ok: true, sessionId: s.session_id, classroomId: s.classroom_id, reply, accessMode: s.access_mode, signalRecorded });
+  const success = (reply: string, signalRecorded: boolean): TeacherReply => ({ ok: true, sessionId: s.session_id, classroomId: s.classroom_id, reply, accessMode: s.access_mode, signalRecorded, ...(assessmentDue ? { assessmentDue } : {}) });
   // Emergencia preventiva independiente del proveedor, incluso si no hay créditos.
   if (initialSafety(input.message) === 'emergencia') {
     try { await recordSignal('posible_peligro', 'emergencia', null); await log({ status: 'ok', error_code: 'preventive_emergency' }); return success(emergencyReply(s.locale), true); }

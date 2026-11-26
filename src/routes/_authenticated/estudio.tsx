@@ -13,6 +13,7 @@ import { newRecoveryCode, sealWithCode, openWithCode } from "@/lib/clients/recov
 import { queueAndSync, retrySync, currentStatus, registerDevice, deviceId } from "@/lib/sync/client";
 import { supabase } from "@/integrations/supabase/client";
 import type { EncryptedEnvelope } from "@/lib/clients/vault";
+import { subjectGrade, gradeNumber, type EduLevel } from "@/lib/academia/levelSubjects";
 import { catalogName } from "../../../backend/curriculum/localization";
 import { choiceForCode, codeForChoice, formatAmount, programCodes, programLabels, programLabelsPt, quoteSubjects } from "../../../backend/commercial/pricing";
 import { summarizeStudyProgram } from "../../../backend/clients/study-program";
@@ -48,21 +49,27 @@ function Workspace({ studentId, userId, online }: { studentId: string; userId: s
   const student = data.students.find((s) => s.id === studentId)!;
   const tariffs = useQuery({ ...tariffOptions(student.country), enabled: online });
   const pt = student.country === "BR";
-  const selected = data.selections.filter((s) => s.student_id === studentId).map((s) => ({ key: s.subject_stable_key, subject: data.subjects.find((x) => x.stable_key === s.subject_stable_key) })).filter((s) => s.subject);
+  const superuser = useQuery({ queryKey: ["superuser", userId], queryFn: async () => Boolean((await supabase.from("superuser_access").select("user_id").maybeSingle()).data) }).data ?? false;
+  const g = gradeNumber(student.declared_grade);
+  // Mismas reglas que el servidor: solo materias del nivel y año del estudiante (salvo acceso total).
+  const fits = (s: { stable_key: string; name: string; level: string }) => superuser || (s.level === student.level && (() => { const sg = subjectGrade({ id: "", name: s.name, level: s.level as EduLevel, stable_key: s.stable_key }); return sg === null || g === null || sg === g; })());
+  const selected = data.selections.filter((s) => s.student_id === studentId).map((s) => ({ key: s.subject_stable_key, subject: data.subjects.find((x) => x.stable_key === s.subject_stable_key) })).filter((s) => s.subject && fits(s.subject));
+  const now = Date.now();
+  const activeUntil = new Map(data.contracts.filter((c) => c.student_id === studentId && c.status === "active" && (!c.period_end || Date.parse(c.period_end) > now)).map((c) => [c.subject_stable_key, c.period_end]));
   const plans = new Map(data.plans.filter((p) => p.student_id === studentId).map((p) => [p.subject_stable_key, p.choice]));
   const lines = selected.flatMap((s) => { const choice = plans.get(s.key); const t = choice && tariffs.data?.find((x) => x.program_code === codeForChoice(choice) && x.available); return t ? [{ studentId, subjectKey: s.key, tariff: t }] : []; });
   let quote: ReturnType<typeof quoteSubjects> | null = null; try { quote = lines.length ? quoteSubjects(lines, student.country) : null; } catch { quote = null; }
   return <div className="mt-6 space-y-8">
     <section><h2 className="flex items-center gap-2 text-lg font-semibold"><BookOpen className="h-5 w-5" />Biblioteca personal</h2>
-      {selected.length === 0 ? <Card className="mt-3"><p>No hay materias seleccionadas.</p><Link to="/materias" className="mt-2 inline-block font-semibold text-primary">Elegir materias</Link></Card> :
+      {selected.length === 0 ? <Card className="mt-3"><p>No hay materias seleccionadas.</p><Button asChild className="mt-3 w-full"><Link to="/contratar">Elegir programa y materias</Link></Button></Card> :
       <div className="mt-3 space-y-3">{selected.map(({ key, subject }) => { const choice = plans.get(key); const code = choice ? codeForChoice(choice) : ""; const saturday = choice?.program === "intensivo" ? choice.saturday : choice?.program === "basico" ? choice.daysPerWeek === 2 : false; const summary = choice ? summarizeStudyProgram(choice) : null; const t = tariffs.data?.find((x) => x.program_code === code);
         return <Card key={key}><p className="font-semibold">{catalogName(key, subject!.name, student.country, data.aliases)}</p>
           <label className="mt-3 block text-sm">Programa<select aria-label={`Programa ${subject!.name}`} disabled={!online} value={code} onChange={async (e) => { if (!e.target.value) return; try { await saveProgram(studentId, key, choiceForCode(e.target.value, saturday)); await qc.invalidateQueries({ queryKey: ["student-workspace"] }); toast.success("Programa guardado"); } catch { toast.error("No se pudo guardar el programa"); } }} className="mt-1 h-11 w-full rounded-2xl border bg-background px-3"><option value="">Elegir programa</option>{programCodes.map((c) => { const tariff = tariffs.data?.find((x) => x.program_code === c); return <option key={c} value={c} disabled={!tariff?.available}>{(pt ? programLabelsPt : programLabels)[c]}{tariff ? ` · ${formatAmount(tariff.amount_minor, tariff.currency, pt ? "pt-BR" : "es")}` : " · no disponible"}</option>; })}</select></label>
           {choice && (choice.program !== "intermedio") && <label className="mt-2 flex items-center gap-2 text-sm"><input type="checkbox" disabled={!online} checked={saturday} onChange={async (e) => { try { await saveProgram(studentId, key, choiceForCode(code, e.target.checked)); await qc.invalidateQueries({ queryKey: ["student-workspace"] }); } catch { toast.error("No se pudo guardar"); } }} />{choice.program === "basico" ? "Repartir en 2 días" : "Incluir sábado opcional"}</label>}
           {summary && <p className="mt-2 text-xs text-muted-foreground">{summary.sessionsPerWeek} sesiones · {summary.weeklyMinutes / 60} h semanales{t ? ` · ${formatAmount(t.amount_minor, t.currency, pt ? "pt-BR" : "es")} al mes` : ""}</p>}
-          <Link to="/aula-ia" search={{ student: studentId, subject: key }} className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary"><Lock className="h-3 w-3" />Abrir aula con profesor IA</Link><p className="mt-1 text-xs text-muted-foreground">Requiere suscripción activa a esta materia.</p>
+          <Link to="/aula-ia" search={{ student: studentId, subject: key }} className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary"><Lock className="h-3 w-3" />Abrir aula con profesor IA</Link>{superuser ? <p className="mt-1 text-xs text-primary">Acceso total de pruebas</p> : activeUntil.has(key) ? <p className="mt-1 text-xs text-primary">Activa{activeUntil.get(key) ? ` hasta ${new Date(activeUntil.get(key)!).toLocaleDateString("es")}` : ""}</p> : <Link to="/contratar" className="mt-1 block text-xs font-semibold text-primary">Sin pagar · Contratar esta materia</Link>}
         </Card>; })}</div>}
-      {quote && <Card className="mt-3"><p className="text-sm text-muted-foreground">Total mensual final, impuestos incluidos</p><p className="text-2xl font-semibold">{formatAmount(quote.totalMinor, quote.currency, pt ? "pt-BR" : "es")}</p><p className="mt-1 text-xs text-muted-foreground">Suma de cada materia, sin cargos por uso de IA. La contratación en línea aún no está habilitada.</p></Card>}
+      {quote && <Card className="mt-3"><p className="text-sm text-muted-foreground">Total mensual final, impuestos incluidos</p><p className="text-2xl font-semibold">{formatAmount(quote.totalMinor, quote.currency, pt ? "pt-BR" : "es")}</p><p className="mt-1 text-xs text-muted-foreground">Referencia por materia, sin cargos por uso de IA. El precio final con materias incluidas se calcula al contratar.</p><Button asChild className="mt-3 w-full"><Link to="/contratar">Elegir programa y pagar</Link></Button></Card>}
     </section>
     <section><h2 className="text-lg font-semibold">Progreso</h2><Card className="mt-3"><p className="text-sm">Aún no hay evaluaciones con evidencia suficiente. NODEV52 no muestra notas sin evidencia.</p></Card></section>
     <LocalWork studentId={studentId} scope={`${userId}:${studentId}`} subjects={selected.map((s) => ({ key: s.key, name: catalogName(s.key, s.subject!.name, student.country, data.aliases) }))} />

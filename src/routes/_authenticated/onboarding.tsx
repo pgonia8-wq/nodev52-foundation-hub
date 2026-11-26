@@ -32,7 +32,7 @@ function Page() {
     setBusy(false);
     if (error) { toast.error(error.message.includes("after student registration") ? "Ya hay un estudiante registrado; no se puede cambiar el tipo de cuenta." : error.message); return; }
     await queryClient.invalidateQueries({ queryKey: ["account"] });
-    if (type === "adult") setStep("student"); else navigate({ to: "/cuenta" });
+    if (type === "adult") setStep("student"); else navigate({ to: "/cuenta" }); // el tutor registra primero al menor
   }
 
   return (
@@ -71,7 +71,7 @@ function Page() {
             const { error } = await supabase.rpc("create_self_student", { _name: v.name, _country: v.country, _locale: v.locale, _birth_date: v.birthDate, _level: v.level, _grade: v.grade });
             if (error) { toast.error(error.message); return; }
             await queryClient.invalidateQueries({ queryKey: ["account"] });
-            navigate({ to: "/cuenta" });
+            navigate({ to: "/contratar" });
           }} />
         </div>
       )}

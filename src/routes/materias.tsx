@@ -23,7 +23,7 @@ type Subject = { id: string; stable_key: string; name: string; level: EduLevel; 
 type Student = { id: string; display_name: string; level: EduLevel; declared_grade: string; country: string };
 type SourceReference = { subject_id: string; country: string | null; content_sources: { title: string; url: string | null } | null };
 type Selection = { student_id: string; subject_stable_key: string };
-type Data = { students: Student[]; subjects: Subject[]; references: SourceReference[]; aliases: SubjectAlias[]; selections: Selection[] };
+type Data = { students: Student[]; subjects: Subject[]; references: SourceReference[]; aliases: SubjectAlias[]; selections: Selection[]; superuser: boolean };
 
 function Page() {
   const { user, loading } = useAuth();
@@ -31,16 +31,17 @@ function Page() {
   const q = useQuery({
     queryKey: ["materias", user?.id], enabled: !!user,
     queryFn: async (): Promise<Data> => {
-      const [students, subjects, references, aliases, selections] = await Promise.all([
+      const [students, subjects, references, aliases, selections, su] = await Promise.all([
         readAll((a, b) => supabase.from("student_profiles").select("id, display_name, level, declared_grade, country").order("created_at").range(a, b)),
         readAll((a, b) => supabase.from("subjects").select("id, stable_key, name, level, version").eq("status", "published").order("stable_key").range(a, b)),
         readAll((a, b) => supabase.from("subject_source_references").select("subject_id, country, content_sources(title, url)").order("subject_id").order("source_id").range(a, b)),
         readAll((a, b) => supabase.from("subject_aliases").select("subject_stable_key,country,locale,alias").order("id").range(a, b)),
         readAll((a, b) => supabase.from("subject_enrollments").select("student_id,subject_stable_key").order("student_id").order("subject_stable_key").range(a, b)),
+        supabase.from("superuser_access").select("user_id").maybeSingle(),
       ]);
       const latest = new Map<string, Subject>();
       for (const s of subjects) if ((latest.get(s.stable_key)?.version ?? 0) < s.version) latest.set(s.stable_key, s);
-      return { students, subjects: [...latest.values()], references, aliases, selections };
+      return { students, subjects: [...latest.values()], references, aliases, selections, superuser: Boolean(su.data) };
     },
   });
   const student = q.data?.students.find((s) => s.id === studentId) ?? q.data?.students[0];
@@ -66,7 +67,7 @@ function Content({ data, studentId, onPick }: { data: Data; studentId: string | 
   const activeStudentId = student.id;
   const selected = new Set(data.selections.filter((s) => s.student_id === student.id).map((s) => s.subject_stable_key));
   // Group by the canonical school year before translating names: language cannot change a student's level or year.
-  const groups = groupForStudent(data.subjects, student.level, student.declared_grade);
+  const groups = groupForStudent(data.subjects, student.level, student.declared_grade, data.superuser);
   const display = (items: typeof groups.current) => items.flatMap((s) => {
     const original = data.subjects.find((r) => r.id === s.id);
     if (!original || (onlySelected && !selected.has(original.stable_key))) return [];
@@ -102,8 +103,9 @@ function Content({ data, studentId, onPick }: { data: Data; studentId: string | 
       <Button size="sm" variant={onlySelected ? "default" : "outline"} aria-pressed={onlySelected} onClick={() => setOnlySelected(true)}><Check className="h-4 w-4" />{copy.selected} ({selected.size})</Button>
     </div>
     {current.length + rest.length === 0 && <p className="mt-6 text-sm text-muted-foreground">{copy.noMatch}</p>}
-    {school && current.length > 0 && <Section title={copy.year} items={current} references={references} countryName={countryName} copy={copy} selected={selected} busy={busy} onToggle={toggle} />}
-    {rest.length > 0 && <Section title={school ? copy.other : copy.university} items={rest} references={references} countryName={countryName} copy={copy} selected={selected} busy={busy} onToggle={toggle} />}
+    {current.length > 0 && <Section title={school ? copy.year : copy.university} items={current} references={references} countryName={countryName} copy={copy} selected={selected} busy={busy} onToggle={toggle} />}
+    {data.superuser && <p role="status" className="mt-4 rounded-2xl bg-accent p-3 text-xs">Acceso total de pruebas: puedes elegir cualquier materia de cualquier nivel sin pagar.</p>}
+    {rest.length > 0 && <Section title={data.superuser ? "Acceso total · otros años y niveles" : copy.university} items={rest} references={references} countryName={countryName} copy={copy} selected={selected} busy={busy} onToggle={toggle} />}
   </div>;
 }
 

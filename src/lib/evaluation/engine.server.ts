@@ -39,11 +39,12 @@ async function eligible(admin: SupabaseClient, caller: SupabaseClient, userId: s
   const nowIso = new Date().toISOString();
   const { data: sub } = await admin.from('subscription_contracts').select('id').eq('student_id', studentId).eq('subject_stable_key', subjectKey).eq('status', 'active').or(`period_end.is.null,period_end.gte.${nowIso}`).limit(1);
   if (sub?.length) return true;
-  const [owner, employee] = await Promise.all([
+  const [owner, employee, su] = await Promise.all([
     caller.rpc('has_role', { _user_id: userId, _role: 'owner' }),
     caller.rpc('has_role', { _user_id: userId, _role: 'employee' }),
+    caller.rpc('is_superuser', { _user: userId }),
   ]);
-  return owner.data === true || employee.data === true; // modo prueba: MFA y revocación validados por el servidor
+  return owner.data === true || employee.data === true || su.data === true; // modo prueba: MFA y revocación validados por el servidor
 }
 async function nextKind(admin: SupabaseClient, caller: SupabaseClient, userId: string, studentId: string, subjectKey: string) {
   const { data: h } = await admin.from('assessments').select('kind,status,scored_at').eq('student_id', studentId).eq('subject_stable_key', subjectKey);

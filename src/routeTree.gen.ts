@@ -26,15 +26,18 @@ import { Route as AuthenticatedAlcanceMateriasRouteImport } from './routes/_auth
 import { Route as AuthenticatedAlertasRouteImport } from './routes/_authenticated/alertas'
 import { Route as AuthenticatedAulaIaRouteImport } from './routes/_authenticated/aula-ia'
 import { Route as AuthenticatedAvisosRouteImport } from './routes/_authenticated/avisos'
+import { Route as AuthenticatedContratarRouteImport } from './routes/_authenticated/contratar'
 import { Route as AuthenticatedCuentaRouteImport } from './routes/_authenticated/cuenta'
 import { Route as AuthenticatedEstudioRouteImport } from './routes/_authenticated/estudio'
 import { Route as AuthenticatedEvaluarRouteImport } from './routes/_authenticated/evaluar'
 import { Route as AuthenticatedInformesRouteImport } from './routes/_authenticated/informes'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
+import { Route as AuthenticatedPagoRouteImport } from './routes/_authenticated/pago'
 import { Route as AuthenticatedTarifasRouteImport } from './routes/_authenticated/tarifas'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as ApiPublicMcpRouteImport } from './routes/api/public/mcp'
 import { Route as ApiPublicMobileRouteImport } from './routes/api/public/mobile'
+import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments-webhook'
 import { Route as ApiPublicTeacherRouteImport } from './routes/api/public/teacher'
 import { Route as ApiPublicVoiceSpeakRouteImport } from './routes/api/public/voice-speak'
 import { Route as ApiPublicVoiceTranscribeRouteImport } from './routes/api/public/voice-transcribe'
@@ -126,6 +129,11 @@ const AuthenticatedAvisosRoute = AuthenticatedAvisosRouteImport.update({
   path: '/avisos',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedContratarRoute = AuthenticatedContratarRouteImport.update({
+  id: '/contratar',
+  path: '/contratar',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 const AuthenticatedCuentaRoute = AuthenticatedCuentaRouteImport.update({
   id: '/cuenta',
   path: '/cuenta',
@@ -151,6 +159,11 @@ const AuthenticatedOnboardingRoute = AuthenticatedOnboardingRouteImport.update({
   path: '/onboarding',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedPagoRoute = AuthenticatedPagoRouteImport.update({
+  id: '/pago',
+  path: '/pago',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 const AuthenticatedTarifasRoute = AuthenticatedTarifasRouteImport.update({
   id: '/tarifas',
   path: '/tarifas',
@@ -171,6 +184,12 @@ const ApiPublicMobileRoute = ApiPublicMobileRouteImport.update({
   path: '/api/public/mobile',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicPaymentsWebhookRoute =
+  ApiPublicPaymentsWebhookRouteImport.update({
+    id: '/api/public/payments-webhook',
+    path: '/api/public/payments-webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicTeacherRoute = ApiPublicTeacherRouteImport.update({
   id: '/api/public/teacher',
   path: '/api/public/teacher',
@@ -211,15 +230,18 @@ export interface FileRoutesByFullPath {
   '/alertas': typeof AuthenticatedAlertasRoute
   '/aula-ia': typeof AuthenticatedAulaIaRoute
   '/avisos': typeof AuthenticatedAvisosRoute
+  '/contratar': typeof AuthenticatedContratarRoute
   '/cuenta': typeof AuthenticatedCuentaRoute
   '/estudio': typeof AuthenticatedEstudioRoute
   '/evaluar': typeof AuthenticatedEvaluarRoute
   '/informes': typeof AuthenticatedInformesRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
+  '/pago': typeof AuthenticatedPagoRoute
   '/tarifas': typeof AuthenticatedTarifasRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/public/mcp': typeof ApiPublicMcpRoute
   '/api/public/mobile': typeof ApiPublicMobileRoute
+  '/api/public/payments-webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/teacher': typeof ApiPublicTeacherRoute
   '/api/public/voice-speak': typeof ApiPublicVoiceSpeakRoute
   '/api/public/voice-transcribe': typeof ApiPublicVoiceTranscribeRoute
@@ -242,15 +264,18 @@ export interface FileRoutesByTo {
   '/alertas': typeof AuthenticatedAlertasRoute
   '/aula-ia': typeof AuthenticatedAulaIaRoute
   '/avisos': typeof AuthenticatedAvisosRoute
+  '/contratar': typeof AuthenticatedContratarRoute
   '/cuenta': typeof AuthenticatedCuentaRoute
   '/estudio': typeof AuthenticatedEstudioRoute
   '/evaluar': typeof AuthenticatedEvaluarRoute
   '/informes': typeof AuthenticatedInformesRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
+  '/pago': typeof AuthenticatedPagoRoute
   '/tarifas': typeof AuthenticatedTarifasRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/public/mcp': typeof ApiPublicMcpRoute
   '/api/public/mobile': typeof ApiPublicMobileRoute
+  '/api/public/payments-webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/teacher': typeof ApiPublicTeacherRoute
   '/api/public/voice-speak': typeof ApiPublicVoiceSpeakRoute
   '/api/public/voice-transcribe': typeof ApiPublicVoiceTranscribeRoute
@@ -275,15 +300,18 @@ export interface FileRoutesById {
   '/_authenticated/alertas': typeof AuthenticatedAlertasRoute
   '/_authenticated/aula-ia': typeof AuthenticatedAulaIaRoute
   '/_authenticated/avisos': typeof AuthenticatedAvisosRoute
+  '/_authenticated/contratar': typeof AuthenticatedContratarRoute
   '/_authenticated/cuenta': typeof AuthenticatedCuentaRoute
   '/_authenticated/estudio': typeof AuthenticatedEstudioRoute
   '/_authenticated/evaluar': typeof AuthenticatedEvaluarRoute
   '/_authenticated/informes': typeof AuthenticatedInformesRoute
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
+  '/_authenticated/pago': typeof AuthenticatedPagoRoute
   '/_authenticated/tarifas': typeof AuthenticatedTarifasRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/public/mcp': typeof ApiPublicMcpRoute
   '/api/public/mobile': typeof ApiPublicMobileRoute
+  '/api/public/payments-webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/teacher': typeof ApiPublicTeacherRoute
   '/api/public/voice-speak': typeof ApiPublicVoiceSpeakRoute
   '/api/public/voice-transcribe': typeof ApiPublicVoiceTranscribeRoute
@@ -308,15 +336,18 @@ export interface FileRouteTypes {
     | '/alertas'
     | '/aula-ia'
     | '/avisos'
+    | '/contratar'
     | '/cuenta'
     | '/estudio'
     | '/evaluar'
     | '/informes'
     | '/onboarding'
+    | '/pago'
     | '/tarifas'
     | '/.lovable/oauth/consent'
     | '/api/public/mcp'
     | '/api/public/mobile'
+    | '/api/public/payments-webhook'
     | '/api/public/teacher'
     | '/api/public/voice-speak'
     | '/api/public/voice-transcribe'
@@ -339,15 +370,18 @@ export interface FileRouteTypes {
     | '/alertas'
     | '/aula-ia'
     | '/avisos'
+    | '/contratar'
     | '/cuenta'
     | '/estudio'
     | '/evaluar'
     | '/informes'
     | '/onboarding'
+    | '/pago'
     | '/tarifas'
     | '/.lovable/oauth/consent'
     | '/api/public/mcp'
     | '/api/public/mobile'
+    | '/api/public/payments-webhook'
     | '/api/public/teacher'
     | '/api/public/voice-speak'
     | '/api/public/voice-transcribe'
@@ -371,15 +405,18 @@ export interface FileRouteTypes {
     | '/_authenticated/alertas'
     | '/_authenticated/aula-ia'
     | '/_authenticated/avisos'
+    | '/_authenticated/contratar'
     | '/_authenticated/cuenta'
     | '/_authenticated/estudio'
     | '/_authenticated/evaluar'
     | '/_authenticated/informes'
     | '/_authenticated/onboarding'
+    | '/_authenticated/pago'
     | '/_authenticated/tarifas'
     | '/.lovable/oauth/consent'
     | '/api/public/mcp'
     | '/api/public/mobile'
+    | '/api/public/payments-webhook'
     | '/api/public/teacher'
     | '/api/public/voice-speak'
     | '/api/public/voice-transcribe'
@@ -401,6 +438,7 @@ export interface RootRouteChildren {
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   ApiPublicMcpRoute: typeof ApiPublicMcpRoute
   ApiPublicMobileRoute: typeof ApiPublicMobileRoute
+  ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
   ApiPublicTeacherRoute: typeof ApiPublicTeacherRoute
   ApiPublicVoiceSpeakRoute: typeof ApiPublicVoiceSpeakRoute
   ApiPublicVoiceTranscribeRoute: typeof ApiPublicVoiceTranscribeRoute
@@ -528,6 +566,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAvisosRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/contratar': {
+      id: '/_authenticated/contratar'
+      path: '/contratar'
+      fullPath: '/contratar'
+      preLoaderRoute: typeof AuthenticatedContratarRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/cuenta': {
       id: '/_authenticated/cuenta'
       path: '/cuenta'
@@ -563,6 +608,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedOnboardingRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/pago': {
+      id: '/_authenticated/pago'
+      path: '/pago'
+      fullPath: '/pago'
+      preLoaderRoute: typeof AuthenticatedPagoRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/tarifas': {
       id: '/_authenticated/tarifas'
       path: '/tarifas'
@@ -589,6 +641,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/mobile'
       fullPath: '/api/public/mobile'
       preLoaderRoute: typeof ApiPublicMobileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/payments-webhook': {
+      id: '/api/public/payments-webhook'
+      path: '/api/public/payments-webhook'
+      fullPath: '/api/public/payments-webhook'
+      preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/teacher': {
@@ -629,11 +688,13 @@ interface AuthenticatedRouteChildren {
   AuthenticatedAlertasRoute: typeof AuthenticatedAlertasRoute
   AuthenticatedAulaIaRoute: typeof AuthenticatedAulaIaRoute
   AuthenticatedAvisosRoute: typeof AuthenticatedAvisosRoute
+  AuthenticatedContratarRoute: typeof AuthenticatedContratarRoute
   AuthenticatedCuentaRoute: typeof AuthenticatedCuentaRoute
   AuthenticatedEstudioRoute: typeof AuthenticatedEstudioRoute
   AuthenticatedEvaluarRoute: typeof AuthenticatedEvaluarRoute
   AuthenticatedInformesRoute: typeof AuthenticatedInformesRoute
   AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
+  AuthenticatedPagoRoute: typeof AuthenticatedPagoRoute
   AuthenticatedTarifasRoute: typeof AuthenticatedTarifasRoute
 }
 
@@ -644,11 +705,13 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedAlertasRoute: AuthenticatedAlertasRoute,
   AuthenticatedAulaIaRoute: AuthenticatedAulaIaRoute,
   AuthenticatedAvisosRoute: AuthenticatedAvisosRoute,
+  AuthenticatedContratarRoute: AuthenticatedContratarRoute,
   AuthenticatedCuentaRoute: AuthenticatedCuentaRoute,
   AuthenticatedEstudioRoute: AuthenticatedEstudioRoute,
   AuthenticatedEvaluarRoute: AuthenticatedEvaluarRoute,
   AuthenticatedInformesRoute: AuthenticatedInformesRoute,
   AuthenticatedOnboardingRoute: AuthenticatedOnboardingRoute,
+  AuthenticatedPagoRoute: AuthenticatedPagoRoute,
   AuthenticatedTarifasRoute: AuthenticatedTarifasRoute,
 }
 
@@ -671,6 +734,7 @@ const rootRouteChildren: RootRouteChildren = {
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   ApiPublicMcpRoute: ApiPublicMcpRoute,
   ApiPublicMobileRoute: ApiPublicMobileRoute,
+  ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
   ApiPublicTeacherRoute: ApiPublicTeacherRoute,
   ApiPublicVoiceSpeakRoute: ApiPublicVoiceSpeakRoute,
   ApiPublicVoiceTranscribeRoute: ApiPublicVoiceTranscribeRoute,

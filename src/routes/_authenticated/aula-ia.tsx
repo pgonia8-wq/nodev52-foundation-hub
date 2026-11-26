@@ -31,6 +31,8 @@ function Page() {
   const [error, setError] = useState<string | null>(null);
   const [needsAssessment, setNeedsAssessment] = useState(false);
   const [mode, setMode] = useState<string | null>(null);
+  const [dueNotice, setDueNotice] = useState<string | null>(null);
+  const [needsPlan, setNeedsPlan] = useState(false);
   const [partial, setPartial] = useState("");
   const [autoVoice, setAutoVoice] = useState(false);
   const controller = useRef<AbortController | null>(null);
@@ -60,8 +62,8 @@ function Page() {
       });
       const r = result as import("../../../contracts/v1/ai-teacher").TeacherReply | null;
       if (!r) { setError("El profesor no respondió. Tu pregunta se conserva; vuelve a enviarla."); return; }
-      if (!r.ok) { setError(r.message); setNeedsAssessment(r.code === "evaluacion_pendiente"); return; }
-      setMode(r.accessMode);
+      if (!r.ok) { setError(r.message); setNeedsAssessment(r.code === "evaluacion_pendiente"); setNeedsPlan(r.code === "requiere_suscripcion" || r.code === "programa_no_definido"); return; }
+      setMode(r.accessMode); setDueNotice(r.assessmentDue ?? null);
       await persist({ ...vault.record, sessionId: r.sessionId, pending: null, turns: [...vault.record.turns, { role: "student", text: message }, { role: "teacher", text: r.reply }] });
       if (autoVoice) void playSpeech(student, r.reply).catch(() => toast.error("No se pudo reproducir la voz del profesor."));
       setText("");
@@ -76,6 +78,8 @@ function Page() {
       <label className="block text-sm">Tema actual<input aria-label="Tema actual" disabled={busy} value={vault.record.memory.lastTopic} maxLength={500} onChange={(e) => void persist({ ...vault.record, memory: { ...vault.record.memory, lastTopic: e.target.value } })} className="mt-1 h-11 w-full rounded-2xl border bg-background px-3" /></label>
       <div className="flex flex-wrap items-center gap-2"><span className="text-sm">Actividades completadas: {vault.record.memory.completedActivities}</span><Button variant="outline" size="sm" disabled={busy} onClick={() => void persist({ ...vault.record, memory: completeActivity(vault.record.memory, new Date()) })}><CheckCheck className="h-4 w-4" />Completar actividad</Button></div>
     </section>
+    {mode === "acceso_total" && <p role="status" className="mb-3 rounded-2xl bg-accent p-3 text-xs">Acceso total de pruebas: sin pago. {dueNotice ? "Hay una evaluación obligatoria pendiente; a un alumno normal le bloquearía el aula." : ""}</p>}
+    {dueNotice && <Button asChild variant="outline" size="sm" className="mb-3"><Link to="/evaluar">Hacer la evaluación pendiente</Link></Button>}
     {mode === "prueba_personal" && <p role="status" className="mb-3 rounded-2xl bg-accent p-3 text-xs">Modo prueba de personal: sin suscripción activa.</p>}
     <label className="mb-3 flex items-center gap-2 text-sm"><input type="checkbox" checked={autoVoice} onChange={(e) => setAutoVoice(e.target.checked)} />El profesor habla en voz alta (idioma y acento de tu país)</label>
     <div className="space-y-3" aria-live="polite">
@@ -85,6 +89,7 @@ function Page() {
       <div ref={endRef} />
     </div>
     {error && <p role="alert" className="mt-3 text-sm text-destructive">{error}</p>}
+    {needsPlan && <Button asChild className="mt-2 w-full"><Link to="/contratar">Elegir programa y pagar</Link></Button>}
     {needsAssessment && <Button asChild className="mt-2 w-full"><Link to="/evaluar">Hacer la evaluación obligatoria ahora</Link></Button>}
     <form onSubmit={send} className="sticky bottom-24 mt-4 flex gap-2">
       <label className="sr-only" htmlFor="msg">Mensaje</label>

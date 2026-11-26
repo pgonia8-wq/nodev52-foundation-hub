@@ -1,3 +1,13 @@
+# Solicitud 26-nov-2026 — superusuario, compra guiada y pagos
+- [x] Acceso total de pruebas para pgonia8@gmail.com (cualquier materia/nivel, sin pago).
+- [x] Primaria/secundaria: solo materias del año exacto (web, servidor).
+- [ ] App Android: mismo filtro por año y acceso total.
+- [x] Recorrido programa → materias → precio → pago tras el registro; inicio real.
+- [x] Materias incluidas = 1 por hora de sesión (2 h diarias = 2 materias); extras pagan precio adicional configurable en el panel.
+- [x] Panel: medios de pago Stripe / Mercado Pago por clave, cambiables sin código.
+- [ ] Prueba de cobro real — bloqueado: el propietario debe cargar una clave de prueba en el panel.
+- [ ] Recorrido de compra en la app Android.
+
 # Roadmap — Fase 0 (Fundamentos)
 ## Integraciones de agentes — solicitud 26-nov-2026
 - [x] MCP protegido con OAuth, consentimiento y lecturas limitadas a la cuenta del usuario; catálogo extraído con dos herramientas.

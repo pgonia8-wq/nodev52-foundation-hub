@@ -14,6 +14,7 @@ import { canAdmin, adminCapabilities, type AdminCapability } from '../../../back
 import type { AdminIdentity, AdminSection } from '../../../contracts/v1/admin';
 import { TeachersEditor } from './TeachersEditor';
 import { ProvidersManager } from './ProvidersManager';
+import { PaymentsManager } from './PaymentsManager';
 import { GraduationCap } from 'lucide-react';
 import { useWebMCP } from 'use-webmcp-tool';
 import { runWebMCPTool } from '@/lib/webmcp-telemetry';
@@ -22,7 +23,7 @@ const areas = [
   { key: 'control', title: 'Centro de control', icon: Gauge, cap: 'control', sections: ['control', 'requests'] },
   { key: 'users', title: 'Cuentas y tutores', icon: Users, cap: 'users', sections: ['users', 'students', 'guardians', 'consents'] },
   { key: 'academia', title: 'Academia', icon: BookOpen, cap: 'academia', sections: ['curriculum'] },
-  { key: 'subscriptions', title: 'Suscripciones', icon: CreditCard, cap: 'subscriptions', sections: ['subscriptions'] },
+  { key: 'subscriptions', title: 'Suscripciones y pagos', icon: CreditCard, cap: 'subscriptions', sections: ['subscriptions'] },
   { key: 'evaluations', title: 'Evaluaciones', icon: ClipboardCheck, cap: 'evaluations', sections: ['evaluations', 'evidence', 'reports', 'requests'] },
   { key: 'teachers', title: 'Profesores IA', icon: GraduationCap, cap: 'providers', sections: ['providers'] },
   { key: 'providers', title: 'Proveedores IA', icon: Cpu, cap: 'providers', sections: ['providers'] },
@@ -141,7 +142,8 @@ export function AdminWorkspace({ initialIdentity }: { initialIdentity: AdminIden
       {!area ? <p className="py-8 text-sm text-muted-foreground">Tu cuenta está designada, pero aún no tiene permisos por área.</p> : area.key === 'teachers' ? <TeachersEditor onSave={perform} busy={busy} /> : <>
         <div className="mt-5 flex flex-wrap items-center gap-2">{area.sections.filter(s => s !== 'requests' || permitted('staff') || permitted('evaluations') || permitted('export')).map(s => <Button key={s} variant={section === s ? 'default' : 'outline'} size="sm" onClick={() => { setSection(s); setOffset(0); setSearch(''); setFilter(''); }}>{sectionLabels[s]}</Button>)}</div>
         {area.key === 'academia' && <div className="mt-5 flex flex-wrap gap-2"><Button asChild><Link to="/academia"><BookOpen className="h-4 w-4" />Materias, fuentes y versiones</Link></Button><Button asChild variant="outline"><Link to="/alcance-materias">Alcance formativo</Link></Button></div>}
-        {area.key === 'subscriptions' && <div className="mt-5 flex flex-wrap items-center gap-3"><Button asChild variant="outline"><Link to="/tarifas"><CreditCard className="h-4 w-4" />Gestionar tarifas</Link></Button><span className="text-sm text-muted-foreground">Cobros: integración pendiente</span></div>}
+        {area.key === 'subscriptions' && <div className="mt-5 flex flex-wrap items-center gap-3"><Button asChild variant="outline"><Link to="/tarifas"><CreditCard className="h-4 w-4" />Gestionar tarifas</Link></Button></div>}
+        {area.key === 'subscriptions' && <PaymentsManager />}
         {area.key === 'safety' && <p className="mt-5 text-sm text-muted-foreground">Guardia NODEV52 · 24 h · soporte@tramanetwork.lat · envío de correo pendiente</p>}
         {area.key === 'providers' && <><ProvidersManager onSave={perform} /><details className="mt-4"><summary className="cursor-pointer text-sm text-muted-foreground">Pausa general del servicio y configuración anterior</summary><ProviderEditor onSave={perform} busy={busy} /></details></>}
         {area.key === 'staff' && section === 'staff' && <StaffEditor onSave={perform} busy={busy} />}
