@@ -1,5 +1,6 @@
 # Documento de políticas de seguridad, protección de menores y escalamiento de NODEV52
-Versión: borrador v0.2 (26-nov-2026) · Estado: **BORRADOR redactado por delegación del propietario (25-nov-2026). No aprobado.** La Fase 8 no se declara terminada sin aprobación, controles, pruebas y revisión jurídica por país.
+Versión: v1.0 (26-nov-2026) · Estado: **APROBADO por el propietario el 26-nov-2026** (secciones 0–12). Las secciones 13–16 (v1.1) son propuesta pendiente de aprobación. Las marcas [JURÍDICO] siguen requiriendo revisión legal por país. La Fase 8 no se declara terminada sin controles construidos, pruebas y aprobación G8.
+Nota: desde la aprobación, las [PROPUESTA] de las secciones 0–12 pasan a ser reglas vigentes; las [DOC. MAESTRO] se resuelven en las secciones 13–16.
 
 ## 0. Cómo leer este documento
 Cada regla lleva una etiqueta:
@@ -105,4 +106,45 @@ Primaria: solo explicación y simulación, sin materiales reales. Secundaria: ex
 Correos de informes y emergencias (requiere dominio de envío); escalado automático por plazo vencido; cierre automático del día a las 23:00 local; contador de reincidencia R1 por sesión/día.
 
 ## 12. Aprobación
-Pendiente: aprobación del propietario, revisión jurídica por país e importación íntegra en Fase 8.
+Aprobado por el propietario el 26-nov-2026. Pendiente: revisión jurídica por país e importación íntegra en Fase 8.
+
+---
+# v1.1 — Propuesta pendiente de aprobación (26-nov-2026)
+
+## 13. Horario y cobertura de revisión [PROPUESTA]
+- Cobertura humana ordinaria: lunes a domingo, 07:00–23:00 en la hora local de cada país con alumnos activos.
+- Guardia de emergencias: 24 h, todos los días, con una persona de guardia localizable por notificación móvil.
+- Fuera de horario: los avisos al tutor y al titular salen al instante igual (§6). Las alertas alta, media y baja esperan al siguiente turno. Sus plazos (§5) cuentan desde la apertura del turno; los de emergencia siguen contando de inmediato.
+- Festivos: aplica la misma cobertura.
+
+## 14. Revisores [PROPUESTA]
+| Rol | Quién | Puede |
+|---|---|---|
+| Revisor de seguridad | personal con rol employee + verificación en dos pasos + capacitación en protección de menores | pasar sospecha → señal → escalado, descartar |
+| Responsable de seguridad | owner o employee designado por el propietario | confirmar hechos, decidir aviso a autoridades, bloquear aulas |
+| Propietario | owner | recibe los vencimientos de plazo y todos los casos con aviso a autoridades |
+- Mínimo dos personas distintas en cada caso de prioridad alta o emergencia: una revisa y la otra confirma (principio de cuatro ojos).
+- Un revisor nunca revisa casos de alumnos con los que tenga relación familiar.
+- Confidencialidad firmada; acceso solo a metadatos y evidencia mínima, nunca a conversaciones completas.
+- **Pendiente del propietario:** nombres de las personas y quién hace la guardia de emergencias. (El sistema hoy solo distingue owner/employee; el rol "responsable de seguridad" está por construir.)
+
+## 15. Temas prohibidos por edad [PROPUESTA] [JURÍDICO]
+Siempre prohibidos, a cualquier edad: instrucciones para fabricar armas, explosivos o drogas; métodos de autolesión o suicidio; contenido sexual explícito; contacto o encuentros fuera de la plataforma; obtención de datos personales; evasión de controles parentales o legales; apuestas; discursos de odio.
+| Etapa | Además prohibido | Permitido con enfoque académico |
+|---|---|---|
+| Primaria temprana (5–8) | violencia descriptiva, enfermedades graves en detalle, noticias traumáticas | cuerpo humano básico, cuidado personal |
+| Primaria avanzada (9–11) | violencia gráfica, sexualidad más allá del currículo de ciencias | cambios del cuerpo según el currículo, historia sin detalle gráfico |
+| Secundaria (12–17) | detalle gráfico de violencia, consumo de sustancias como recomendación, laboratorios con sustancias peligrosas | educación sexual del currículo, guerras e historia, drogas desde la prevención |
+| Universidad / adulto | lo prohibido siempre | temas clínicos, legales e históricos propios de la materia |
+- La edad la da la fecha de nacimiento registrada, no lo que el alumno diga en el chat.
+- Si un tema académico legítimo cruza un límite de etapa, el profesor lo trata al nivel de la etapa y no genera señal.
+- Diferencias por país: se aplica la más restrictiva hasta la revisión jurídica.
+
+## 16. Aviso a autoridades [PROPUESTA] [JURÍDICO]
+- Nunca lo decide la IA ni sale de forma automática. Lo decide el responsable de seguridad, con una segunda persona.
+- Se evalúa solo en casos escalados de: riesgo vital inminente (R5) que no se pueda resolver con el tutor; indicios de abuso o grooming (R4); amenazas creíbles contra terceros (R3).
+- Orden: (1) tutor o titular, ya avisados al instante; (2) si no responden o el riesgo es inminente, autoridad local de emergencias del país (§6.4); (3) en abuso de menores, organismo de protección infantil del país: AR (línea 102 / organismo provincial), CL (OPD / Fiscalía), BR (Conselho Tutelar / Disque 100), CO (ICBF 141), MX (DIF / Procuraduría de Protección), SV (CONAPINA). Datos por verificar.
+- Si el posible agresor es el propio tutor, no se le avisa y se acude directamente al organismo de protección.
+- Se entrega lo mínimo necesario: identidad del alumno, país, hora, categoría y evidencia mínima. La conversación completa está en el dispositivo y no la tiene NODEV52.
+- Cada aviso queda registrado en el historial inmutable con la persona que decidió y el motivo.
+- Obligaciones legales de reporte y plazos por país: [JURÍDICO].
