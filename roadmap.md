@@ -107,3 +107,13 @@ Fase 4 cerrada por el propietario el 26-nov-2026 con estos pendientes:
 - [x] Tablas de evaluaciones y evidencias; informe en app con PDF y evolución.
 - [x] Preguntas generadas por el motor, corrección doble con dos modelos (acuerdo registrado), puntuación en servidor, pantalla Evaluación; prueba real punta a punta.
 - [ ] Pruebas G5 restantes: retención diferida real (7+ días), modalidad accesible (voz), PDF con diseño propio, recorrido en navegador con cuenta de tutor; aprobación G5.
+
+# Cierre G5 — aprobada por el propietario (26-nov-2026)
+Pendientes de fase 05:
+- [ ] Probar en navegador micrófono y lectura en voz alta.
+- [ ] Probar evaluación completa con pista IA y casilla de adulto (tutor).
+- [ ] Confirmar fechas de inicio del año escolar por país (AR/CL 1-mar, BR/CO 1-feb, MX 1-sep, SV 15-ene).
+- [ ] Retención diferida real (7+ días) y PDF con diseño propio.
+
+# Roadmap — Fase 6
+- [ ] Recibir el documento de fase 06 del propietario.
