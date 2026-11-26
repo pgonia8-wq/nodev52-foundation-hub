@@ -17,7 +17,7 @@ export async function runClassroom(data: ClassroomInput, context: { supabase: Su
   const input = validateInput(data.message, data.history);
   if (!input || !uuid.test(data.studentId) || typeof data.subjectKey !== 'string' || data.subjectKey.length > 120 || (data.sessionId !== null && !uuid.test(data.sessionId))) return fail('entrada_invalida');
   const { data: scope, error } = await context.supabase.rpc('ai_session', { _student: data.studentId, _subject: data.subjectKey, ...(data.sessionId ? { _session: data.sessionId } : {}) });
-  if (error || !scope) return fail(codeFromDbError(error?.message ?? ''));
+  if (error || !scope) { if (error) console.error('ai_session', error.code, error.message); return fail(codeFromDbError(error?.message ?? '')); }
   const s = scope as unknown as Scope;
   // Acceso ya verificado: operaciones privilegiadas únicamente para metadata/seguridad.
   const { supabaseAdmin } = await import('@/integrations/supabase/client.server');

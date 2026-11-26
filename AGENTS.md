@@ -59,3 +59,6 @@ use the editor.
 - AI-teacher agents and their subject/country/level assignments live in ai_teacher_agents/ai_teacher_assignments, resolved by pure backend/ai-teacher/agents.ts inside runClassroom (web and mobile); agent text is appended after base NODEV52 rules so configuration can never override safety or subject limits.
 
 - The classroom injects the subject's published contract (else latest filled draft) into teacher instructions after base rules, so contracts guide teaching without overriding safety.
+- Payment providers (Stripe, Mercado Pago) are rows in payment_providers with AES-GCM-encrypted keys in service-role-only payment_provider_keys, chosen per country at checkout; orders are priced server-side by quoteBundle and become subscription_contracts only after confirmOrder re-reads the payment from the provider, so providers can be swapped from the panel without code and URLs are never trusted.
+- Full-access test accounts live in superuser_access (no client writes) and are honoured only by SQL (is_superuser in ai_session/select_student_subject) and server checks, so the grant cannot be forged from the browser.
+- School subjects are filtered by exact year using the stable-key suffix in both SQL (subject_matches_grade) and src/lib/academia/levelSubjects.ts, so web, mobile and server apply one rule.

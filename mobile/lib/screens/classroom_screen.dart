@@ -57,7 +57,7 @@ class _Class extends State<ClassroomScreen> {
     ]);
     final c = chat!; final m = c.record.memory;
     return Column(children: [
-      Material(color: Colors.white, child: ExpansionTile(title: Text(subjects.firstWhere((x) => x['stable_key'] == subject, orElse: () => {'label': subject})['label'] ?? '', overflow: TextOverflow.ellipsis), subtitle: Text(mode == 'prueba_personal' ? 'Modo prueba del equipo' : 'Memoria de esta materia'), children: [
+      Material(color: Colors.white, child: ExpansionTile(title: Text(subjects.firstWhere((x) => x['stable_key'] == subject, orElse: () => {'label': subject})['label'] ?? '', overflow: TextOverflow.ellipsis), subtitle: Text(mode == 'acceso_total' ? 'Acceso total de pruebas' : mode == 'prueba_personal' ? 'Modo prueba del equipo' : 'Memoria de esta materia'), children: [
         Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: Column(children: [
           TextFormField(initialValue: m['objective'], maxLength: 500, decoration: const InputDecoration(labelText: 'Objetivo de esta materia'), onChanged: (v) { m['objective'] = v; persist(); }),
           TextFormField(initialValue: m['lastTopic'], maxLength: 500, decoration: const InputDecoration(labelText: 'Tema actual'), onChanged: (v) { m['lastTopic'] = v; persist(); }),

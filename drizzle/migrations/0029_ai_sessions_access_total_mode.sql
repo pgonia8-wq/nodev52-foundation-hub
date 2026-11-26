@@ -1,0 +1,2 @@
+ALTER TABLE public.ai_sessions DROP CONSTRAINT ai_sessions_access_mode_check;
+ALTER TABLE public.ai_sessions ADD CONSTRAINT ai_sessions_access_mode_check CHECK (access_mode IN ('suscripcion','prueba_personal','acceso_total'));
