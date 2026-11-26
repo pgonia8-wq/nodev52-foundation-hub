@@ -105,4 +105,5 @@ Fase 4 cerrada por el propietario el 26-nov-2026 con estos pendientes:
 - [x] Motor de puntuación independiente (7 pruebas).
 - [x] Rúbrica v1 aprobada 26-nov-2026 con repaso si retiene < 85 %.
 - [x] Tablas de evaluaciones y evidencias; informe en app con PDF y evolución.
-- [ ] Generar evidencias desde el aula (instrumentos/preguntas), puntuar en servidor, calibración entre modelos, pruebas G5.
+- [x] Preguntas generadas por el motor, corrección doble con dos modelos (acuerdo registrado), puntuación en servidor, pantalla Evaluación; prueba real punta a punta.
+- [ ] Pruebas G5 restantes: retención diferida real (7+ días), modalidad accesible (voz), PDF con diseño propio, recorrido en navegador con cuenta de tutor; aprobación G5.

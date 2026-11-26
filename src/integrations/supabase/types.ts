@@ -244,8 +244,11 @@ export type Database = {
       }
       assessments: {
         Row: {
+          answer_key: Json | null
           created_at: string
+          grader_agreement: number | null
           id: string
+          instrument: Json | null
           kind: string
           period_start: string
           result: Json | null
@@ -257,8 +260,11 @@ export type Database = {
           target_grade: number | null
         }
         Insert: {
+          answer_key?: Json | null
           created_at?: string
+          grader_agreement?: number | null
           id?: string
+          instrument?: Json | null
           kind: string
           period_start?: string
           result?: Json | null
@@ -270,8 +276,11 @@ export type Database = {
           target_grade?: number | null
         }
         Update: {
+          answer_key?: Json | null
           created_at?: string
+          grader_agreement?: number | null
           id?: string
+          instrument?: Json | null
           kind?: string
           period_start?: string
           result?: Json | null
