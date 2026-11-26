@@ -134,3 +134,16 @@ Pendientes de fase 05:
 - [ ] Probar la APK en un teléfono real con cuentas reales.
 - [ ] Firma de publicación propia para Google Play (la APK actual usa firma de depuración).
 - [ ] Compilar iOS (requiere Mac).
+
+# Cierre G6 y apertura G7 — 26-nov-2026
+- [x] Formalizar la aceptación G6 solicitada por el propietario, conservando pendientes y sin declarar nuevas pruebas ejecutadas.
+- [x] Recibir, analizar y preservar el documento original de fase 07 y su transcripción.
+- [x] Registrar alcance, dependencias y matriz inicial de aceptación en docs/phase7/INICIO_G7.md.
+- [ ] G7: cotejar código y dependencias contra cada requisito del panel administrativo privado.
+- [ ] G7: acceso separado, MFA, propietario, empleados configurables y mínimo privilegio aplicado en backend.
+- [ ] G7: centro de control; gestión de cuentas, tutores, consentimientos y suscripciones.
+- [ ] G7: integrar gestión académica y versiones; proveedores/modelos con delegación explícita y secretos nunca visibles.
+- [ ] G7: evaluaciones, informes y correcciones auditadas sin vulnerar Local First.
+- [ ] G7: seguridad, revisión humana, infraestructura, sincronización y configuración.
+- [ ] G7: auditoría, aprobaciones, exportación controlada y revocación inmediata.
+- [ ] G7: pruebas RBAC, escalamiento, MFA, revocación, auditoría, exportación, API directa, aislamiento y sesión expirada; evidencias y aprobación del propietario.

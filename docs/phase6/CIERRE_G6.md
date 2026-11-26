@@ -1,4 +1,6 @@
-# Fase 06 — Informe para cierre G6 (pendiente de aprobación)
+# Fase 06 — Cierre formal con pendientes
+
+El propietario solicitó formalizar el cierre de fase 06 el 26-nov-2026. Se registra G6 aceptada con pendientes, no como certificación de implementación o pruebas completas. Los resultados siguientes son los consignados en el informe previo; no se han repetido durante esta formalización.
 ## Entregado
 - Base local cifrada versionada (AES-GCM + PBKDF2, IndexedDB); Flutter con Keychain/Keystore (fase 3).
 - Cola de envío (backend/sync/outbox.ts): idempotencia, ACK con hash, reintento progresivo, checkpoints, fusión multidispositivo, integridad.
@@ -14,5 +16,5 @@
 - Revisión de registros: sin claves ni contenido en logs.
 ## Pendiente / límites
 - Conexión directa a Google Drive (appDataFolder) por alumno: requiere acceso de Google del propietario.
-- iCloud automático y cola equivalente en app nativa Flutter/Kotlin; compilación sin SDK aquí.
+- iCloud automático. La implementación y compilación Android posteriores se registraron por separado; este informe no sustituye su cotejo técnico ni la prueba física.
 - Prueba en navegador con cuenta real y offline prolongado/interrupción en dispositivo físico.
