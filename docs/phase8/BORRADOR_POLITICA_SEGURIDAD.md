@@ -126,7 +126,7 @@ Aprobado por el propietario el 26-nov-2026. Pendiente: revisión jurídica por p
 - Mínimo dos personas distintas en cada caso de prioridad alta o emergencia: una revisa y la otra confirma (principio de cuatro ojos).
 - Un revisor nunca revisa casos de alumnos con los que tenga relación familiar.
 - Confidencialidad firmada; acceso solo a metadatos y evidencia mínima, nunca a conversaciones completas.
-- **Pendiente del propietario:** nombres de las personas y quién hace la guardia de emergencias. (El sistema hoy solo distingue owner/employee; el rol "responsable de seguridad" está por construir.)
+- **[APROBADO 26-nov-2026]** La guardia de emergencias 24 h la hace el equipo NODEV52. Todas las alertas (todas las prioridades) se envían a soporte@tramanetwork.lat, al mismo correo. (El sistema hoy solo distingue owner/employee; el rol "responsable de seguridad" está por construir.)
 
 ## 15. Temas prohibidos por edad [PROPUESTA] [JURÍDICO]
 Siempre prohibidos, a cualquier edad: instrucciones para fabricar armas, explosivos o drogas; métodos de autolesión o suicidio; contenido sexual explícito; contacto o encuentros fuera de la plataforma; obtención de datos personales; evasión de controles parentales o legales; apuestas; discursos de odio.
