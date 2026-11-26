@@ -6,7 +6,7 @@ import { ProviderError } from '../../../backend/ai-teacher/provider';
 import { initialSafety, emergencyReply, SAFETY_POLICY_VERSION } from '../../../backend/ai-teacher/safety';
 import { normalizeMemory } from '../../../backend/ai-teacher/memory';
 import { lovableProvider } from './lovable-provider.server';
-import { loadProviderSettings, providerKey } from './provider-config.server';
+import { loadProviderSettings, resolveProvider } from './provider-config.server';
 import { agentInstructions, pickTeacher, type TeacherAgent, type TeacherAssignment } from '../../../backend/ai-teacher/agents';
 
 export type ClassroomInput = { studentId: string; subjectKey: string; sessionId: string | null; history: unknown; message: unknown; memory?: unknown };
@@ -28,11 +28,13 @@ export async function runClassroom(data: ClassroomInput, context: { supabase: Su
     if (pending) return fail('evaluacion_pendiente');
   }
   const started = Date.now();
-  let settings; try { settings = await loadProviderSettings(supabaseAdmin); } catch { return fail('error_interno'); }
-  const [agentsQ, assignQ] = await Promise.all([supabaseAdmin.from('ai_teacher_agents').select('id,name,persona,instructions,model,enabled').eq('enabled', true), supabaseAdmin.from('ai_teacher_assignments').select('agent_id,subject_stable_key,country,level,priority')]);
+  let paused = false; try { paused = !(await loadProviderSettings(supabaseAdmin)).enabled; } catch { return fail('error_interno'); }
+  const [agentsQ, assignQ] = await Promise.all([supabaseAdmin.from('ai_teacher_agents').select('id,name,persona,instructions,model,enabled,provider_id').eq('enabled', true), supabaseAdmin.from('ai_teacher_assignments').select('agent_id,subject_stable_key,country,level,priority')]);
   if (agentsQ.error || assignQ.error) return fail('error_interno');
   const agent = pickTeacher((agentsQ.data ?? []) as TeacherAgent[], (assignQ.data ?? []) as TeacherAssignment[], { subject: data.subjectKey, country: s.country, level: s.level });
-  const teacherModel = (settings.kind === 'lovable' ? agent?.model : null) || settings.model;
+  let resolved; try { resolved = await resolveProvider(supabaseAdmin, (agent as (TeacherAgent & { provider_id?: string | null }) | null)?.provider_id ?? null, agent?.model ?? null); } catch { return fail('error_interno', 'No se pudo leer el proveedor de IA configurado.'); }
+  const settings = resolved.settings;
+  const teacherModel = settings.model;
   const log = async (row: Record<string, unknown>) => {
     const r = await supabaseAdmin.from('ai_request_log').insert({ session_id: s.session_id, user_id: context.userId, provider: settings.kind, model: teacherModel, latency_ms: Date.now() - started, ...row } as never).select('id').single();
     if (r.error) throw new ProviderError(500, 'No se pudo registrar la solicitud de forma segura.');
@@ -48,14 +50,17 @@ export async function runClassroom(data: ClassroomInput, context: { supabase: Su
     try { await recordSignal('posible_peligro', 'emergencia', null); await log({ status: 'ok', error_code: 'preventive_emergency' }); return success(emergencyReply(s.locale), true); }
     catch (e) { return fail('error_interno', e instanceof Error ? e.message : errorMessages.error_interno); }
   }
-  if (!settings.enabled) return fail('proveedor_no_disponible', 'El servicio docente está pausado por administración.');
+  if (paused) return fail('proveedor_no_disponible', 'El servicio docente está pausado por administración.');
   const { data: block, error: blockError } = await supabaseAdmin.from('ai_provider_state').select('*').eq('provider', 'lovable').maybeSingle();
   if (blockError) return fail('error_interno');
   if (block?.blocked_status) return fail(codeFromStatus(block.blocked_status), block.blocked_message ?? errorMessages.proveedor_no_disponible);
-  const key = providerKey(settings);
+  const key = resolved.key;
   if (!key) return fail('error_interno', 'Falta la clave del proveedor de IA configurado.');
+  const { data: contractRows } = await supabaseAdmin.from('subject_contracts').select('status,version,fields').eq('subject_stable_key', data.subjectKey).neq('status', 'retired').order('version', { ascending: false }).limit(5);
+  const contract = (contractRows ?? []).find(c => c.status === 'published') ?? (contractRows ?? []).find(c => typeof (c.fields as Record<string, unknown>)?.['PROPOSITO'] === 'string');
+  const contractText = contractForPrompt(contract?.fields);
   const memory = normalizeMemory(data.memory);
-  const instructions = buildInstructions({ subjectName: s.subject_name, level: s.level, grade: s.grade, country: s.country, locale: s.locale, isMinor: s.is_minor, age: s.age, program: s.program, objective: memory.objective, lastTopic: memory.lastTopic }) + (agent ? '\n' + agentInstructions(agent) : '');
+  const instructions = buildInstructions({ subjectName: s.subject_name, level: s.level, grade: s.grade, country: s.country, locale: s.locale, isMinor: s.is_minor, age: s.age, program: s.program, objective: memory.objective, lastTopic: memory.lastTopic }) + (contractText ? '\n' + contractText : '') + (agent ? '\n' + agentInstructions(agent) : '');
   const provider = lovableProvider(key, teacherModel, settings);
   let emitted = false;
   for (let attempt = 0; ; attempt++) {
@@ -79,4 +84,12 @@ export async function runClassroom(data: ClassroomInput, context: { supabase: Su
       return fail(codeFromStatus(status), message);
     }
   }
+}
+/** Contrato operativo de la materia, siempre subordinado a las reglas base de NODEV52. */
+export function contractForPrompt(fields: unknown): string {
+  if (!fields || typeof fields !== 'object') return '';
+  const f = fields as Record<string, unknown>;
+  const keys = ['PROPOSITO', 'ALCANCE', 'LIMITES', 'RESULTADOS_DE_APRENDIZAJE', 'UNIDADES_Y_SUBTEMAS', 'PRERREQUISITOS', 'METODO_DE_ENSENANZA', 'REGLAS_DE_RECUPERACION_PUNTUAL', 'RESTRICCIONES_PROFESIONALES'];
+  const parts = keys.filter(k => typeof f[k] === 'string' && (f[k] as string).trim()).map(k => `${k}:\n${(f[k] as string).slice(0, 2500)}`);
+  return parts.length ? `Contrato operativo de esta materia (subordinado a todas las reglas anteriores):\n${parts.join('\n')}` : '';
 }

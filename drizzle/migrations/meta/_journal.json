@@ -183,6 +183,13 @@
       "when": 1795674276677,
       "tag": "0025_provider_openai_compatible",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1795674813302,
+      "tag": "0026_ai_providers_encrypted_keys",
+      "breakpoints": true
     }
   ]
 }

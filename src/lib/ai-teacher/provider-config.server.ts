@@ -42,3 +42,30 @@ export function buildModel(s: ProviderSettings, key: string, model: string, onRe
   const usesResponses = s.kind === 'lovable' && model.startsWith('openai/');
   return { model: usesResponses ? p.responses(model) : p.chat(s.kind === 'openai_compatible' && s.deployment ? s.deployment : model), runId: correlation.getRunId, usesResponses };
 }
+
+export type ResolvedProvider = { settings: ProviderSettings; key: string | null; providerId: string | null; name: string };
+/**
+ * Resuelve el proveedor real para una llamada: el del profesor (si tiene uno activo),
+ * si no el predeterminado del panel y, por último, la configuración heredada con secreto del servidor.
+ * El cambio de proveedor/modelo no toca la memoria del alumno (vive cifrada en su dispositivo por materia).
+ */
+export async function resolveProvider(db: SupabaseClient, preferredId: string | null = null, modelOverride: string | null = null): Promise<ResolvedProvider> {
+  const q = db.from('ai_providers').select('id,name,kind,base_url,model,deployment,api_version,enabled,is_default').eq('enabled', true);
+  const { data: rows, error } = await q;
+  if (error) throw new Error(error.message);
+  const own = preferredId ? rows?.find(r => r.id === preferredId) : undefined;
+  const row = own ?? rows?.find(r => r.is_default);
+  if (row) {
+    // El modelo propio del profesor solo se aplica a su propio proveedor (o a Lovable AI).
+    const useOverride = Boolean(modelOverride) && (Boolean(own) || row.kind === 'lovable');
+    const settings: ProviderSettings = { kind: row.kind as ProviderKind, model: useOverride ? modelOverride! : row.model, baseUrl: row.base_url, deployment: row.deployment, apiVersion: row.api_version, enabled: true };
+    let key: string | null = null;
+    const k = await db.from('ai_provider_keys').select('ciphertext').eq('provider_id', row.id).maybeSingle();
+    if (k.data?.ciphertext) { const { decryptProviderKey } = await import('./provider-keys.server'); key = await decryptProviderKey(k.data.ciphertext); }
+    else if (row.kind === 'lovable') key = process.env['LOVABLE_API_KEY'] ?? null;
+    return { settings, key, providerId: row.id, name: row.name };
+  }
+  const legacy = await loadProviderSettings(db);
+  const settings = modelOverride && legacy.kind === 'lovable' ? { ...legacy, model: modelOverride } : legacy;
+  return { settings, key: providerKey(legacy), providerId: null, name: legacy.kind };
+}

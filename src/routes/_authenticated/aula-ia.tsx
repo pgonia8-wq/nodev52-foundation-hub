@@ -29,6 +29,7 @@ function Page() {
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [needsAssessment, setNeedsAssessment] = useState(false);
   const [mode, setMode] = useState<string | null>(null);
   const [partial, setPartial] = useState("");
   const [autoVoice, setAutoVoice] = useState(false);
@@ -46,8 +47,8 @@ function Page() {
   const persist = async (record: ChatRecord) => { const v = latestVault.current; if (!v) return; await saveChat(scope, v.key, v.salt, record); setVault({ ...v, record }); latestVault.current = { ...v, record }; };
 
   const send = async (e: React.FormEvent) => {
-    e.preventDefault(); const message = text.trim(); if (!message || busy) return;
-    setBusy(true); setError(null); setPartial("");
+    e.preventDefault(); const message = (text || vault.record.pending || "").trim(); if (!message || busy) return;
+    setBusy(true); setError(null); setNeedsAssessment(false); setPartial("");
     controller.current = new AbortController();
     try {
       await persist({ ...vault.record, pending: message });
@@ -58,8 +59,8 @@ function Page() {
         if (event.type === "error") setError(event.message);
       });
       const r = result as import("../../../contracts/v1/ai-teacher").TeacherReply | null;
-      if (!r) return;
-      if (!r.ok) { setError(r.message); return; }
+      if (!r) { setError("El profesor no respondió. Tu pregunta se conserva; vuelve a enviarla."); return; }
+      if (!r.ok) { setError(r.message); setNeedsAssessment(r.code === "evaluacion_pendiente"); return; }
       setMode(r.accessMode);
       await persist({ ...vault.record, sessionId: r.sessionId, pending: null, turns: [...vault.record.turns, { role: "student", text: message }, { role: "teacher", text: r.reply }] });
       if (autoVoice) void playSpeech(student, r.reply).catch(() => toast.error("No se pudo reproducir la voz del profesor."));
@@ -84,6 +85,7 @@ function Page() {
       <div ref={endRef} />
     </div>
     {error && <p role="alert" className="mt-3 text-sm text-destructive">{error}</p>}
+    {needsAssessment && <Button asChild className="mt-2 w-full"><Link to="/evaluar">Hacer la evaluación obligatoria ahora</Link></Button>}
     <form onSubmit={send} className="sticky bottom-24 mt-4 flex gap-2">
       <label className="sr-only" htmlFor="msg">Mensaje</label>
       <input id="msg" disabled={busy} value={text || (vault.record.pending ?? "")} maxLength={2000} onChange={(e) => setText(e.target.value)} placeholder="Escribe o responde con voz" className="h-11 min-w-0 flex-1 rounded-2xl border bg-background px-3" />

@@ -13,6 +13,7 @@ import { adminAction, adminIdentity, adminRead, adminProviderStatus, adminTestPr
 import { canAdmin, adminCapabilities, type AdminCapability } from '../../../backend/admin/permissions';
 import type { AdminIdentity, AdminSection } from '../../../contracts/v1/admin';
 import { TeachersEditor } from './TeachersEditor';
+import { ProvidersManager } from './ProvidersManager';
 import { GraduationCap } from 'lucide-react';
 import { useWebMCP } from 'use-webmcp-tool';
 import { runWebMCPTool } from '@/lib/webmcp-telemetry';
@@ -142,7 +143,7 @@ export function AdminWorkspace({ initialIdentity }: { initialIdentity: AdminIden
         {area.key === 'academia' && <div className="mt-5 flex flex-wrap gap-2"><Button asChild><Link to="/academia"><BookOpen className="h-4 w-4" />Materias, fuentes y versiones</Link></Button><Button asChild variant="outline"><Link to="/alcance-materias">Alcance formativo</Link></Button></div>}
         {area.key === 'subscriptions' && <div className="mt-5 flex flex-wrap items-center gap-3"><Button asChild variant="outline"><Link to="/tarifas"><CreditCard className="h-4 w-4" />Gestionar tarifas</Link></Button><span className="text-sm text-muted-foreground">Cobros: integración pendiente</span></div>}
         {area.key === 'safety' && <p className="mt-5 text-sm text-muted-foreground">Guardia NODEV52 · 24 h · soporte@tramanetwork.lat · envío de correo pendiente</p>}
-        {area.key === 'providers' && <ProviderEditor onSave={perform} busy={busy} />}
+        {area.key === 'providers' && <><ProvidersManager onSave={perform} /><details className="mt-4"><summary className="cursor-pointer text-sm text-muted-foreground">Pausa general del servicio y configuración anterior</summary><ProviderEditor onSave={perform} busy={busy} /></details></>}
         {area.key === 'staff' && section === 'staff' && <StaffEditor onSave={perform} busy={busy} />}
         {section === 'audit' && permitted('export') && <Button className="mt-5" variant="outline" disabled={busy} onClick={() => open({ type: 'export', id: 'audit' })}><Download className="h-4 w-4" />Solicitar exportación</Button>}
         {section === 'requests' && <p className="mt-4 text-sm text-muted-foreground">Las revisiones conservan el resultado original; una aprobación no cambia la nota.</p>}

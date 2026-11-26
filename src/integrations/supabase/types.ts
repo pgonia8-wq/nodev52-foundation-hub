@@ -172,6 +172,32 @@ export type Database = {
           },
         ]
       }
+      ai_provider_keys: {
+        Row: {
+          ciphertext: string
+          provider_id: string
+          updated_at: string
+        }
+        Insert: {
+          ciphertext: string
+          provider_id: string
+          updated_at?: string
+        }
+        Update: {
+          ciphertext?: string
+          provider_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_provider_keys_provider_id_fkey"
+            columns: ["provider_id"]
+            isOneToOne: true
+            referencedRelation: "ai_providers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ai_provider_state: {
         Row: {
           blocked_at: string | null
@@ -196,6 +222,51 @@ export type Database = {
           blocked_type?: string | null
           provider?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      ai_providers: {
+        Row: {
+          api_version: string | null
+          base_url: string | null
+          created_at: string
+          deployment: string | null
+          enabled: boolean
+          id: string
+          is_default: boolean
+          kind: string
+          model: string
+          name: string
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          api_version?: string | null
+          base_url?: string | null
+          created_at?: string
+          deployment?: string | null
+          enabled?: boolean
+          id?: string
+          is_default?: boolean
+          kind: string
+          model: string
+          name: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          api_version?: string | null
+          base_url?: string | null
+          created_at?: string
+          deployment?: string | null
+          enabled?: boolean
+          id?: string
+          is_default?: boolean
+          kind?: string
+          model?: string
+          name?: string
+          updated_at?: string
+          updated_by?: string | null
         }
         Relationships: []
       }
@@ -293,6 +364,7 @@ export type Database = {
           model: string | null
           name: string
           persona: string
+          provider_id: string | null
           updated_at: string
           updated_by: string | null
         }
@@ -304,6 +376,7 @@ export type Database = {
           model?: string | null
           name: string
           persona?: string
+          provider_id?: string | null
           updated_at?: string
           updated_by?: string | null
         }
@@ -315,10 +388,19 @@ export type Database = {
           model?: string | null
           name?: string
           persona?: string
+          provider_id?: string | null
           updated_at?: string
           updated_by?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "ai_teacher_agents_provider_id_fkey"
+            columns: ["provider_id"]
+            isOneToOne: false
+            referencedRelation: "ai_providers"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       ai_teacher_assignments: {
         Row: {
@@ -2033,6 +2115,25 @@ export type Database = {
         Args: { _consent_version: string; _email: string; _student: string }
         Returns: undefined
       }
+      admin_ai_provider_delete: {
+        Args: { _id: string; _reason: string }
+        Returns: undefined
+      }
+      admin_ai_provider_save: {
+        Args: {
+          _api_version: string
+          _base_url: string
+          _deployment: string
+          _enabled: boolean
+          _id: string
+          _is_default: boolean
+          _kind: string
+          _model: string
+          _name: string
+          _reason: string
+        }
+        Returns: string
+      }
       admin_can: { Args: { _permission: string }; Returns: boolean }
       admin_decide: {
         Args: { _approved: boolean; _id: string; _note: string }
@@ -2104,6 +2205,15 @@ export type Database = {
           _reason: string
         }
         Returns: string
+      }
+      admin_teacher_set_provider: {
+        Args: {
+          _agent: string
+          _model: string
+          _provider: string
+          _reason: string
+        }
+        Returns: undefined
       }
       admin_teacher_unassign: {
         Args: { _id: string; _reason: string }

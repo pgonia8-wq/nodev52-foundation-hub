@@ -1,5 +1,5 @@
 import { streamText, Output } from 'ai';
-import { buildModel, loadProviderSettings, providerKey } from '@/lib/ai-teacher/provider-config.server';
+import { buildModel, loadProviderSettings, resolveProvider } from '@/lib/ai-teacher/provider-config.server';
 import { z } from 'zod';
 import { requiredAssessment, diagnosticScope, type HistoryItem } from '../../../backend/evaluation/schedule';
 import { scoreSubject, RUBRIC_V1, type Evidence } from '../../../backend/evaluation/scoring';
@@ -12,9 +12,9 @@ const QUESTIONS: Record<Kind, number> = { diagnostic: 6, weekly: 4, monthly: 6, 
 
 async function run<T>(model: string, system: string, prompt: string, schema: z.ZodType<T>): Promise<T> {
   const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
-  const settings = await loadProviderSettings(supabaseAdmin);
-  const key = providerKey(settings);
-  if (!key || !settings.enabled) throw new Error('ia_no_configurada');
+  if (!(await loadProviderSettings(supabaseAdmin)).enabled) throw new Error('ia_no_configurada');
+  const { settings, key } = await resolveProvider(supabaseAdmin);
+  if (!key) throw new Error('ia_no_configurada');
   // Con proveedor externo se usa su modelo configurado (la doble corrección corre dos veces con él).
   const built = buildModel(settings, key, settings.kind === 'lovable' ? model : settings.model);
   const result = streamText({
