@@ -148,6 +148,13 @@
       "when": 1795661213343,
       "tag": "0020_phase5_mandatory_assessments_aid_voice",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1795662090519,
+      "tag": "0021_phase6_sync_devices_checkpoints",
+      "breakpoints": true
     }
   ]
 }

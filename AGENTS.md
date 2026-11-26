@@ -49,3 +49,4 @@ use the editor.
 - Mandatory assessment cadence and diagnostic scope live in pure `backend/evaluation/schedule.ts`; the server picks the assessment kind and blocks the AI classroom while one is due, so students can never skip or choose them.
 - Assessment aid is set server-side only (AI hints recorded on the assessment; adult aid accepted only from an active guardian account), never from a student checkbox.
 - Voice (speech-to-text and country-accented speech) goes through server routes `/api/public/voice-*` that verify the bearer and student access before calling the gateway.
+- Sync servers store only checkpoint hashes (sync_checkpoints) and revocable devices; record content never leaves the device unencrypted, keeping Local First and minimal cloud duplication.

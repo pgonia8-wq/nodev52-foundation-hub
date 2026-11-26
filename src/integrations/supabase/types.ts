@@ -1599,6 +1599,85 @@ export type Database = {
           },
         ]
       }
+      sync_checkpoints: {
+        Row: {
+          created_at: string
+          device_id: string
+          id: string
+          payload_hash: string
+          scope: string
+          seq: number
+          student_id: string
+        }
+        Insert: {
+          created_at?: string
+          device_id: string
+          id?: string
+          payload_hash: string
+          scope: string
+          seq: number
+          student_id: string
+        }
+        Update: {
+          created_at?: string
+          device_id?: string
+          id?: string
+          payload_hash?: string
+          scope?: string
+          seq?: number
+          student_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sync_checkpoints_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "student_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sync_devices: {
+        Row: {
+          created_at: string
+          device_id: string
+          id: string
+          label: string
+          registered_by: string
+          revoked_at: string | null
+          revoked_by: string | null
+          student_id: string
+        }
+        Insert: {
+          created_at?: string
+          device_id: string
+          id?: string
+          label?: string
+          registered_by?: string
+          revoked_at?: string | null
+          revoked_by?: string | null
+          student_id: string
+        }
+        Update: {
+          created_at?: string
+          device_id?: string
+          id?: string
+          label?: string
+          registered_by?: string
+          revoked_at?: string | null
+          revoked_by?: string | null
+          student_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sync_devices_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "student_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       tariff_changes: {
         Row: {
           action: string
@@ -1868,7 +1947,25 @@ export type Database = {
         Args: { _choice: Json; _student: string; _subject: string }
         Returns: undefined
       }
+      sync_ack_checkpoint: {
+        Args: {
+          _device: string
+          _hash: string
+          _scope: string
+          _seq: number
+          _student: string
+        }
+        Returns: string
+      }
       sync_majority: { Args: never; Returns: number }
+      sync_register_device: {
+        Args: { _device: string; _label: string; _student: string }
+        Returns: undefined
+      }
+      sync_revoke_device: {
+        Args: { _device: string; _student: string }
+        Returns: undefined
+      }
       tariff_current: {
         Args: { _country: string }
         Returns: {

@@ -1,9 +1,11 @@
 // Copia cifrada portable que el alumno guarda en SU nube (iCloud en iPhone/Mac, Google Drive, etc.).
 import type { EncryptedEnvelope } from "./vault";
 import { sha256 } from "../../../backend/sync/outbox";
-export interface BackupFile { format: "nodev52-backup"; version: 1; scope: string; createdAt: string; hash: string; envelope: EncryptedEnvelope }
-export async function buildBackup(scope: string, envelope: EncryptedEnvelope, createdAt = new Date().toISOString()): Promise<BackupFile> {
-  return { format: "nodev52-backup", version: 1, scope, createdAt, hash: await sha256(JSON.stringify(envelope)), envelope };
+export interface BackupFile { format: "nodev52-backup"; version: 1; scope: string; createdAt: string; hash: string; envelope: EncryptedEnvelope; recovery?: EncryptedEnvelope }
+export async function buildBackup(scope: string, envelope: EncryptedEnvelope, createdAt = new Date().toISOString(), recovery?: EncryptedEnvelope): Promise<BackupFile> {
+  const b: BackupFile = { format: "nodev52-backup", version: 1, scope, createdAt, hash: await sha256(JSON.stringify(envelope)), envelope };
+  if (recovery) b.recovery = recovery;
+  return b;
 }
 export async function parseBackup(text: string): Promise<BackupFile> {
   const b = JSON.parse(text) as BackupFile;

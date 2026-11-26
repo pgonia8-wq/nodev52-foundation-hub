@@ -119,10 +119,12 @@ Pendientes de fase 05:
 - [ ] Recibir el documento de fase 06 del propietario.
 - [x] Documento de fase 06 recibido y conservado (docs/foundation/14_FASE_6_DATOS_SYNC.md).
 - [x] Núcleo de sincronización: cola, idempotencia, ACK íntegro, reintentos, checkpoints, conflictos, integridad (backend/sync).
-- [ ] Integrar cola en estudio/aula con estado visible y checkpoint al cerrar sesión.
+- [x] Integrar cola en estudio/aula con estado visible y checkpoint al cerrar sesión.
 - [ ] Google Drive appDataFolder + exportación cifrada (bloqueado: credenciales de Google del propietario).
-- [ ] Drive del tutor para menores; recuperación de claves, migración, revocación.
+- [x] Drive del tutor para menores; recuperación de claves, migración, revocación.
 - [ ] Pruebas G6 completas y aprobación.
 - [x] Copia cifrada portable del alumno (guardar/restaurar; iCloud o Drive vía menú compartir).
 - [ ] Conexión directa al Google Drive de cada alumno (bloqueado: el propietario rechazó configurar el acceso de Google por ahora).
 - [ ] iCloud automático desde la app nativa iPhone/Mac.
+- [ ] Cola de sincronización en app nativa Flutter/Kotlin.
+- [ ] Prueba en navegador/dispositivo con cuenta real (offline prolongado, interrupción).
