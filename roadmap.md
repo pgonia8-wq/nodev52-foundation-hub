@@ -74,3 +74,30 @@
 - [ ] Límites de uso/costo (valores pendientes del propietario)
 - [ ] Memoria pedagógica/progreso, streaming, cancelación, adaptador OpenAI, carga, Flutter
 - [ ] Aprobación G4
+
+# PENDIENTES CONSOLIDADOS al abrir fase 05 (26-nov-2026)
+Fase 4 cerrada por el propietario el 26-nov-2026 con estos pendientes:
+## Fase 0
+- [ ] Ambientes dev/staging/prod aislados (Lovable Cloud ofrece un solo entorno).
+- [ ] Compilación base Flutter verificada.
+## Fase 1
+- [ ] Correos de cuenta y avisos — requiere dominio de correo propio.
+- [ ] Puntos §8 del anexo de tutores — decisión del propietario.
+## Fase 2
+- [ ] B. Competencias de 296 materias universitarias.
+## Fase 3
+- [ ] Cobros de prueba con Paddle (formulario de alta pendiente).
+- [ ] Verificar pantalla de tarifas con personal y rechazo a no personal.
+- [ ] Kotlin nativo, compilación Android/iOS, rotación y reinstalación.
+- [ ] Auditoría con lectores de pantalla reales.
+## Fase 4
+- [ ] Envío de alertas e informes a soporte@tramanetwork.lat y a tutores — requiere dominio de correo.
+- [ ] Revisión jurídica por país (números de emergencia, retención, aviso a autoridades).
+- [ ] Aprobar v1.1 de seguridad (horario, revisores, temas prohibidos, autoridades).
+- [ ] Construir: escalado por plazo vencido, cierre automático del día 23:00, contador de reincidencia, rol responsable de seguridad.
+- [ ] Aula completa y pantalla de señales probadas en navegador con cuenta de personal; pruebas de carga.
+- [ ] Adaptador alternativo OpenAI; aula en la app móvil.
+- [ ] Sin cobros activos, solo personal puede usar el aula.
+
+# Roadmap — Fase 5
+- [ ] Recibir el documento de fase 05 del propietario.
