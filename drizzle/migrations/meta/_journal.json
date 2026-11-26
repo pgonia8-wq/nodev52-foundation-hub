@@ -176,6 +176,13 @@
       "when": 1795673354409,
       "tag": "0024_ai_teacher_agents",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1795674276677,
+      "tag": "0025_provider_openai_compatible",
+      "breakpoints": true
     }
   ]
 }

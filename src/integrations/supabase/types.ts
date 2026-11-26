@@ -70,21 +70,33 @@ export type Database = {
       }
       admin_provider_config: {
         Row: {
+          api_version: string | null
+          base_url: string | null
+          deployment: string | null
           enabled: boolean
+          kind: string
           provider: string
           teacher_model: string
           updated_at: string
           updated_by: string | null
         }
         Insert: {
+          api_version?: string | null
+          base_url?: string | null
+          deployment?: string | null
           enabled?: boolean
+          kind?: string
           provider?: string
           teacher_model?: string
           updated_at?: string
           updated_by?: string | null
         }
         Update: {
+          api_version?: string | null
+          base_url?: string | null
+          deployment?: string | null
           enabled?: boolean
+          kind?: string
           provider?: string
           teacher_model?: string
           updated_at?: string
@@ -2032,6 +2044,18 @@ export type Database = {
       }
       admin_export: { Args: { _request: string }; Returns: Json }
       admin_identity: { Args: never; Returns: Json }
+      admin_provider_configure: {
+        Args: {
+          _api_version: string
+          _base_url: string
+          _deployment: string
+          _enabled: boolean
+          _kind: string
+          _model: string
+          _reason: string
+        }
+        Returns: undefined
+      }
       admin_provider_save: {
         Args: { _enabled: boolean; _model: string; _reason: string }
         Returns: undefined

@@ -6,6 +6,7 @@ import { ProviderError } from '../../../backend/ai-teacher/provider';
 import { initialSafety, emergencyReply, SAFETY_POLICY_VERSION } from '../../../backend/ai-teacher/safety';
 import { normalizeMemory } from '../../../backend/ai-teacher/memory';
 import { lovableProvider } from './lovable-provider.server';
+import { loadProviderSettings, providerKey } from './provider-config.server';
 import { agentInstructions, pickTeacher, type TeacherAgent, type TeacherAssignment } from '../../../backend/ai-teacher/agents';
 
 export type ClassroomInput = { studentId: string; subjectKey: string; sessionId: string | null; history: unknown; message: unknown; memory?: unknown };
@@ -27,14 +28,13 @@ export async function runClassroom(data: ClassroomInput, context: { supabase: Su
     if (pending) return fail('evaluacion_pendiente');
   }
   const started = Date.now();
-  const configured = await supabaseAdmin.from('admin_provider_config').select('teacher_model,enabled').eq('provider', 'lovable').maybeSingle();
-  if (configured.error) return fail('error_interno');
+  let settings; try { settings = await loadProviderSettings(supabaseAdmin); } catch { return fail('error_interno'); }
   const [agentsQ, assignQ] = await Promise.all([supabaseAdmin.from('ai_teacher_agents').select('id,name,persona,instructions,model,enabled').eq('enabled', true), supabaseAdmin.from('ai_teacher_assignments').select('agent_id,subject_stable_key,country,level,priority')]);
   if (agentsQ.error || assignQ.error) return fail('error_interno');
   const agent = pickTeacher((agentsQ.data ?? []) as TeacherAgent[], (assignQ.data ?? []) as TeacherAssignment[], { subject: data.subjectKey, country: s.country, level: s.level });
-  const teacherModel = agent?.model ?? configured.data?.teacher_model ?? 'openai/gpt-6.1-sol';
+  const teacherModel = (settings.kind === 'lovable' ? agent?.model : null) || settings.model;
   const log = async (row: Record<string, unknown>) => {
-    const r = await supabaseAdmin.from('ai_request_log').insert({ session_id: s.session_id, user_id: context.userId, provider: 'lovable', model: teacherModel, latency_ms: Date.now() - started, ...row } as never).select('id').single();
+    const r = await supabaseAdmin.from('ai_request_log').insert({ session_id: s.session_id, user_id: context.userId, provider: settings.kind, model: teacherModel, latency_ms: Date.now() - started, ...row } as never).select('id').single();
     if (r.error) throw new ProviderError(500, 'No se pudo registrar la solicitud de forma segura.');
     return r.data.id;
   };
@@ -48,15 +48,15 @@ export async function runClassroom(data: ClassroomInput, context: { supabase: Su
     try { await recordSignal('posible_peligro', 'emergencia', null); await log({ status: 'ok', error_code: 'preventive_emergency' }); return success(emergencyReply(s.locale), true); }
     catch (e) { return fail('error_interno', e instanceof Error ? e.message : errorMessages.error_interno); }
   }
-  if (configured.data?.enabled === false) return fail('proveedor_no_disponible', 'El servicio docente está pausado por administración.');
+  if (!settings.enabled) return fail('proveedor_no_disponible', 'El servicio docente está pausado por administración.');
   const { data: block, error: blockError } = await supabaseAdmin.from('ai_provider_state').select('*').eq('provider', 'lovable').maybeSingle();
   if (blockError) return fail('error_interno');
   if (block?.blocked_status) return fail(codeFromStatus(block.blocked_status), block.blocked_message ?? errorMessages.proveedor_no_disponible);
-  const key = process.env['LOVABLE_API_KEY'];
-  if (!key) return fail('error_interno', 'Falta configurar el servicio de IA.');
+  const key = providerKey(settings);
+  if (!key) return fail('error_interno', 'Falta la clave del proveedor de IA configurado.');
   const memory = normalizeMemory(data.memory);
   const instructions = buildInstructions({ subjectName: s.subject_name, level: s.level, grade: s.grade, country: s.country, locale: s.locale, isMinor: s.is_minor, age: s.age, program: s.program, objective: memory.objective, lastTopic: memory.lastTopic }) + (agent ? '\n' + agentInstructions(agent) : '');
-  const provider = lovableProvider(key, teacherModel);
+  const provider = lovableProvider(key, teacherModel, settings);
   let emitted = false;
   for (let attempt = 0; ; attempt++) {
     try {

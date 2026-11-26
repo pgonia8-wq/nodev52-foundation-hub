@@ -24,7 +24,7 @@ const reason = z.string().trim().min(5, 'Agrega una justificación de al menos 5
 const actions = z.discriminatedUnion('action', [
   z.object({ action: z.literal('staff'), email: z.email(), permissions: z.array(z.enum(adminCapabilities)).refine(p => !p.includes('staff')), enabled: z.boolean(), reason }),
   z.object({ action: z.literal('revokeStaff'), id: z.uuid(), reason }),
-  z.object({ action: z.literal('provider'), model: z.enum(['openai/gpt-6.1-sol', 'openai/gpt-6-astra']), enabled: z.boolean(), reason }),
+  z.object({ action: z.literal('provider'), kind: z.enum(['lovable', 'openai', 'openai_compatible']), model: z.string().trim().min(1).max(120).regex(/^[A-Za-z0-9._:/@-]+$/), baseUrl: z.string().trim().max(500), deployment: z.string().trim().max(120).regex(/^[A-Za-z0-9._-]*$/), apiVersion: z.string().trim().max(40).regex(/^[A-Za-z0-9._-]*$/), enabled: z.boolean(), reason }),
   z.object({ action: z.literal('request'), kind: z.enum(['evaluation_review', 'export']), resource: z.string().min(1).max(120), reason }),
   z.object({ action: z.literal('decide'), id: z.uuid(), approved: z.boolean(), reason }),
   z.object({ action: z.literal('export'), id: z.uuid() }),
@@ -44,7 +44,7 @@ export const adminAction = createServerFn({ method: 'POST' }).middleware([requir
       switch (data.action) {
         case 'staff': return db.rpc('admin_staff_save', { _email: data.email, _permissions: data.permissions, _enabled: data.enabled, _reason: data.reason });
         case 'revokeStaff': return db.rpc('admin_revoke_staff', { _user: data.id, _reason: data.reason });
-        case 'provider': return db.rpc('admin_provider_save', { _model: data.model, _enabled: data.enabled, _reason: data.reason });
+        case 'provider': return db.rpc('admin_provider_configure', { _kind: data.kind, _model: data.model, _base_url: data.baseUrl, _deployment: data.deployment, _api_version: data.apiVersion, _enabled: data.enabled, _reason: data.reason });
         case 'request': return db.rpc('admin_request', { _kind: data.kind, _resource: data.resource, _reason: data.reason });
         case 'decide': return db.rpc('admin_decide', { _id: data.id, _approved: data.approved, _note: data.reason });
         case 'export': return db.rpc('admin_export', { _request: data.id });
@@ -63,27 +63,28 @@ export const adminAction = createServerFn({ method: 'POST' }).middleware([requir
 export const adminProviderStatus = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
   const permission = await context.supabase.rpc('admin_require', { _permission: 'providers' });
   if (permission.error) throw new Error('Acceso denegado');
-  const config = await context.supabase.from('admin_provider_config').select('teacher_model,enabled').eq('provider', 'lovable').maybeSingle();
-  if (config.error) throw new Error(config.error.message);
-  return { configured: Boolean(process.env['LOVABLE_API_KEY']), model: config.data?.teacher_model ?? 'openai/gpt-6.1-sol', enabled: config.data?.enabled ?? true };
+  const { loadProviderSettings, PROVIDER_SECRET } = await import('../ai-teacher/provider-config.server');
+  const s = await loadProviderSettings(context.supabase);
+  const keys = Object.fromEntries(Object.entries(PROVIDER_SECRET).map(([k, name]) => [k, Boolean(process.env[name])])) as Record<string, boolean>;
+  return { ...s, configured: keys[s.kind] ?? false, keys };
 });
 
 export const adminTestProvider = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
   const permission = await context.supabase.rpc('admin_require', { _permission: 'providers' });
   if (permission.error) throw new Error('Acceso denegado');
-  const key = process.env['LOVABLE_API_KEY'];
-  if (!key) throw new Error('Servicio IA no configurado');
-  const config = await context.supabase.from('admin_provider_config').select('teacher_model').eq('provider', 'lovable').maybeSingle();
-  if (config.error) throw new Error(config.error.message);
+  const { loadProviderSettings, providerKey } = await import('../ai-teacher/provider-config.server');
+  const settings = await loadProviderSettings(context.supabase);
+  const key = providerKey(settings);
+  if (!key) throw new Error('Falta la clave de API de este proveedor en el servidor.');
   const { lovableProvider } = await import('../ai-teacher/lovable-provider.server');
-  let ok = false;
+  let ok = false; let detail = '';
   try {
-    const result = await lovableProvider(key, config.data?.teacher_model ?? 'openai/gpt-6.1-sol').generate('Prueba técnica de conexión sin datos personales. Devuelve reply="OK" y signal sin riesgo.', [{ role: 'user', content: 'Prueba de conexión.' }], AbortSignal.timeout(30000));
+    const result = await lovableProvider(key, settings.model, settings).generate('Prueba técnica de conexión sin datos personales. Devuelve reply="OK" y signal sin riesgo.', [{ role: 'user', content: 'Prueba de conexión.' }], AbortSignal.timeout(30000));
     ok = Boolean(result.output.reply);
-  } catch { /* No devolver mensajes del proveedor que puedan contener información sensible. */ }
-  const logged = await context.supabase.rpc('audit', { _action: 'provider_connection_test', _resource: 'lovable', _reason: ok ? 'Conexión verificada' : 'Conexión fallida o agotó tiempo' });
+  } catch (e) { const st = (e as { status?: number }).status; detail = st ? `código ${st}` : 'sin respuesta'; }
+  const logged = await context.supabase.rpc('audit', { _action: 'provider_connection_test', _resource: settings.kind, _reason: ok ? 'Conexión verificada' : 'Conexión fallida o agotó tiempo' });
   if (logged.error) throw new Error('No se pudo registrar la prueba');
-  return { ok };
+  return { ok, detail };
 });
 // Profesores IA, asignaciones y contratos por materia (lectura con RLS del personal autorizado).
 export const adminTeachers = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {

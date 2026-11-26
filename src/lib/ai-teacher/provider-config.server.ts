@@ -1,0 +1,44 @@
+import { createOpenAI } from '@ai-sdk/openai';
+import type { LanguageModel } from 'ai';
+import type { SupabaseClient } from '@supabase/supabase-js';
+import { createLovableAiGatewayRunIdFetch } from './run-id.server';
+
+export type ProviderKind = 'lovable' | 'openai' | 'openai_compatible';
+export type ProviderSettings = { kind: ProviderKind; model: string; baseUrl: string | null; deployment: string | null; apiVersion: string | null; enabled: boolean };
+/** Nombre del secreto de servidor por tipo; la clave nunca vive en la base de datos. */
+export const PROVIDER_SECRET: Record<ProviderKind, string> = { lovable: 'LOVABLE_API_KEY', openai: 'OPENAI_API_KEY', openai_compatible: 'OPENAI_COMPATIBLE_API_KEY' };
+export const DEFAULT_SETTINGS: ProviderSettings = { kind: 'lovable', model: 'openai/gpt-6.1-sol', baseUrl: null, deployment: null, apiVersion: null, enabled: true };
+
+export async function loadProviderSettings(db: SupabaseClient): Promise<ProviderSettings> {
+  const { data, error } = await db.from('admin_provider_config').select('kind,teacher_model,base_url,deployment,api_version,enabled').eq('provider', 'lovable').maybeSingle();
+  if (error) throw new Error(error.message);
+  if (!data) return DEFAULT_SETTINGS;
+  return { kind: data.kind as ProviderKind, model: data.teacher_model, baseUrl: data.base_url, deployment: data.deployment, apiVersion: data.api_version, enabled: data.enabled };
+}
+
+export function providerKey(s: ProviderSettings) { return process.env[PROVIDER_SECRET[s.kind]] ?? null; }
+
+/** Construye URL base: OpenAI, compatible genérico o estilo Azure (deployment + api-version). */
+export function resolveEndpoint(s: ProviderSettings) {
+  if (s.kind === 'lovable') return { baseURL: 'https://ai.gateway.lovable.dev/v1', query: '' };
+  if (s.kind === 'openai') return { baseURL: 'https://api.openai.com/v1', query: '' };
+  const base = (s.baseUrl ?? '').replace(/\/+$/, '');
+  const baseURL = s.deployment ? `${base}/openai/deployments/${encodeURIComponent(s.deployment)}` : base;
+  return { baseURL, query: s.apiVersion ? `api-version=${encodeURIComponent(s.apiVersion)}` : '' };
+}
+
+/** Modelo listo para el SDK. `onResponse` permite al llamador inspeccionar estado HTTP. */
+export function buildModel(s: ProviderSettings, key: string, model: string, onResponse?: (r: Response) => Promise<void> | void): { model: LanguageModel; runId: () => string | undefined; usesResponses: boolean } {
+  const { baseURL, query } = resolveEndpoint(s);
+  const correlation = createLovableAiGatewayRunIdFetch();
+  const base: typeof fetch = s.kind === 'lovable' ? correlation.fetch : fetch;
+  const wrapped = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    let url = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
+    if (query) url += (url.includes('?') ? '&' : '?') + query;
+    const r = await base(url, init); await onResponse?.(r); return r;
+  }) as typeof fetch;
+  const headers: Record<string, string> = s.kind === 'lovable' ? { 'Lovable-API-Key': key, 'X-Lovable-AIG-SDK': 'vercel-ai-sdk' } : s.deployment ? { 'api-key': key } : {};
+  const p = createOpenAI({ baseURL, apiKey: key, headers, fetch: wrapped });
+  const usesResponses = s.kind === 'lovable' && model.startsWith('openai/');
+  return { model: usesResponses ? p.responses(model) : p.chat(s.kind === 'openai_compatible' && s.deployment ? s.deployment : model), runId: correlation.getRunId, usesResponses };
+}

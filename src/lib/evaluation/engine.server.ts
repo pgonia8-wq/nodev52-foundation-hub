@@ -1,6 +1,5 @@
-import { createOpenAI } from '@ai-sdk/openai';
 import { streamText, Output } from 'ai';
-import { createLovableAiGatewayRunIdFetch } from '@/lib/ai-teacher/run-id.server';
+import { buildModel, loadProviderSettings, providerKey } from '@/lib/ai-teacher/provider-config.server';
 import { z } from 'zod';
 import { requiredAssessment, diagnosticScope, type HistoryItem } from '../../../backend/evaluation/schedule';
 import { scoreSubject, RUBRIC_V1, type Evidence } from '../../../backend/evaluation/scoring';
@@ -12,13 +11,15 @@ export type Kind = 'diagnostic' | 'weekly' | 'monthly' | 'semester' | 'annual';
 const QUESTIONS: Record<Kind, number> = { diagnostic: 6, weekly: 4, monthly: 6, semester: 8, annual: 10 };
 
 async function run<T>(model: string, system: string, prompt: string, schema: z.ZodType<T>): Promise<T> {
-  const key = process.env['LOVABLE_API_KEY'];
-  if (!key) throw new Error('ia_no_configurada');
-  const openai = model.startsWith('openai/');
-  const p = createOpenAI({ baseURL: 'https://ai.gateway.lovable.dev/v1', apiKey: key, headers: { 'Lovable-API-Key': key, 'X-Lovable-AIG-SDK': 'vercel-ai-sdk' }, fetch: createLovableAiGatewayRunIdFetch().fetch });
+  const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+  const settings = await loadProviderSettings(supabaseAdmin);
+  const key = providerKey(settings);
+  if (!key || !settings.enabled) throw new Error('ia_no_configurada');
+  // Con proveedor externo se usa su modelo configurado (la doble corrección corre dos veces con él).
+  const built = buildModel(settings, key, settings.kind === 'lovable' ? model : settings.model);
   const result = streamText({
-    model: openai ? p.responses(model) : p.chat(model), system, prompt, output: Output.object({ schema }),
-    ...(openai ? { providerOptions: { openai: { forceReasoning: true, reasoningEffort: 'low', reasoningSummary: 'auto', store: false, include: ['reasoning.encrypted_content'] } } } : {}),
+    model: built.model, system, prompt, output: Output.object({ schema }),
+    ...(built.usesResponses ? { providerOptions: { openai: { forceReasoning: true, reasoningEffort: 'low', reasoningSummary: 'auto', store: false, include: ['reasoning.encrypted_content'] } } } : {}),
   });
   for await (const _ of result.partialOutputStream) { /* consumir el flujo */ }
   return (await result.output) as T;
