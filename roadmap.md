@@ -128,3 +128,9 @@ Pendientes de fase 05:
 - [ ] iCloud automático desde la app nativa iPhone/Mac.
 - [ ] Cola de sincronización en app nativa Flutter/Kotlin.
 - [ ] Prueba en navegador/dispositivo con cuenta real (offline prolongado, interrupción).
+
+## App Android (fases 0–6) — 26-nov-2026
+- [x] App Flutter Android completa: registro/onboarding, cuenta y tutores, materias por nivel, estudio (programas, precios, tareas cifradas, sincronización, dispositivos, recuperación, copias), aula IA con voz, evaluaciones obligatorias, avisos, informes y panel del equipo (MFA). APK release compilada.
+- [ ] Probar la APK en un teléfono real con cuentas reales.
+- [ ] Firma de publicación propia para Google Play (la APK actual usa firma de depuración).
+- [ ] Compilar iOS (requiere Mac).

@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:nodev52/src/pricing.dart';
 import 'package:nodev52/src/sync.dart';
 import 'package:nodev52/src/vault.dart';
-import 'package:nodev52/src/catalog.dart';
+import 'package:nodev52/src/catalog.dart' as cat;
 
 void main() {
   test('expediente cifrado: abre con la clave correcta y rechaza otra', () async {
@@ -35,5 +35,5 @@ void main() {
     expect(monthlyTotal('MX', const [Tariff('MX', 'MXN', 'basic', 1000, true), Tariff('MX', 'MXN', 'intensive_1', 2500, true)]), 3500);
     expect(() => monthlyTotal('MX', const [Tariff('AR', 'ARS', 'basic', 1, true)]), throwsA(anything));
   });
-  test('año canónico desde el nombre', () { expect(gradeNumber('Matemática — 3° Grado', fromName: true), 3); expect(matches('Biología Celular', 'biologia'), true); });
+  test('año canónico desde el nombre', () { expect(cat.gradeNumber('Matemática — 3° Grado', fromName: true), 3); expect(cat.matches('Biología Celular', 'biologia'), true); });
 }
