@@ -1,0 +1,81 @@
+import { createServerFn } from '@tanstack/react-start';
+import { z } from 'zod';
+import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
+import { adminSections, type AdminIdentity, type AdminPage } from '../../../contracts/v1/admin';
+import { adminCapabilities } from '../../../backend/admin/permissions';
+
+const identitySchema = z.object({ role: z.enum(['owner', 'employee', 'none']), enabled: z.boolean(), aal: z.string(), permissions: z.array(z.enum(adminCapabilities)) });
+export const adminIdentity = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth]).handler(async ({ context }): Promise<AdminIdentity> => {
+  const { data, error } = await context.supabase.rpc('admin_identity');
+  if (error) throw new Error(error.message);
+  return identitySchema.parse(data);
+});
+
+export const adminRead = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => z.object({ section: z.enum(adminSections), offset: z.number().int().min(0).max(1000000).default(0), search: z.string().max(120).default('') }).parse(input))
+  .handler(async ({ data, context }): Promise<AdminPage> => {
+    const result = await context.supabase.rpc('admin_read', { _section: data.section, _offset: data.offset, _search: data.search });
+    if (result.error) throw new Error(result.error.message);
+    const scalar = z.union([z.string(), z.number(), z.boolean(), z.null()]);
+    return z.object({ rows: z.array(z.record(z.string(), z.union([scalar, z.array(scalar)]))).optional(), total: z.number().optional(), offset: z.number().optional(), metrics: z.record(z.string(), z.number()).optional() }).parse(result.data) as AdminPage;
+  });
+
+const reason = z.string().trim().min(5, 'Agrega una justificación de al menos 5 caracteres.').max(2000);
+const actions = z.discriminatedUnion('action', [
+  z.object({ action: z.literal('staff'), email: z.email(), permissions: z.array(z.enum(adminCapabilities)).refine(p => !p.includes('staff')), enabled: z.boolean(), reason }),
+  z.object({ action: z.literal('revokeStaff'), id: z.uuid(), reason }),
+  z.object({ action: z.literal('provider'), model: z.enum(['openai/gpt-6.1-sol', 'openai/gpt-6-astra']), enabled: z.boolean(), reason }),
+  z.object({ action: z.literal('request'), kind: z.enum(['evaluation_review', 'export']), resource: z.string().min(1).max(120), reason }),
+  z.object({ action: z.literal('decide'), id: z.uuid(), approved: z.boolean(), reason }),
+  z.object({ action: z.literal('export'), id: z.uuid() }),
+  z.object({ action: z.literal('revokeDevice'), id: z.uuid(), reason }),
+  z.object({ action: z.literal('reviewSignal'), id: z.uuid(), stage: z.enum(['senal', 'escalado', 'confirmado', 'descartado']), reason }),
+  z.object({ action: z.literal('resumeProvider') }),
+]);
+export type AdminAction = z.infer<typeof actions>;
+export const adminAction = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => actions.parse(input))
+  .handler(async ({ data, context }) => {
+    const db = context.supabase;
+    const result = await (async () => {
+      switch (data.action) {
+        case 'staff': return db.rpc('admin_staff_save', { _email: data.email, _permissions: data.permissions, _enabled: data.enabled, _reason: data.reason });
+        case 'revokeStaff': return db.rpc('admin_revoke_staff', { _user: data.id, _reason: data.reason });
+        case 'provider': return db.rpc('admin_provider_save', { _model: data.model, _enabled: data.enabled, _reason: data.reason });
+        case 'request': return db.rpc('admin_request', { _kind: data.kind, _resource: data.resource, _reason: data.reason });
+        case 'decide': return db.rpc('admin_decide', { _id: data.id, _approved: data.approved, _note: data.reason });
+        case 'export': return db.rpc('admin_export', { _request: data.id });
+        case 'revokeDevice': return db.rpc('admin_device_revoke', { _id: data.id, _reason: data.reason });
+        case 'reviewSignal': return db.rpc('safety_review', { _id: data.id, _stage: data.stage, _note: data.reason });
+        case 'resumeProvider': return db.rpc('ai_provider_resume');
+      }
+    })();
+    if (result.error) throw new Error(result.error.message);
+    return { ok: true, result: result.data };
+  });
+
+export const adminProviderStatus = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
+  const permission = await context.supabase.rpc('admin_require', { _permission: 'providers' });
+  if (permission.error) throw new Error('Acceso denegado');
+  const config = await context.supabase.from('admin_provider_config').select('teacher_model,enabled').eq('provider', 'lovable').maybeSingle();
+  if (config.error) throw new Error(config.error.message);
+  return { configured: Boolean(process.env['LOVABLE_API_KEY']), model: config.data?.teacher_model ?? 'openai/gpt-6.1-sol', enabled: config.data?.enabled ?? true };
+});
+
+export const adminTestProvider = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
+  const permission = await context.supabase.rpc('admin_require', { _permission: 'providers' });
+  if (permission.error) throw new Error('Acceso denegado');
+  const key = process.env['LOVABLE_API_KEY'];
+  if (!key) throw new Error('Servicio IA no configurado');
+  const config = await context.supabase.from('admin_provider_config').select('teacher_model').eq('provider', 'lovable').maybeSingle();
+  if (config.error) throw new Error(config.error.message);
+  const { lovableProvider } = await import('../ai-teacher/lovable-provider.server');
+  let ok = false;
+  try {
+    const result = await lovableProvider(key, config.data?.teacher_model ?? 'openai/gpt-6.1-sol').generate('Prueba técnica de conexión sin datos personales. Devuelve reply="OK" y signal sin riesgo.', [{ role: 'user', content: 'Prueba de conexión.' }], AbortSignal.timeout(30000));
+    ok = Boolean(result.output.reply);
+  } catch { /* No devolver mensajes del proveedor que puedan contener información sensible. */ }
+  const logged = await context.supabase.rpc('audit', { _action: 'provider_connection_test', _resource: 'lovable', _reason: ok ? 'Conexión verificada' : 'Conexión fallida o agotó tiempo' });
+  if (logged.error) throw new Error('No se pudo registrar la prueba');
+  return { ok };
+});

@@ -8,9 +8,11 @@ import { AcademicSubjectEditor } from "@/components/academia/AcademicSubjectEdit
 import { AcademicSourceEditor } from "@/components/academia/AcademicSourceEditor";
 import { EditorVerification } from "@/components/academia/EditorVerification";
 import { readEditorialCatalog } from "@/lib/academia/editorial-adapter";
+import { requireAdminPage } from '@/lib/admin/access';
 import { statusLabels, type EditorialStatus } from "../../../backend/curriculum/editorial";
 
 export const Route = createFileRoute("/_authenticated/academia")({
+  loader: () => requireAdminPage('academia'),
   head: () => protoHead("Academia editorial", "Revisión privada del catálogo, versiones, fuentes y denominaciones nacionales de NODEV52."),
   component: Page,
 });
@@ -33,7 +35,7 @@ function Page() {
   const sources = q.data?.sources.filter((s) => normalize(s.title).includes(normalize(search))) ?? [];
   const source = q.data?.sources.find((s) => s.id === sourceId) ?? null;
   return <main className="mx-auto min-h-screen max-w-6xl px-4 py-6 sm:px-6">
-    <header className="mb-5 flex items-start gap-3"><Button asChild size="icon" variant="outline" className="shrink-0"><Link to="/panel" aria-label="Volver al panel"><ArrowLeft className="h-4 w-4" /></Link></Button><div><p className="text-xs text-muted-foreground">NODEV52 · Panel privado</p><h1 className="text-2xl font-semibold">Academia editorial</h1></div></header>
+    <header className="mb-5 flex items-start gap-3"><Button asChild size="icon" variant="outline" className="shrink-0"><Link to="/administracion" aria-label="Volver al panel"><ArrowLeft className="h-4 w-4" /></Link></Button><div><p className="text-xs text-muted-foreground">NODEV52 · Panel privado</p><h1 className="text-2xl font-semibold">Academia editorial</h1></div></header>
     {q.isLoading ? <p>Cargando…</p> : q.error ? <p role="alert" className="text-destructive">{q.error instanceof Error ? q.error.message : "No se pudo cargar el catálogo."}</p> : q.data && <>
       <EditorVerification onVerified={setVerified} />
       <div className="mt-5 flex gap-2" role="group" aria-label="Vista editorial"><Button variant={tab === "subjects" ? "default" : "outline"} onClick={() => { setTab("subjects"); setSearch(""); }}><BookOpen className="h-4 w-4" />Materias</Button><Button variant={tab === "sources" ? "default" : "outline"} onClick={() => { setTab("sources"); setSearch(""); }}><Library className="h-4 w-4" />Fuentes</Button></div>

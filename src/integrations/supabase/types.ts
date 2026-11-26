@@ -14,6 +14,123 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_access: {
+        Row: {
+          enabled: boolean
+          label: string
+          permissions: string[]
+          updated_at: string
+          updated_by: string | null
+          user_id: string
+        }
+        Insert: {
+          enabled?: boolean
+          label?: string
+          permissions?: string[]
+          updated_at?: string
+          updated_by?: string | null
+          user_id: string
+        }
+        Update: {
+          enabled?: boolean
+          label?: string
+          permissions?: string[]
+          updated_at?: string
+          updated_by?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      admin_audit: {
+        Row: {
+          action: string
+          actor_id: string
+          created_at: string
+          id: string
+          reason: string
+          resource: string
+        }
+        Insert: {
+          action: string
+          actor_id: string
+          created_at?: string
+          id?: string
+          reason?: string
+          resource: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string
+          created_at?: string
+          id?: string
+          reason?: string
+          resource?: string
+        }
+        Relationships: []
+      }
+      admin_provider_config: {
+        Row: {
+          enabled: boolean
+          provider: string
+          teacher_model: string
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          enabled?: boolean
+          provider?: string
+          teacher_model?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          enabled?: boolean
+          provider?: string
+          teacher_model?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
+      admin_review_requests: {
+        Row: {
+          created_at: string
+          decided_at: string | null
+          decided_by: string | null
+          decision_note: string | null
+          id: string
+          kind: string
+          reason: string
+          requested_by: string
+          resource: string
+          status: string
+        }
+        Insert: {
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_note?: string | null
+          id?: string
+          kind: string
+          reason: string
+          requested_by: string
+          resource: string
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_note?: string | null
+          id?: string
+          kind?: string
+          reason?: string
+          requested_by?: string
+          resource?: string
+          status?: string
+        }
+        Relationships: []
+      }
       ai_classrooms: {
         Row: {
           created_at: string
@@ -1825,6 +1942,43 @@ export type Database = {
       }
       add_co_guardian: {
         Args: { _consent_version: string; _email: string; _student: string }
+        Returns: undefined
+      }
+      admin_can: { Args: { _permission: string }; Returns: boolean }
+      admin_decide: {
+        Args: { _approved: boolean; _id: string; _note: string }
+        Returns: undefined
+      }
+      admin_device_revoke: {
+        Args: { _id: string; _reason: string }
+        Returns: undefined
+      }
+      admin_export: { Args: { _request: string }; Returns: Json }
+      admin_identity: { Args: never; Returns: Json }
+      admin_provider_save: {
+        Args: { _enabled: boolean; _model: string; _reason: string }
+        Returns: undefined
+      }
+      admin_read: {
+        Args: { _offset?: number; _search?: string; _section: string }
+        Returns: Json
+      }
+      admin_request: {
+        Args: { _kind: string; _reason: string; _resource: string }
+        Returns: string
+      }
+      admin_require: { Args: { _permission: string }; Returns: undefined }
+      admin_revoke_staff: {
+        Args: { _reason: string; _user: string }
+        Returns: undefined
+      }
+      admin_staff_save: {
+        Args: {
+          _email: string
+          _enabled: boolean
+          _permissions: string[]
+          _reason: string
+        }
         Returns: undefined
       }
       adult_age: { Args: never; Returns: number }

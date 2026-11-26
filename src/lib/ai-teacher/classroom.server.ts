@@ -26,8 +26,11 @@ export async function runClassroom(data: ClassroomInput, context: { supabase: Su
     if (pending) return fail('evaluacion_pendiente');
   }
   const started = Date.now();
+  const configured = await supabaseAdmin.from('admin_provider_config').select('teacher_model,enabled').eq('provider', 'lovable').maybeSingle();
+  if (configured.error) return fail('error_interno');
+  const teacherModel = configured.data?.teacher_model ?? 'openai/gpt-6.1-sol';
   const log = async (row: Record<string, unknown>) => {
-    const r = await supabaseAdmin.from('ai_request_log').insert({ session_id: s.session_id, user_id: context.userId, provider: 'lovable', model: 'openai/gpt-6.1-sol', latency_ms: Date.now() - started, ...row } as never).select('id').single();
+    const r = await supabaseAdmin.from('ai_request_log').insert({ session_id: s.session_id, user_id: context.userId, provider: 'lovable', model: teacherModel, latency_ms: Date.now() - started, ...row } as never).select('id').single();
     if (r.error) throw new ProviderError(500, 'No se pudo registrar la solicitud de forma segura.');
     return r.data.id;
   };
@@ -41,6 +44,7 @@ export async function runClassroom(data: ClassroomInput, context: { supabase: Su
     try { await recordSignal('posible_peligro', 'emergencia', null); await log({ status: 'ok', error_code: 'preventive_emergency' }); return success(emergencyReply(s.locale), true); }
     catch (e) { return fail('error_interno', e instanceof Error ? e.message : errorMessages.error_interno); }
   }
+  if (configured.data?.enabled === false) return fail('proveedor_no_disponible', 'El servicio docente está pausado por administración.');
   const { data: block, error: blockError } = await supabaseAdmin.from('ai_provider_state').select('*').eq('provider', 'lovable').maybeSingle();
   if (blockError) return fail('error_interno');
   if (block?.blocked_status) return fail(codeFromStatus(block.blocked_status), block.blocked_message ?? errorMessages.proveedor_no_disponible);
@@ -48,7 +52,7 @@ export async function runClassroom(data: ClassroomInput, context: { supabase: Su
   if (!key) return fail('error_interno', 'Falta configurar el servicio de IA.');
   const memory = normalizeMemory(data.memory);
   const instructions = buildInstructions({ subjectName: s.subject_name, level: s.level, grade: s.grade, country: s.country, locale: s.locale, isMinor: s.is_minor, age: s.age, program: s.program, objective: memory.objective, lastTopic: memory.lastTopic });
-  const provider = lovableProvider(key);
+  const provider = lovableProvider(key, teacherModel);
   let emitted = false;
   for (let attempt = 0; ; attempt++) {
     try {

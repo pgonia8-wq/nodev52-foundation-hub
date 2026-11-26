@@ -34,17 +34,20 @@ async function context(db: SupabaseClient, studentId: string, subjectKey: string
   return student;
 }
 
-async function eligible(admin: SupabaseClient, userId: string, studentId: string, subjectKey: string) {
+async function eligible(admin: SupabaseClient, caller: SupabaseClient, userId: string, studentId: string, subjectKey: string) {
   const nowIso = new Date().toISOString();
   const { data: sub } = await admin.from('subscription_contracts').select('id').eq('student_id', studentId).eq('subject_stable_key', subjectKey).eq('status', 'active').or(`period_end.is.null,period_end.gte.${nowIso}`).limit(1);
   if (sub?.length) return true;
-  const { data: roles } = await admin.from('user_roles').select('role').eq('user_id', userId).in('role', ['owner', 'employee']);
-  return !!roles?.length; // modo prueba de personal
+  const [owner, employee] = await Promise.all([
+    caller.rpc('has_role', { _user_id: userId, _role: 'owner' }),
+    caller.rpc('has_role', { _user_id: userId, _role: 'employee' }),
+  ]);
+  return owner.data === true || employee.data === true; // modo prueba: MFA y revocación validados por el servidor
 }
-async function nextKind(admin: SupabaseClient, userId: string, studentId: string, subjectKey: string) {
+async function nextKind(admin: SupabaseClient, caller: SupabaseClient, userId: string, studentId: string, subjectKey: string) {
   const { data: h } = await admin.from('assessments').select('kind,status,scored_at').eq('student_id', studentId).eq('subject_stable_key', subjectKey);
   const history: HistoryItem[] = (h ?? []).map((x) => ({ kind: x.kind as Kind, status: x.status, scoredAt: x.scored_at }));
-  return requiredAssessment(await eligible(admin, userId, studentId, subjectKey), history, new Date());
+  return requiredAssessment(await eligible(admin, caller, userId, studentId, subjectKey), history, new Date());
 }
 
 /** Lista de evaluaciones obligatorias pendientes para las materias visibles del usuario. */
@@ -53,7 +56,7 @@ export async function dueAssessments(db: SupabaseClient, userId: string) {
   const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
   const out: { studentId: string; studentName: string; subjectKey: string; kind: Kind; openId: string | null }[] = [];
   for (const e of enr ?? []) {
-    const kind = await nextKind(supabaseAdmin, userId, e.student_id, e.subject_stable_key);
+    const kind = await nextKind(supabaseAdmin, db, userId, e.student_id, e.subject_stable_key);
     if (!kind) continue;
     const { data: open } = await supabaseAdmin.from('assessments').select('id').eq('student_id', e.student_id).eq('subject_stable_key', e.subject_stable_key).eq('status', 'open').order('created_at', { ascending: false }).limit(1).maybeSingle();
     out.push({ studentId: e.student_id, studentName: (e.student_profiles as { display_name?: string } | null)?.display_name ?? '', subjectKey: e.subject_stable_key, kind, openId: open?.id ?? null });
@@ -70,7 +73,7 @@ async function isGuardianAdult(admin: SupabaseClient, userId: string, studentId:
 export async function startAssessment(db: SupabaseClient, userId: string, input: { studentId: string; subjectKey: string }) {
   const student = await context(db, input.studentId, input.subjectKey);
   const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
-  const kind = await nextKind(supabaseAdmin, userId, input.studentId, input.subjectKey);
+  const kind = await nextKind(supabaseAdmin, db, userId, input.studentId, input.subjectKey);
   if (!kind) throw new Error('sin_evaluacion_pendiente');
   const { data: open } = await supabaseAdmin.from('assessments').select('id,instrument,kind').eq('student_id', input.studentId).eq('subject_stable_key', input.subjectKey).eq('status', 'open').eq('kind', kind).limit(1).maybeSingle();
   const adultCanMark = await isGuardianAdult(supabaseAdmin, userId, input.studentId);

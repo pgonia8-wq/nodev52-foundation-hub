@@ -1,0 +1,3 @@
+ALTER POLICY readable ON public.subject_scope_config USING (public.admin_can('academia') OR EXISTS(SELECT 1 FROM public.subjects s WHERE s.id=subject_id AND s.status='published'));
+CREATE FUNCTION public.admin_provider_audit_guard() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN IF TG_OP='DELETE' THEN RAISE EXCEPTION 'La configuración del proveedor se conserva'; END IF; IF NEW.provider<>'lovable' OR NEW.teacher_model NOT IN ('openai/gpt-6.1-sol','openai/gpt-6-astra') THEN RAISE EXCEPTION 'Proveedor o modelo no permitido'; END IF; RETURN NEW; END $$;
+CREATE TRIGGER admin_provider_guard BEFORE INSERT OR UPDATE OR DELETE ON public.admin_provider_config FOR EACH ROW EXECUTE FUNCTION public.admin_provider_audit_guard();

@@ -3,8 +3,10 @@ import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { MODALITIES, type Modality } from "@/lib/academia/scope";
 import { ScopeNotice } from "@/components/academia/ScopeNotice";
+import { requireAdminPage } from '@/lib/admin/access';
 
 export const Route = createFileRoute("/_authenticated/alcance-materias")({
+  loader: () => requireAdminPage('academia'),
   head: () => ({ meta: [
     { title: "Alcance por materia — Panel NODEV52" },
     { name: "description", content: "Configuración interna del aviso de alcance y modalidades formativas por materia." },

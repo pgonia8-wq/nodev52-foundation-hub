@@ -6,9 +6,9 @@ export type AcademicSubject = Database["public"]["Tables"]["subjects"]["Row"];
 export type AcademicSource = Database["public"]["Tables"]["content_sources"]["Row"];
 
 export async function readEditorialCatalog() {
-  const { data: roles, error } = await supabase.from("user_roles").select("role");
+  const { data: permitted, error } = await supabase.rpc('admin_can', { _permission: 'academia' });
   if (error) throw error;
-  if (!roles?.some((r) => r.role === "owner" || r.role === "employee")) throw new Error("Acceso reservado al personal autorizado.");
+  if (permitted !== true) throw new Error("Acceso reservado al personal autorizado con MFA y permiso de academia.");
   const [subjects, sources] = await Promise.all([
     readAll((a, b) => supabase.from("subjects").select("*").order("stable_key").order("version", { ascending: false }).range(a, b)),
     readAll((a, b) => supabase.from("content_sources").select("*").order("title").range(a, b)),

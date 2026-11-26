@@ -21,6 +21,7 @@ import { Route as PanelRouteImport } from './routes/panel'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SincronizacionRouteImport } from './routes/sincronizacion'
 import { Route as AuthenticatedAcademiaRouteImport } from './routes/_authenticated/academia'
+import { Route as AuthenticatedAdministracionRouteImport } from './routes/_authenticated/administracion'
 import { Route as AuthenticatedAlcanceMateriasRouteImport } from './routes/_authenticated/alcance-materias'
 import { Route as AuthenticatedAlertasRouteImport } from './routes/_authenticated/alertas'
 import { Route as AuthenticatedAulaIaRouteImport } from './routes/_authenticated/aula-ia'
@@ -95,6 +96,12 @@ const AuthenticatedAcademiaRoute = AuthenticatedAcademiaRouteImport.update({
   path: '/academia',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedAdministracionRoute =
+  AuthenticatedAdministracionRouteImport.update({
+    id: '/administracion',
+    path: '/administracion',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 const AuthenticatedAlcanceMateriasRoute =
   AuthenticatedAlcanceMateriasRouteImport.update({
     id: '/alcance-materias',
@@ -180,6 +187,7 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/sincronizacion': typeof SincronizacionRoute
   '/academia': typeof AuthenticatedAcademiaRoute
+  '/administracion': typeof AuthenticatedAdministracionRoute
   '/alcance-materias': typeof AuthenticatedAlcanceMateriasRoute
   '/alertas': typeof AuthenticatedAlertasRoute
   '/aula-ia': typeof AuthenticatedAulaIaRoute
@@ -207,6 +215,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/sincronizacion': typeof SincronizacionRoute
   '/academia': typeof AuthenticatedAcademiaRoute
+  '/administracion': typeof AuthenticatedAdministracionRoute
   '/alcance-materias': typeof AuthenticatedAlcanceMateriasRoute
   '/alertas': typeof AuthenticatedAlertasRoute
   '/aula-ia': typeof AuthenticatedAulaIaRoute
@@ -236,6 +245,7 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/sincronizacion': typeof SincronizacionRoute
   '/_authenticated/academia': typeof AuthenticatedAcademiaRoute
+  '/_authenticated/administracion': typeof AuthenticatedAdministracionRoute
   '/_authenticated/alcance-materias': typeof AuthenticatedAlcanceMateriasRoute
   '/_authenticated/alertas': typeof AuthenticatedAlertasRoute
   '/_authenticated/aula-ia': typeof AuthenticatedAulaIaRoute
@@ -265,6 +275,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/sincronizacion'
     | '/academia'
+    | '/administracion'
     | '/alcance-materias'
     | '/alertas'
     | '/aula-ia'
@@ -292,6 +303,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/sincronizacion'
     | '/academia'
+    | '/administracion'
     | '/alcance-materias'
     | '/alertas'
     | '/aula-ia'
@@ -320,6 +332,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/sincronizacion'
     | '/_authenticated/academia'
+    | '/_authenticated/administracion'
     | '/_authenticated/alcance-materias'
     | '/_authenticated/alertas'
     | '/_authenticated/aula-ia'
@@ -440,6 +453,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAcademiaRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/administracion': {
+      id: '/_authenticated/administracion'
+      path: '/administracion'
+      fullPath: '/administracion'
+      preLoaderRoute: typeof AuthenticatedAdministracionRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/alcance-materias': {
       id: '/_authenticated/alcance-materias'
       path: '/alcance-materias'
@@ -543,6 +563,7 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteChildren {
   AuthenticatedAcademiaRoute: typeof AuthenticatedAcademiaRoute
+  AuthenticatedAdministracionRoute: typeof AuthenticatedAdministracionRoute
   AuthenticatedAlcanceMateriasRoute: typeof AuthenticatedAlcanceMateriasRoute
   AuthenticatedAlertasRoute: typeof AuthenticatedAlertasRoute
   AuthenticatedAulaIaRoute: typeof AuthenticatedAulaIaRoute
@@ -557,6 +578,7 @@ interface AuthenticatedRouteChildren {
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedAcademiaRoute: AuthenticatedAcademiaRoute,
+  AuthenticatedAdministracionRoute: AuthenticatedAdministracionRoute,
   AuthenticatedAlcanceMateriasRoute: AuthenticatedAlcanceMateriasRoute,
   AuthenticatedAlertasRoute: AuthenticatedAlertasRoute,
   AuthenticatedAulaIaRoute: AuthenticatedAulaIaRoute,

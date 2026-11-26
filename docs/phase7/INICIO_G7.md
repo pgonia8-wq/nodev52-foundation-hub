@@ -1,6 +1,6 @@
 # Fase 07 — Apertura
 
-Fecha: 26-nov-2026. Estado: ABIERTA; no implementada ni aprobada mediante este registro.
+Fecha: 26-nov-2026. Estado: ABIERTA; implementación registrada en `IMPLEMENTACION_G7.md`, con bloqueos de validación y dependencias. Sin aprobación de cierre.
 
 ## Documento rector
 

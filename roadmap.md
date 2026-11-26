@@ -139,11 +139,17 @@ Pendientes de fase 05:
 - [x] Formalizar la aceptación G6 solicitada por el propietario, conservando pendientes y sin declarar nuevas pruebas ejecutadas.
 - [x] Recibir, analizar y preservar el documento original de fase 07 y su transcripción.
 - [x] Registrar alcance, dependencias y matriz inicial de aceptación en docs/phase7/INICIO_G7.md.
-- [ ] G7: cotejar código y dependencias contra cada requisito del panel administrativo privado.
-- [ ] G7: acceso separado, MFA, propietario, empleados configurables y mínimo privilegio aplicado en backend.
-- [ ] G7: centro de control; gestión de cuentas, tutores, consentimientos y suscripciones.
-- [ ] G7: integrar gestión académica y versiones; proveedores/modelos con delegación explícita y secretos nunca visibles.
-- [ ] G7: evaluaciones, informes y correcciones auditadas sin vulnerar Local First.
-- [ ] G7: seguridad, revisión humana, infraestructura, sincronización y configuración.
-- [ ] G7: auditoría, aprobaciones, exportación controlada y revocación inmediata.
+- [x] G7: cotejar código y dependencias contra cada requisito; matriz en docs/phase7/IMPLEMENTACION_G7.md.
+- [ ] Solicitud vigente: construir fase 07 completa y verificar consola privada, permisos, datos reales y acciones auditadas; no cerrar G7 sin aprobación.
+- [x] Designar como propietario la cuenta pgonia8@gmail.com autorizada expresamente por el usuario; designación auditada, MFA obligatorio.
+- [x] G7 código: acceso separado, MFA obligatorio, propietario, empleados configurables y permisos por área en servidor.
+- [x] G7 código: centro de control y consulta real de cuentas, tutores, aceptaciones y contratos; edición de tutela/pagos limitada a reglas/adaptadores existentes.
+- [x] G7 código: gestión académica y versiones integradas; modelos, pausa, prueba de conexión y delegación explícita sin exponer claves.
+- [x] G7 código: evaluaciones, evidencias numéricas, informes y solicitudes/decisiones de revisión, sin conversaciones ni cambios de nota.
+- [x] G7 código: seguridad, revisión humana, dispositivos, hashes, revocación y configuración del servicio IA.
+- [x] G7 código: auditoría inmutable, solicitudes aprobadas y exportación minimizada de una sola entrega.
+- [ ] G7: modificar notas — bloqueado: protocolo de recalificación no definido en Documento Maestro; conservar resultados originales.
+- [ ] G7: gestión de cobros/correo/nuevos proveedores/infraestructura externa — bloqueado por integraciones y configuración pendientes de fases anteriores.
 - [ ] G7: pruebas RBAC, escalamiento, MFA, revocación, auditoría, exportación, API directa, aislamiento y sesión expirada; evidencias y aprobación del propietario.
+- [x] G7 pruebas ejecutadas: 93 de regresión/contratos + 5 contra servidor; entrada sin registro, rechazo de cuenta común, propietario sin MFA, API directa y cinco pantallas privadas probados en navegador.
+- [ ] G7 prueba positiva MFA — bloqueado: la sesión desechable del entorno no admite alta TOTP; requiere sesión normal del propietario/empleado. No se rebajó MFA ni se falsificó autenticación.

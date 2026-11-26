@@ -8,9 +8,11 @@ import { protoHead } from "@/components/proto/AppShell";
 import { EditorVerification } from "@/components/academia/EditorVerification";
 import { supabase } from "@/integrations/supabase/client";
 import { COUNTRIES } from "@/lib/identity/rules";
+import { requireAdminPage } from '@/lib/admin/access';
 import { currencies, currencyDigits, formatAmount, programCodes, programLabels } from "../../../backend/commercial/pricing";
 
 export const Route = createFileRoute("/_authenticated/tarifas")({
+  loader: () => requireAdminPage('subscriptions'),
   head: () => protoHead("Gestión de tarifas", "Administración privada del tarifario mensual de NODEV52 por país."),
   component: Page,
 });
@@ -20,7 +22,7 @@ function Page() {
   const [country, setCountry] = useState("MX");
   const [verified, setVerified] = useState(false);
   const q = useQuery({ queryKey: ["tariff-admin", country], queryFn: async () => {
-    const roles = await supabase.from("user_roles").select("role"); if (roles.error || !roles.data.some((r) => r.role === "owner" || r.role === "employee")) throw new Error("forbidden");
+    const permitted = await supabase.rpc('admin_can', { _permission: 'subscriptions' }); if (permitted.error || permitted.data !== true) throw new Error("forbidden");
     const [rows, history] = await Promise.all([
       supabase.from("commercial_tariffs").select("*").eq("country", country).order("effective_at", { ascending: false }),
       supabase.from("tariff_changes").select("*").eq("country", country).order("recorded_at", { ascending: false }).limit(60),
@@ -31,7 +33,7 @@ function Page() {
   const currency = currencies[country] ?? "USD";
   const now = Date.now();
   return <main className="mx-auto min-h-screen max-w-5xl px-4 py-6">
-    <header className="mb-5 flex items-center gap-3"><Button asChild size="icon" variant="outline"><Link to="/panel" aria-label="Volver al panel"><ArrowLeft className="h-4 w-4" /></Link></Button><div><p className="text-xs text-muted-foreground">Panel privado</p><h1 className="text-2xl font-semibold">Gestión de tarifas</h1></div></header>
+    <header className="mb-5 flex items-center gap-3"><Button asChild size="icon" variant="outline"><Link to="/administracion" aria-label="Volver al panel"><ArrowLeft className="h-4 w-4" /></Link></Button><div><p className="text-xs text-muted-foreground">Panel privado</p><h1 className="text-2xl font-semibold">Gestión de tarifas</h1></div></header>
     <EditorVerification onVerified={setVerified} />
     <label className="mt-4 block text-sm font-medium">País<select value={country} onChange={(e) => setCountry(e.target.value)} className="mt-1 block h-10 rounded-lg border bg-card px-3">{COUNTRIES.map((c) => <option key={c.code} value={c.code}>{c.name} · {currencies[c.code]}</option>)}</select></label>
     {q.isLoading ? <p className="mt-4">Cargando…</p> : q.error ? <p role="alert" className="mt-4 text-destructive">Acceso reservado al personal autorizado.</p> : q.data && <>
