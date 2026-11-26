@@ -27,7 +27,7 @@ export async function flush(queue: OutboxItem[], target: SyncTarget, now = Date.
     try {
       const ack = await target.put(item);
       if (!ack.ackId || ack.hash !== item.payloadHash) throw new Error('ACK sin integridad');
-      out.push({ ...item, state: 'confirmado', lastError: undefined });
+      { const { lastError: _e, ...rest } = item; void _e; out.push({ ...rest, state: 'confirmado' }); }
     } catch (e) {
       const attempts = item.attempts + 1;
       out.push({ ...item, state: 'error', attempts, nextAttemptAt: now + backoff(attempts), lastError: e instanceof Error ? e.message : 'fallo' });
