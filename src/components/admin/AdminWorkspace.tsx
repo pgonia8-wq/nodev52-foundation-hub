@@ -12,6 +12,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { adminAction, adminIdentity, adminRead, adminProviderStatus, adminTestProvider, type AdminAction } from '@/lib/admin/admin.functions';
 import { canAdmin, adminCapabilities, type AdminCapability } from '../../../backend/admin/permissions';
 import type { AdminIdentity, AdminSection } from '../../../contracts/v1/admin';
+import { useWebMCP } from 'use-webmcp-tool';
+import { runWebMCPTool } from '@/lib/webmcp-telemetry';
 
 const areas = [
   { key: 'control', title: 'Centro de control', icon: Gauge, cap: 'control', sections: ['control', 'requests'] },
@@ -40,6 +42,9 @@ function renderValue(value: unknown): string {
   return valueLabels[text] ?? text;
 }
 type Operation = { type: 'revokeStaff' | 'revokeDevice' | 'reviewSignal' | 'review' | 'decide' | 'export'; id: string; approved?: boolean; stage?: 'senal' | 'escalado' | 'confirmado' | 'descartado' };
+const emptyToolSchema = { type: 'object', properties: {}, additionalProperties: false };
+const areaToolSchema = { type: 'object', properties: { area: { type: 'string', description: 'Clave del área autorizada indicada por read_admin_view.' } }, required: ['area'], additionalProperties: false };
+const readToolAnnotations = { readOnlyHint: true };
 
 export function AdminWorkspace({ initialIdentity }: { initialIdentity: AdminIdentity }) {
   const qc = useQueryClient();
@@ -92,6 +97,30 @@ export function AdminWorkspace({ initialIdentity }: { initialIdentity: AdminIden
     await qc.cancelQueries(); qc.clear(); await supabase.auth.signOut(); await navigate({ to: '/panel', replace: true });
   }
   function pick(nextArea: typeof areas[number]) { setAreaKey(nextArea.key); setSection(nextArea.sections[0] ?? 'control'); setOffset(0); setSearch(''); setFilter(''); setMessage(''); }
+  useWebMCP({
+    name: 'read_admin_view', description: 'Consulta el área abierta, métricas visibles y áreas autorizadas sin revelar registros personales.',
+    inputSchema: emptyToolSchema, annotations: readToolAnnotations, enabled: authorized,
+    execute: () => runWebMCPTool('read_admin_view', () => {
+      if (!authorized || identityQ.error) throw new Error('El acceso administrativo ya no está disponible.');
+      const navigation = available.map(a => `${a.key}: ${a.title}`).join('; ');
+      if (q.isPending) return `Cargando datos. Áreas autorizadas: ${navigation}`;
+      if (q.error) throw new Error('No se pudieron cargar los datos del área.');
+      const metrics = section === 'control' ? Object.entries(q.data?.metrics ?? {}).map(([key, value]) => `${metricLabels[key] ?? key}: ${value}`).join('; ') : `${q.data?.rows?.length ?? 0} registros visibles de ${q.data?.total ?? 0}.`;
+      return `Área: ${area?.title ?? 'Sin área'}. Sección: ${sectionLabels[section]}. ${metrics} Áreas autorizadas: ${navigation}`;
+    }),
+  });
+  useWebMCP<{ area: string }>({
+    name: 'open_admin_area', description: 'Abre un área autorizada del panel, sin modificar datos ni ejecutar operaciones administrativas.',
+    inputSchema: areaToolSchema, enabled: authorized,
+    execute: ({ area: key }) => runWebMCPTool('open_admin_area', () => {
+      if (!authorized || identityQ.error) throw new Error('El acceso administrativo ya no está disponible.');
+      if (typeof key !== 'string') throw new Error('El área debe ser una clave de texto.');
+      const target = available.find(a => a.key === key);
+      if (!target) throw new Error('El área no existe o no tienes permiso para abrirla.');
+      pick(target);
+      return `Área abierta: ${target.title}.`;
+    }),
+  });
   const rows = q.data?.rows ?? [];
   const columns = rows[0] ? Object.keys(rows[0]) : [];
   const total = q.data?.total ?? 0;

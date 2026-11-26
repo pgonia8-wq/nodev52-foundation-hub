@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "sdk_version": "3.6.0",
+  "path": "/api/public/mcp",
+  "auth": {
+    "type": "oauth",
+    "issuer": "https://rjjylqyawiffmukjesso.supabase.co/auth/v1",
+    "require_oauth_client_claim": true,
+    "accepted_audiences": [
+      "authenticated"
+    ]
+  },
+  "mcp": {
+    "server": {
+      "name": "nodev52-foundation-hub",
+      "version": "0.1.0",
+      "title": "Nodev52 Foundation Hub"
+    },
+    "tools": [
+      {
+        "name": "get_my_account",
+        "title": "Consultar mi cuenta NODEV52",
+        "description": "Consulta nombre, país, idioma y estado del registro de la cuenta que autorizó esta conexión.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_my_students",
+        "title": "Consultar mis estudiantes",
+        "description": "Lista perfiles educativos creados por tu cuenta, sin fechas de nacimiento, conversaciones ni notas; pagina con offset.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "offset": {
+              "default": 0,
+              "description": "Número de perfiles anteriores que se omiten; cada página contiene hasta 50.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            }
+          },
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}

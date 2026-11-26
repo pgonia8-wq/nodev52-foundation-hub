@@ -1,12 +1,14 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { protoHead } from "@/components/proto/AppShell";
+import { oauthReturnPath } from '@/lib/oauth-return-path';
+import { useAuth } from '@/hooks/useAuth';
 
 export const Route = createFileRoute("/auth")({
-  validateSearch: (s: Record<string, unknown>) => ({ next: typeof s["next"] === "string" && s["next"].startsWith("/") ? s["next"] : undefined }),
+  validateSearch: (s: Record<string, unknown>): { next?: string | undefined; oauth_return?: boolean } => ({ next: s['next'] === undefined ? '/cuenta' : oauthReturnPath(s['next']), oauth_return: s['oauth_return'] === '1' || s['oauth_return'] === true }),
   head: () => protoHead("Entrar", "Inicia sesión o crea tu cuenta en NODEV52."),
   component: AuthPage,
 });
@@ -16,13 +18,15 @@ const GoogleG = () => (
 );
 
 function AuthPage() {
-  const { next } = Route.useSearch();
+  const { next, oauth_return } = Route.useSearch();
+  const { session } = useAuth();
   const navigate = useNavigate();
   const [mode, setMode] = useState<"in" | "up" | "forgot">("in");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
-  const dest = next ?? "/cuenta";
+  const dest = next ?? '/cuenta';
+  useEffect(() => { if (oauth_return && session) void navigate({ to: dest, replace: true }); }, [oauth_return, session, dest, navigate]);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -33,7 +37,7 @@ function AuthPage() {
         if (error) throw error;
         navigate({ to: dest });
       } else if (mode === "up") {
-        const { error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: `${window.location.origin}/cuenta` } });
+        const { error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: new URL(dest, window.location.origin).href } });
         if (error) throw error;
         toast.success("Revisa tu correo para confirmar la cuenta.");
       } else {
@@ -47,7 +51,10 @@ function AuthPage() {
   }
 
   async function google() {
-    const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin + "/cuenta" });
+    const callback = new URL('/auth', window.location.origin);
+    callback.searchParams.set('next', dest);
+    callback.searchParams.set('oauth_return', '1');
+    const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: callback.href });
     if (r.error) { toast.error("No se pudo entrar con Google"); return; }
     if (r.redirected) return;
     navigate({ to: dest });

@@ -1,4 +1,8 @@
 # Roadmap — Fase 0 (Fundamentos)
+## Integraciones de agentes — solicitud 26-nov-2026
+- [ ] MCP protegido con OAuth, consentimiento y lecturas limitadas a la cuenta del usuario.
+- [ ] Herramientas de navegador para consultar el estado visible y navegar por áreas autorizadas del panel.
+- [ ] Verificar catálogo MCP, consentimiento y regresiones; publicación requiere autorización del propietario.
 ## Ajustes solicitados 25-nov-2026
 - [x] Fuentes por país sin sustituciones extranjeras; conservar todas las referencias documentadas.
 - [x] Búsqueda visible de materias por nombre, respetando nivel y año.

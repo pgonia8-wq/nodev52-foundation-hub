@@ -32,10 +32,13 @@ import { Route as AuthenticatedEvaluarRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedInformesRouteImport } from './routes/_authenticated/informes'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
 import { Route as AuthenticatedTarifasRouteImport } from './routes/_authenticated/tarifas'
+import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
+import { Route as ApiPublicMcpRouteImport } from './routes/api/public/mcp'
 import { Route as ApiPublicMobileRouteImport } from './routes/api/public/mobile'
 import { Route as ApiPublicTeacherRouteImport } from './routes/api/public/teacher'
 import { Route as ApiPublicVoiceSpeakRouteImport } from './routes/api/public/voice-speak'
 import { Route as ApiPublicVoiceTranscribeRouteImport } from './routes/api/public/voice-transcribe'
+import { Route as ApiPublicChar91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/api/public/[.well-known]/oauth-protected-resource'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -153,6 +156,16 @@ const AuthenticatedTarifasRoute = AuthenticatedTarifasRouteImport.update({
   path: '/tarifas',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
+  id: '/.lovable/oauth/consent',
+  path: '/.lovable/oauth/consent',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMcpRoute = ApiPublicMcpRouteImport.update({
+  id: '/api/public/mcp',
+  path: '/api/public/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicMobileRoute = ApiPublicMobileRouteImport.update({
   id: '/api/public/mobile',
   path: '/api/public/mobile',
@@ -172,6 +185,12 @@ const ApiPublicVoiceTranscribeRoute =
   ApiPublicVoiceTranscribeRouteImport.update({
     id: '/api/public/voice-transcribe',
     path: '/api/public/voice-transcribe',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicChar91DotwellKnownChar93OauthProtectedResourceRoute =
+  ApiPublicChar91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
+    id: '/api/public/.well-known/oauth-protected-resource',
+    path: '/api/public/.well-known/oauth-protected-resource',
     getParentRoute: () => rootRouteImport,
   } as any)
 
@@ -198,10 +217,13 @@ export interface FileRoutesByFullPath {
   '/informes': typeof AuthenticatedInformesRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/tarifas': typeof AuthenticatedTarifasRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/api/public/mcp': typeof ApiPublicMcpRoute
   '/api/public/mobile': typeof ApiPublicMobileRoute
   '/api/public/teacher': typeof ApiPublicTeacherRoute
   '/api/public/voice-speak': typeof ApiPublicVoiceSpeakRoute
   '/api/public/voice-transcribe': typeof ApiPublicVoiceTranscribeRoute
+  '/api/public/.well-known/oauth-protected-resource': typeof ApiPublicChar91DotwellKnownChar93OauthProtectedResourceRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -226,10 +248,13 @@ export interface FileRoutesByTo {
   '/informes': typeof AuthenticatedInformesRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/tarifas': typeof AuthenticatedTarifasRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/api/public/mcp': typeof ApiPublicMcpRoute
   '/api/public/mobile': typeof ApiPublicMobileRoute
   '/api/public/teacher': typeof ApiPublicTeacherRoute
   '/api/public/voice-speak': typeof ApiPublicVoiceSpeakRoute
   '/api/public/voice-transcribe': typeof ApiPublicVoiceTranscribeRoute
+  '/api/public/.well-known/oauth-protected-resource': typeof ApiPublicChar91DotwellKnownChar93OauthProtectedResourceRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -256,10 +281,13 @@ export interface FileRoutesById {
   '/_authenticated/informes': typeof AuthenticatedInformesRoute
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
   '/_authenticated/tarifas': typeof AuthenticatedTarifasRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/api/public/mcp': typeof ApiPublicMcpRoute
   '/api/public/mobile': typeof ApiPublicMobileRoute
   '/api/public/teacher': typeof ApiPublicTeacherRoute
   '/api/public/voice-speak': typeof ApiPublicVoiceSpeakRoute
   '/api/public/voice-transcribe': typeof ApiPublicVoiceTranscribeRoute
+  '/api/public/.well-known/oauth-protected-resource': typeof ApiPublicChar91DotwellKnownChar93OauthProtectedResourceRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -286,10 +314,13 @@ export interface FileRouteTypes {
     | '/informes'
     | '/onboarding'
     | '/tarifas'
+    | '/.lovable/oauth/consent'
+    | '/api/public/mcp'
     | '/api/public/mobile'
     | '/api/public/teacher'
     | '/api/public/voice-speak'
     | '/api/public/voice-transcribe'
+    | '/api/public/.well-known/oauth-protected-resource'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -314,10 +345,13 @@ export interface FileRouteTypes {
     | '/informes'
     | '/onboarding'
     | '/tarifas'
+    | '/.lovable/oauth/consent'
+    | '/api/public/mcp'
     | '/api/public/mobile'
     | '/api/public/teacher'
     | '/api/public/voice-speak'
     | '/api/public/voice-transcribe'
+    | '/api/public/.well-known/oauth-protected-resource'
   id:
     | '__root__'
     | '/'
@@ -343,10 +377,13 @@ export interface FileRouteTypes {
     | '/_authenticated/informes'
     | '/_authenticated/onboarding'
     | '/_authenticated/tarifas'
+    | '/.lovable/oauth/consent'
+    | '/api/public/mcp'
     | '/api/public/mobile'
     | '/api/public/teacher'
     | '/api/public/voice-speak'
     | '/api/public/voice-transcribe'
+    | '/api/public/.well-known/oauth-protected-resource'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -361,10 +398,13 @@ export interface RootRouteChildren {
   PanelRoute: typeof PanelRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SincronizacionRoute: typeof SincronizacionRoute
+  DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
+  ApiPublicMcpRoute: typeof ApiPublicMcpRoute
   ApiPublicMobileRoute: typeof ApiPublicMobileRoute
   ApiPublicTeacherRoute: typeof ApiPublicTeacherRoute
   ApiPublicVoiceSpeakRoute: typeof ApiPublicVoiceSpeakRoute
   ApiPublicVoiceTranscribeRoute: typeof ApiPublicVoiceTranscribeRoute
+  ApiPublicChar91DotwellKnownChar93OauthProtectedResourceRoute: typeof ApiPublicChar91DotwellKnownChar93OauthProtectedResourceRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -530,6 +570,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTarifasRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/.lovable/oauth/consent': {
+      id: '/.lovable/oauth/consent'
+      path: '/.lovable/oauth/consent'
+      fullPath: '/.lovable/oauth/consent'
+      preLoaderRoute: typeof DotlovableOauthConsentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/mcp': {
+      id: '/api/public/mcp'
+      path: '/api/public/mcp'
+      fullPath: '/api/public/mcp'
+      preLoaderRoute: typeof ApiPublicMcpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/mobile': {
       id: '/api/public/mobile'
       path: '/api/public/mobile'
@@ -556,6 +610,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/voice-transcribe'
       fullPath: '/api/public/voice-transcribe'
       preLoaderRoute: typeof ApiPublicVoiceTranscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/.well-known/oauth-protected-resource': {
+      id: '/api/public/.well-known/oauth-protected-resource'
+      path: '/api/public/.well-known/oauth-protected-resource'
+      fullPath: '/api/public/.well-known/oauth-protected-resource'
+      preLoaderRoute: typeof ApiPublicChar91DotwellKnownChar93OauthProtectedResourceRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -607,10 +668,14 @@ const rootRouteChildren: RootRouteChildren = {
   PanelRoute: PanelRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SincronizacionRoute: SincronizacionRoute,
+  DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
+  ApiPublicMcpRoute: ApiPublicMcpRoute,
   ApiPublicMobileRoute: ApiPublicMobileRoute,
   ApiPublicTeacherRoute: ApiPublicTeacherRoute,
   ApiPublicVoiceSpeakRoute: ApiPublicVoiceSpeakRoute,
   ApiPublicVoiceTranscribeRoute: ApiPublicVoiceTranscribeRoute,
+  ApiPublicChar91DotwellKnownChar93OauthProtectedResourceRoute:
+    ApiPublicChar91DotwellKnownChar93OauthProtectedResourceRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
