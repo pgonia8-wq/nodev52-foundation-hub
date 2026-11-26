@@ -9,6 +9,7 @@ function Page() {
     if (error) throw error; return data;
   } });
   return <AppShell title="Avisos del día" back prototype={false}>
+    <a href="/informes" className="mb-3 inline-block text-sm underline">Ver informes de evaluación</a>
     {query.isLoading ? <p>Cargando…</p> : query.error ? <p role="alert">No se pudieron cargar los avisos.</p> : !query.data?.length ? <p>No hay avisos.</p> : <div className="space-y-3">{query.data.map((notice) => <Card key={notice.id}>
       <h2 className="font-semibold">{notice.kind === 'emergency' ? 'Alerta preventiva inmediata' : 'Informe del día'}</h2>
       <p className="mt-1 text-xs text-muted-foreground">{new Date(notice.created_at).toLocaleString('es')}</p>

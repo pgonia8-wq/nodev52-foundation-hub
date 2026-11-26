@@ -103,5 +103,6 @@ Fase 4 cerrada por el propietario el 26-nov-2026 con estos pendientes:
 - [ ] Recibir el documento de fase 05 del propietario.
 - [x] Documento de fase 05 recibido y conservado.
 - [x] Motor de puntuación independiente (7 pruebas).
-- [ ] Aprobar rúbrica v0 (umbrales propuestos).
-- [ ] Modelo de datos, evaluaciones periódicas, informes app/PDF, evolución, pruebas G5.
+- [x] Rúbrica v1 aprobada 26-nov-2026 con repaso si retiene < 85 %.
+- [x] Tablas de evaluaciones y evidencias; informe en app con PDF y evolución.
+- [ ] Generar evidencias desde el aula (instrumentos/preguntas), puntuar en servidor, calibración entre modelos, pruebas G5.

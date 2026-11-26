@@ -155,6 +155,150 @@ export type Database = {
           },
         ]
       }
+      assessment_evidence: {
+        Row: {
+          aided: boolean
+          assessment_id: string
+          attempts: number
+          competency: string
+          created_at: string
+          delayed_days: number
+          difficulty: number | null
+          id: string
+          kind: string
+          modality: string
+          novel: boolean
+          score: number
+          student_id: string
+        }
+        Insert: {
+          aided?: boolean
+          assessment_id: string
+          attempts?: number
+          competency: string
+          created_at?: string
+          delayed_days?: number
+          difficulty?: number | null
+          id?: string
+          kind: string
+          modality?: string
+          novel?: boolean
+          score: number
+          student_id: string
+        }
+        Update: {
+          aided?: boolean
+          assessment_id?: string
+          attempts?: number
+          competency?: string
+          created_at?: string
+          delayed_days?: number
+          difficulty?: number | null
+          id?: string
+          kind?: string
+          modality?: string
+          novel?: boolean
+          score?: number
+          student_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "assessment_evidence_assessment_id_fkey"
+            columns: ["assessment_id"]
+            isOneToOne: false
+            referencedRelation: "assessments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "assessment_evidence_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "student_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      assessment_rubrics: {
+        Row: {
+          approved_at: string | null
+          created_at: string
+          params: Json
+          status: string
+          version: string
+        }
+        Insert: {
+          approved_at?: string | null
+          created_at?: string
+          params: Json
+          status?: string
+          version: string
+        }
+        Update: {
+          approved_at?: string | null
+          created_at?: string
+          params?: Json
+          status?: string
+          version?: string
+        }
+        Relationships: []
+      }
+      assessments: {
+        Row: {
+          created_at: string
+          id: string
+          kind: string
+          period_start: string
+          result: Json | null
+          rubric_version: string
+          scored_at: string | null
+          status: string
+          student_id: string
+          subject_stable_key: string
+          target_grade: number | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          kind: string
+          period_start?: string
+          result?: Json | null
+          rubric_version: string
+          scored_at?: string | null
+          status?: string
+          student_id: string
+          subject_stable_key: string
+          target_grade?: number | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          kind?: string
+          period_start?: string
+          result?: Json | null
+          rubric_version?: string
+          scored_at?: string | null
+          status?: string
+          student_id?: string
+          subject_stable_key?: string
+          target_grade?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "assessments_rubric_version_fkey"
+            columns: ["rubric_version"]
+            isOneToOne: false
+            referencedRelation: "assessment_rubrics"
+            referencedColumns: ["version"]
+          },
+          {
+            foreignKeyName: "assessments_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "student_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       audit_events: {
         Row: {
           action: string

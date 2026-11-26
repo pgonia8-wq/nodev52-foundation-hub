@@ -18,10 +18,10 @@ export interface Rubric {
   recoveryBelow: number;
   minSufficientShare: number;
 }
-// Propuesta v0 (pendiente de aprobación del propietario).
-export const RUBRIC_V0: Rubric = {
-  version: "v0-propuesta", minEvidence: 3, aidedWeight: 0.5,
-  retentionDays: 7, recoveryBelow: 0.6, minSufficientShare: 0.5,
+// Rúbrica v1 aprobada por el propietario 26-nov-2026 (repaso si retiene < 85 %).
+export const RUBRIC_V1: Rubric = {
+  version: "v1-aprobada-2026-11-26", minEvidence: 3, aidedWeight: 0.5,
+  retentionDays: 7, recoveryBelow: 0.85, minSufficientShare: 0.5,
 };
 const GRADED: EvidenceKind[] = ["demonstrated", "retained", "applied"];
 const r1 = (n: number) => Math.round(n * 10) / 10;
@@ -31,7 +31,7 @@ export interface CompetencyResult {
   competency: string; sufficient: boolean; score: number | null;
   evidenceIds: string[]; consolidated: boolean; needsRecovery: boolean;
 }
-export function scoreCompetency(competency: string, all: Evidence[], rubric = RUBRIC_V0): CompetencyResult {
+export function scoreCompetency(competency: string, all: Evidence[], rubric = RUBRIC_V1): CompetencyResult {
   const ev = all.filter((e) => e.competency === competency && GRADED.includes(e.kind));
   const retained = ev.filter((e) => e.kind === "retained" && e.delayedDays >= rubric.retentionDays);
   const transfer = ev.filter((e) => e.kind === "applied" && e.novel);
@@ -51,7 +51,7 @@ export interface SubjectResult {
   rubricVersion: string; competencies: CompetencyResult[];
   grade: number | null; status: "conclusive" | "insufficient_evidence"; recovery: string[];
 }
-export function scoreSubject(competencies: string[], evidence: Evidence[], rubric = RUBRIC_V0): SubjectResult {
+export function scoreSubject(competencies: string[], evidence: Evidence[], rubric = RUBRIC_V1): SubjectResult {
   const results = competencies.map((c) => scoreCompetency(c, evidence, rubric));
   const ok = results.filter((r) => r.sufficient);
   const conclusive = competencies.length > 0 && ok.length / competencies.length >= rubric.minSufficientShare;

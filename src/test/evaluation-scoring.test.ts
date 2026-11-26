@@ -11,9 +11,9 @@ describe("motor de evaluación", () => {
     expect(r.evidenceIds).toEqual([]); expect(r.sufficient).toBe(false);
   });
   it("con retención diferida emite nota 1-10 enlazada a evidencia", () => {
-    const ev = [e("a", { score: 0.8 }), e("b", { score: 0.6, aided: true }), e("c", { kind: "retained", delayedDays: 7, score: 0.8 })];
+    const ev = [e("a", { score: 0.8 }), e("b", { score: 0.6, aided: true }), e("c", { kind: "retained", delayedDays: 7, score: 0.9 })];
     const r = scoreCompetency("c1", ev);
-    expect(r.score).toBe(7.8); expect(r.evidenceIds).toEqual(["a", "b", "c"]); expect(r.consolidated).toBe(true);
+    expect(r.score).toBe(8.2); expect(r.evidenceIds).toEqual(["a", "b", "c"]); expect(r.consolidated).toBe(true);
   });
   it("es reproducible", () => {
     const ev = [e("a", { score: 0.5 }), e("b", {}), e("c", { kind: "applied", novel: true })];
@@ -27,6 +27,11 @@ describe("motor de evaluación", () => {
     const ev = [e("a", {}), e("b", {}), e("c", { kind: "retained", delayedDays: 10, score: 0.3 }),
       e("d", { competency: "c2" }), e("f", { competency: "c2" }), e("g", { competency: "c2", kind: "retained", delayedDays: 10 })];
     expect(scoreSubject(["c1", "c2"], ev).recovery).toEqual(["c1"]);
+  });
+  it("repasa si recuerda menos del 85 % (regla del propietario)", () => {
+    const base = [e("a", {}), e("b", {})];
+    expect(scoreCompetency("c1", [...base, e("c", { kind: "retained", delayedDays: 7, score: 0.84 })]).needsRecovery).toBe(true);
+    expect(scoreCompetency("c1", [...base, e("c", { kind: "retained", delayedDays: 7, score: 0.85 })]).needsRecovery).toBe(false);
   });
   it("diagnóstico: grado anterior y actual, no siguiente", () => {
     expect(diagnosticGrades(4)).toEqual([3, 4]); expect(diagnosticGrades(1)).toEqual([1]);

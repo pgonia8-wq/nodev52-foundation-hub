@@ -27,6 +27,7 @@ import { Route as AuthenticatedAulaIaRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedAvisosRouteImport } from './routes/_authenticated/avisos'
 import { Route as AuthenticatedCuentaRouteImport } from './routes/_authenticated/cuenta'
 import { Route as AuthenticatedEstudioRouteImport } from './routes/_authenticated/estudio'
+import { Route as AuthenticatedInformesRouteImport } from './routes/_authenticated/informes'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
 import { Route as AuthenticatedTarifasRouteImport } from './routes/_authenticated/tarifas'
 import { Route as ApiPublicTeacherRouteImport } from './routes/api/public/teacher'
@@ -121,6 +122,11 @@ const AuthenticatedEstudioRoute = AuthenticatedEstudioRouteImport.update({
   path: '/estudio',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedInformesRoute = AuthenticatedInformesRouteImport.update({
+  id: '/informes',
+  path: '/informes',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 const AuthenticatedOnboardingRoute = AuthenticatedOnboardingRouteImport.update({
   id: '/onboarding',
   path: '/onboarding',
@@ -155,6 +161,7 @@ export interface FileRoutesByFullPath {
   '/avisos': typeof AuthenticatedAvisosRoute
   '/cuenta': typeof AuthenticatedCuentaRoute
   '/estudio': typeof AuthenticatedEstudioRoute
+  '/informes': typeof AuthenticatedInformesRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/tarifas': typeof AuthenticatedTarifasRoute
   '/api/public/teacher': typeof ApiPublicTeacherRoute
@@ -177,6 +184,7 @@ export interface FileRoutesByTo {
   '/avisos': typeof AuthenticatedAvisosRoute
   '/cuenta': typeof AuthenticatedCuentaRoute
   '/estudio': typeof AuthenticatedEstudioRoute
+  '/informes': typeof AuthenticatedInformesRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/tarifas': typeof AuthenticatedTarifasRoute
   '/api/public/teacher': typeof ApiPublicTeacherRoute
@@ -201,6 +209,7 @@ export interface FileRoutesById {
   '/_authenticated/avisos': typeof AuthenticatedAvisosRoute
   '/_authenticated/cuenta': typeof AuthenticatedCuentaRoute
   '/_authenticated/estudio': typeof AuthenticatedEstudioRoute
+  '/_authenticated/informes': typeof AuthenticatedInformesRoute
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
   '/_authenticated/tarifas': typeof AuthenticatedTarifasRoute
   '/api/public/teacher': typeof ApiPublicTeacherRoute
@@ -225,6 +234,7 @@ export interface FileRouteTypes {
     | '/avisos'
     | '/cuenta'
     | '/estudio'
+    | '/informes'
     | '/onboarding'
     | '/tarifas'
     | '/api/public/teacher'
@@ -247,6 +257,7 @@ export interface FileRouteTypes {
     | '/avisos'
     | '/cuenta'
     | '/estudio'
+    | '/informes'
     | '/onboarding'
     | '/tarifas'
     | '/api/public/teacher'
@@ -270,6 +281,7 @@ export interface FileRouteTypes {
     | '/_authenticated/avisos'
     | '/_authenticated/cuenta'
     | '/_authenticated/estudio'
+    | '/_authenticated/informes'
     | '/_authenticated/onboarding'
     | '/_authenticated/tarifas'
     | '/api/public/teacher'
@@ -418,6 +430,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedEstudioRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/informes': {
+      id: '/_authenticated/informes'
+      path: '/informes'
+      fullPath: '/informes'
+      preLoaderRoute: typeof AuthenticatedInformesRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/onboarding': {
       id: '/_authenticated/onboarding'
       path: '/onboarding'
@@ -450,6 +469,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedAvisosRoute: typeof AuthenticatedAvisosRoute
   AuthenticatedCuentaRoute: typeof AuthenticatedCuentaRoute
   AuthenticatedEstudioRoute: typeof AuthenticatedEstudioRoute
+  AuthenticatedInformesRoute: typeof AuthenticatedInformesRoute
   AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
   AuthenticatedTarifasRoute: typeof AuthenticatedTarifasRoute
 }
@@ -462,6 +482,7 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedAvisosRoute: AuthenticatedAvisosRoute,
   AuthenticatedCuentaRoute: AuthenticatedCuentaRoute,
   AuthenticatedEstudioRoute: AuthenticatedEstudioRoute,
+  AuthenticatedInformesRoute: AuthenticatedInformesRoute,
   AuthenticatedOnboardingRoute: AuthenticatedOnboardingRoute,
   AuthenticatedTarifasRoute: AuthenticatedTarifasRoute,
 }
