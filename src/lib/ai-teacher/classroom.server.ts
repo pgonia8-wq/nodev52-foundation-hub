@@ -19,6 +19,12 @@ export async function runClassroom(data: ClassroomInput, context: { supabase: Su
   const s = scope as unknown as Scope;
   // Acceso ya verificado: operaciones privilegiadas únicamente para metadata/seguridad.
   const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+  {
+    const { requiredAssessment } = await import('../../../backend/evaluation/schedule');
+    const { data: h } = await supabaseAdmin.from('assessments').select('kind,status,scored_at').eq('student_id', data.studentId).eq('subject_stable_key', data.subjectKey);
+    const pending = requiredAssessment(true, (h ?? []).map((x) => ({ kind: x.kind as never, status: x.status, scoredAt: x.scored_at })), new Date());
+    if (pending) return fail('evaluacion_pendiente');
+  }
   const started = Date.now();
   const log = async (row: Record<string, unknown>) => {
     const r = await supabaseAdmin.from('ai_request_log').insert({ session_id: s.session_id, user_id: context.userId, provider: 'lovable', model: 'openai/gpt-6.1-sol', latency_ms: Date.now() - started, ...row } as never).select('id').single();

@@ -46,3 +46,6 @@ use the editor.
 - Student tasks/history are Local First: encrypted on-device (web AES-GCM+PBKDF2 in IndexedDB, Flutter AES-GCM with Keychain/Keystore key), never stored in Cloud.
 - AI teachers call the model only through a provider port with a Lovable AI Gateway adapter (server-side); keeps the provider swappable per ADR-001.
 - AI-teacher access is decided only by the `ai_session` SQL orchestrator (enrollment, level, active subscription or staff test mode); conversation text stays encrypted on device and the server logs only metadata and safety signals.
+- Mandatory assessment cadence and diagnostic scope live in pure `backend/evaluation/schedule.ts`; the server picks the assessment kind and blocks the AI classroom while one is due, so students can never skip or choose them.
+- Assessment aid is set server-side only (AI hints recorded on the assessment; adult aid accepted only from an active guardian account), never from a student checkbox.
+- Voice (speech-to-text and country-accented speech) goes through server routes `/api/public/voice-*` that verify the bearer and student access before calling the gateway.

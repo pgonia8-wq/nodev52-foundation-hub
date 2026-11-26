@@ -1,53 +1,63 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
+import { Lightbulb } from 'lucide-react';
 import { AppShell, Card, protoHead } from '@/components/proto/AppShell';
-import { supabase } from '@/integrations/supabase/client';
-import { startAssessmentFn, submitAssessmentFn } from '@/lib/evaluation/evaluation.functions';
+import { Button } from '@/components/ui/button';
+import { dueAssessmentsFn, startAssessmentFn, submitAssessmentFn, hintFn } from '@/lib/evaluation/evaluation.functions';
+import { MicButton, SpeakButton } from '@/lib/voice/VoiceControls';
 
 export const Route = createFileRoute('/_authenticated/evaluar')({
-  head: () => protoHead('Evaluación por materia', 'Diagnóstico y evaluaciones periódicas de NODEV52 corregidas por un motor independiente del profesor.'),
+  head: () => protoHead('Evaluaciones obligatorias', 'Diagnóstico y evaluaciones periódicas obligatorias de NODEV52, por materia, corregidas por un motor independiente del profesor.'),
   component: Page,
 });
-type Kind = 'diagnostic' | 'weekly' | 'monthly' | 'semester' | 'annual';
-const kinds: [Kind, string][] = [['diagnostic', 'Diagnóstico'], ['weekly', 'Semanal'], ['monthly', 'Mensual'], ['semester', 'Semestral'], ['annual', 'Anual']];
+const kindLabel: Record<string, string> = { diagnostic: 'Diagnóstico', weekly: 'Semanal', monthly: 'Mensual', semester: 'Semestral', annual: 'Anual' };
 type Q = { competency: string; prompt: string };
+type Active = { id: string; kind: string; studentId: string; questions: Q[]; adultCanMark: boolean };
 
 function Page() {
-  const enr = useQuery({ queryKey: ['eval-enrollments'], queryFn: async () => {
-    const { data, error } = await supabase.from('subject_enrollments').select('student_id,subject_stable_key,student_profiles(display_name)');
-    if (error) throw error; return data;
-  } });
-  const [pick, setPick] = useState(''); const [kind, setKind] = useState<Kind>('diagnostic');
-  const [a, setA] = useState<{ id: string; questions: Q[] } | null>(null);
-  const [answers, setAnswers] = useState<string[]>([]); const [aided, setAided] = useState<boolean[]>([]);
+  const due = useQuery({ queryKey: ['due-assessments'], queryFn: () => dueAssessmentsFn() });
+  const [a, setA] = useState<Active | null>(null);
+  const [answers, setAnswers] = useState<string[]>([]); const [adult, setAdult] = useState<boolean[]>([]);
+  const [hints, setHints] = useState<Record<number, string>>({});
   const [busy, setBusy] = useState(false); const [err, setErr] = useState(''); const [done, setDone] = useState<{ grade: number | null; recovery: string[] } | null>(null);
-  async function start() {
-    const [studentId, subjectKey] = pick.split('|'); if (!studentId || !subjectKey) return;
+  async function start(studentId: string, subjectKey: string) {
     setBusy(true); setErr(''); setDone(null);
-    try { const r = await startAssessmentFn({ data: { studentId, subjectKey, kind } }); const qs = (r.instrument as { questions: Q[] }).questions; setA({ id: r.id, questions: qs }); setAnswers(qs.map(() => '')); setAided(qs.map(() => false)); }
+    try { const r = await startAssessmentFn({ data: { studentId, subjectKey } }); const qs = (r.instrument as { questions: Q[] }).questions;
+      setA({ id: r.id, kind: r.kind, studentId, questions: qs, adultCanMark: r.adultCanMark }); setAnswers(qs.map(() => '')); setAdult(qs.map(() => false)); setHints({}); }
+    catch (e) { setErr(e instanceof Error ? e.message : 'error'); } finally { setBusy(false); }
+  }
+  async function hint(i: number) {
+    if (!a) return; setBusy(true);
+    try { const r = await hintFn({ data: { assessmentId: a.id, index: i, partial: answers[i] ?? '' } }); setHints({ ...hints, [i]: r.hint }); }
     catch (e) { setErr(e instanceof Error ? e.message : 'error'); } finally { setBusy(false); }
   }
   async function submit() {
     if (!a) return; setBusy(true); setErr('');
-    try { const r = await submitAssessmentFn({ data: { assessmentId: a.id, answers, aided } }); setDone({ grade: r.result.grade, recovery: r.result.recovery }); setA(null); }
+    try { const r = await submitAssessmentFn({ data: { assessmentId: a.id, answers, adultAided: adult } }); setDone({ grade: r.result.grade, recovery: r.result.recovery }); setA(null); void due.refetch(); }
     catch (e) { setErr(e instanceof Error ? e.message : 'error'); } finally { setBusy(false); }
   }
-  return <AppShell title="Evaluación" back prototype={false}>
+  return <AppShell title="Evaluaciones" back prototype={false}>
     {!a && <Card>
-      <label className="block text-sm">Materia<select className="mt-1 w-full rounded-lg border p-2" value={pick} onChange={(e) => setPick(e.target.value)}>
-        <option value="">Elige una materia inscrita</option>
-        {enr.data?.map((x) => <option key={x.student_id + x.subject_stable_key} value={`${x.student_id}|${x.subject_stable_key}`}>{x.student_profiles?.display_name} · {x.subject_stable_key}</option>)}
-      </select></label>
-      <label className="mt-3 block text-sm">Tipo<select className="mt-1 w-full rounded-lg border p-2" value={kind} onChange={(e) => setKind(e.target.value as Kind)}>{kinds.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>
-      <button disabled={!pick || busy} onClick={start} className="mt-4 w-full rounded-full bg-primary px-4 py-2 text-primary-foreground disabled:opacity-50">{busy ? 'Preparando preguntas…' : 'Comenzar'}</button>
+      <h2 className="font-semibold">Evaluaciones obligatorias</h2>
+      <p className="mt-1 text-xs text-muted-foreground">El diagnóstico se hace al comenzar cada materia contratada; luego las semanales, mensuales, semestrales y anuales llegan solas según el calendario. Mientras haya una pendiente, el aula de esa materia queda en espera.</p>
+      {due.isLoading && <p className="mt-3 text-sm">Revisando calendario…</p>}
+      {due.data?.length === 0 && <p className="mt-3 text-sm">No tienes evaluaciones pendientes.</p>}
+      <ul className="mt-3 space-y-2">{due.data?.map((d) => <li key={d.studentId + d.subjectKey} className="flex items-center justify-between gap-2 rounded-2xl border p-3 text-sm">
+        <span><strong>{kindLabel[d.kind]}</strong> · {d.studentName} · {d.subjectKey}</span>
+        <Button size="sm" disabled={busy} onClick={() => void start(d.studentId, d.subjectKey)}>{d.openId ? 'Continuar' : 'Comenzar'}</Button></li>)}</ul>
     </Card>}
-    {a && <div className="space-y-3">{a.questions.map((q, i) => <Card key={i}>
-      <p className="text-sm font-medium">{i + 1}. {q.prompt}</p>
+    {a && <div className="space-y-3"><p className="text-sm font-semibold">{kindLabel[a.kind]} (obligatoria)</p>{a.questions.map((q, i) => <Card key={i}>
+      <div className="flex items-start gap-2"><p className="flex-1 text-sm font-medium">{i + 1}. {q.prompt}</p><SpeakButton studentId={a.studentId} text={q.prompt} label="Escuchar pregunta" /></div>
       <textarea aria-label={`Respuesta ${i + 1}`} className="mt-2 w-full rounded-lg border p-2 text-sm" rows={3} value={answers[i]} onChange={(e) => setAnswers(answers.map((v, j) => j === i ? e.target.value : v))} />
-      <label className="mt-1 flex items-center gap-2 text-xs"><input type="checkbox" checked={aided[i]} onChange={(e) => setAided(aided.map((v, j) => j === i ? e.target.checked : v))} />Usé ayuda</label>
+      <div className="mt-1 flex flex-wrap items-center gap-2">
+        <MicButton studentId={a.studentId} disabled={busy} onText={(t) => setAnswers(answers.map((v, j) => j === i ? (v ? v + ' ' : '') + t : v))} />
+        <Button type="button" variant="ghost" size="sm" disabled={busy} onClick={() => void hint(i)}><Lightbulb className="h-4 w-4" />Pedir pista</Button>
+      </div>
+      {hints[i] && <p role="status" className="mt-2 rounded-xl bg-accent p-2 text-xs">Pista de la IA: {hints[i]} <span className="block text-muted-foreground">Esta pregunta queda marcada con ayuda de la IA y vale la mitad.</span></p>}
+      {a.adultCanMark && <label className="mt-2 flex items-center gap-2 text-xs"><input type="checkbox" checked={adult[i]} onChange={(e) => setAdult(adult.map((v, j) => j === i ? e.target.checked : v))} />Como adulto responsable, declaro que ayudé en esta pregunta (vale la mitad)</label>}
     </Card>)}
-      <button disabled={busy} onClick={submit} className="w-full rounded-full bg-primary px-4 py-2 text-primary-foreground disabled:opacity-50">{busy ? 'Corrigiendo…' : 'Entregar'}</button></div>}
+      <button disabled={busy} onClick={submit} className="w-full rounded-full bg-primary px-4 py-2 text-primary-foreground disabled:opacity-50">{busy ? 'Procesando…' : 'Entregar'}</button></div>}
     {done && <Card><p className="font-semibold">{done.grade != null ? `Nota ${done.grade} / 10` : 'Evaluación guardada. Aún no hay evidencia suficiente para una nota concluyente.'}</p>
       {done.recovery.length ? <p className="mt-2 text-sm">Repaso puntual: {done.recovery.join(', ')}</p> : null}
       <Link to="/informes" className="mt-3 inline-block text-sm underline">Ver informes</Link></Card>}

@@ -10,6 +10,7 @@ import { openChat, saveChat, type ChatRecord } from "@/lib/ai-teacher/chat-vault
 import { streamClassroom } from "@/lib/ai-teacher/stream-client";
 import { completeActivity } from "../../../backend/ai-teacher/memory";
 import { useAuth } from "@/hooks/useAuth";
+import { MicButton, SpeakButton, playSpeech } from "@/lib/voice/VoiceControls";
 
 type Search = { student: string; subject: string };
 export const Route = createFileRoute("/_authenticated/aula-ia")({
@@ -30,6 +31,7 @@ function Page() {
   const [error, setError] = useState<string | null>(null);
   const [mode, setMode] = useState<string | null>(null);
   const [partial, setPartial] = useState("");
+  const [autoVoice, setAutoVoice] = useState(false);
   const controller = useRef<AbortController | null>(null);
   const latestVault = useRef(vault); latestVault.current = vault;
   useEffect(() => () => controller.current?.abort(), []);
@@ -60,6 +62,7 @@ function Page() {
       if (!r.ok) { setError(r.message); return; }
       setMode(r.accessMode);
       await persist({ ...vault.record, sessionId: r.sessionId, pending: null, turns: [...vault.record.turns, { role: "student", text: message }, { role: "teacher", text: r.reply }] });
+      if (autoVoice) void playSpeech(student, r.reply).catch(() => toast.error("No se pudo reproducir la voz del profesor."));
       setText("");
       requestAnimationFrame(() => endRef.current?.scrollIntoView({ behavior: "smooth" }));
     } catch (err) { setError(controller.current?.signal.aborted ? "Actividad detenida. Tu pregunta se conserva; no se reenviará automáticamente." : err instanceof Error ? err.message : "Sin conexión. Tu trabajo se conserva."); }
@@ -73,16 +76,18 @@ function Page() {
       <div className="flex flex-wrap items-center gap-2"><span className="text-sm">Actividades completadas: {vault.record.memory.completedActivities}</span><Button variant="outline" size="sm" disabled={busy} onClick={() => void persist({ ...vault.record, memory: completeActivity(vault.record.memory, new Date()) })}><CheckCheck className="h-4 w-4" />Completar actividad</Button></div>
     </section>
     {mode === "prueba_personal" && <p role="status" className="mb-3 rounded-2xl bg-accent p-3 text-xs">Modo prueba de personal: sin suscripción activa.</p>}
+    <label className="mb-3 flex items-center gap-2 text-sm"><input type="checkbox" checked={autoVoice} onChange={(e) => setAutoVoice(e.target.checked)} />El profesor habla en voz alta (idioma y acento de tu país)</label>
     <div className="space-y-3" aria-live="polite">
       {vault.record.turns.length === 0 && <Card><p className="text-sm">Pregúntale a tu profesor sobre esta materia. Solo puede ayudarte con ella.</p></Card>}
-      {vault.record.turns.map((t, i) => <div key={i} className={t.role === "student" ? "ml-8 rounded-2xl bg-primary p-3 text-sm text-primary-foreground" : "mr-8 whitespace-pre-wrap rounded-2xl bg-card p-3 text-sm shadow-soft"}>{t.text}</div>)}
+      {vault.record.turns.map((t, i) => <div key={i} className={t.role === "student" ? "ml-8 rounded-2xl bg-primary p-3 text-sm text-primary-foreground" : "mr-8 whitespace-pre-wrap rounded-2xl bg-card p-3 text-sm shadow-soft"}>{t.text}{t.role !== "student" && <div className="mt-1"><SpeakButton studentId={student} text={t.text} label="Escuchar al profesor" /></div>}</div>)}
       {busy && (partial ? <div className="mr-8 whitespace-pre-wrap rounded-2xl bg-card p-3 text-sm shadow-soft">{partial}</div> : <p className="text-sm text-muted-foreground">El profesor está preparando la actividad…</p>)}
       <div ref={endRef} />
     </div>
     {error && <p role="alert" className="mt-3 text-sm text-destructive">{error}</p>}
     <form onSubmit={send} className="sticky bottom-24 mt-4 flex gap-2">
       <label className="sr-only" htmlFor="msg">Mensaje</label>
-      <input id="msg" disabled={busy} value={text || (vault.record.pending ?? "")} maxLength={2000} onChange={(e) => setText(e.target.value)} placeholder="Respuesta o duda de la actividad" className="h-11 min-w-0 flex-1 rounded-2xl border bg-background px-3" />
+      <input id="msg" disabled={busy} value={text || (vault.record.pending ?? "")} maxLength={2000} onChange={(e) => setText(e.target.value)} placeholder="Escribe o responde con voz" className="h-11 min-w-0 flex-1 rounded-2xl border bg-background px-3" />
+      <MicButton studentId={student} disabled={busy} onText={(t) => setText((v) => (v ? v + " " : "") + t)} />
       {busy ? <Button type="button" variant="destructive" aria-label="Detener" title="Detener" onClick={() => controller.current?.abort()}><Square className="h-4 w-4" /></Button> : <Button type="submit" disabled={!text.trim() && !vault.record.pending} aria-label="Enviar"><Send className="h-4 w-4" /></Button>}
     </form>
     <Link to="/estudio" className="mt-3 inline-block text-sm text-primary">Volver a mi estudio</Link>

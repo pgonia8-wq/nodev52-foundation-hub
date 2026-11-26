@@ -32,6 +32,8 @@ import { Route as AuthenticatedInformesRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
 import { Route as AuthenticatedTarifasRouteImport } from './routes/_authenticated/tarifas'
 import { Route as ApiPublicTeacherRouteImport } from './routes/api/public/teacher'
+import { Route as ApiPublicVoiceSpeakRouteImport } from './routes/api/public/voice-speak'
+import { Route as ApiPublicVoiceTranscribeRouteImport } from './routes/api/public/voice-transcribe'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -148,6 +150,17 @@ const ApiPublicTeacherRoute = ApiPublicTeacherRouteImport.update({
   path: '/api/public/teacher',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicVoiceSpeakRoute = ApiPublicVoiceSpeakRouteImport.update({
+  id: '/api/public/voice-speak',
+  path: '/api/public/voice-speak',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVoiceTranscribeRoute =
+  ApiPublicVoiceTranscribeRouteImport.update({
+    id: '/api/public/voice-transcribe',
+    path: '/api/public/voice-transcribe',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -172,6 +185,8 @@ export interface FileRoutesByFullPath {
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/tarifas': typeof AuthenticatedTarifasRoute
   '/api/public/teacher': typeof ApiPublicTeacherRoute
+  '/api/public/voice-speak': typeof ApiPublicVoiceSpeakRoute
+  '/api/public/voice-transcribe': typeof ApiPublicVoiceTranscribeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -196,6 +211,8 @@ export interface FileRoutesByTo {
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/tarifas': typeof AuthenticatedTarifasRoute
   '/api/public/teacher': typeof ApiPublicTeacherRoute
+  '/api/public/voice-speak': typeof ApiPublicVoiceSpeakRoute
+  '/api/public/voice-transcribe': typeof ApiPublicVoiceTranscribeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -222,6 +239,8 @@ export interface FileRoutesById {
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
   '/_authenticated/tarifas': typeof AuthenticatedTarifasRoute
   '/api/public/teacher': typeof ApiPublicTeacherRoute
+  '/api/public/voice-speak': typeof ApiPublicVoiceSpeakRoute
+  '/api/public/voice-transcribe': typeof ApiPublicVoiceTranscribeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -248,6 +267,8 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/tarifas'
     | '/api/public/teacher'
+    | '/api/public/voice-speak'
+    | '/api/public/voice-transcribe'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -272,6 +293,8 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/tarifas'
     | '/api/public/teacher'
+    | '/api/public/voice-speak'
+    | '/api/public/voice-transcribe'
   id:
     | '__root__'
     | '/'
@@ -297,6 +320,8 @@ export interface FileRouteTypes {
     | '/_authenticated/onboarding'
     | '/_authenticated/tarifas'
     | '/api/public/teacher'
+    | '/api/public/voice-speak'
+    | '/api/public/voice-transcribe'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -312,6 +337,8 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   SincronizacionRoute: typeof SincronizacionRoute
   ApiPublicTeacherRoute: typeof ApiPublicTeacherRoute
+  ApiPublicVoiceSpeakRoute: typeof ApiPublicVoiceSpeakRoute
+  ApiPublicVoiceTranscribeRoute: typeof ApiPublicVoiceTranscribeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -477,6 +504,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicTeacherRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/voice-speak': {
+      id: '/api/public/voice-speak'
+      path: '/api/public/voice-speak'
+      fullPath: '/api/public/voice-speak'
+      preLoaderRoute: typeof ApiPublicVoiceSpeakRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/voice-transcribe': {
+      id: '/api/public/voice-transcribe'
+      path: '/api/public/voice-transcribe'
+      fullPath: '/api/public/voice-transcribe'
+      preLoaderRoute: typeof ApiPublicVoiceTranscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -525,6 +566,8 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   SincronizacionRoute: SincronizacionRoute,
   ApiPublicTeacherRoute: ApiPublicTeacherRoute,
+  ApiPublicVoiceSpeakRoute: ApiPublicVoiceSpeakRoute,
+  ApiPublicVoiceTranscribeRoute: ApiPublicVoiceTranscribeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

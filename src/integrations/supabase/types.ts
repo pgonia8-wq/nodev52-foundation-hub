@@ -157,6 +157,8 @@ export type Database = {
       }
       assessment_evidence: {
         Row: {
+          aid_marked_by: string | null
+          aid_source: string | null
           aided: boolean
           assessment_id: string
           attempts: number
@@ -172,6 +174,8 @@ export type Database = {
           student_id: string
         }
         Insert: {
+          aid_marked_by?: string | null
+          aid_source?: string | null
           aided?: boolean
           assessment_id: string
           attempts?: number
@@ -187,6 +191,8 @@ export type Database = {
           student_id: string
         }
         Update: {
+          aid_marked_by?: string | null
+          aid_source?: string | null
           aided?: boolean
           assessment_id?: string
           attempts?: number
@@ -247,9 +253,11 @@ export type Database = {
           answer_key: Json | null
           created_at: string
           grader_agreement: number | null
+          hints: Json
           id: string
           instrument: Json | null
           kind: string
+          mandatory: boolean
           period_start: string
           result: Json | null
           rubric_version: string
@@ -263,9 +271,11 @@ export type Database = {
           answer_key?: Json | null
           created_at?: string
           grader_agreement?: number | null
+          hints?: Json
           id?: string
           instrument?: Json | null
           kind: string
+          mandatory?: boolean
           period_start?: string
           result?: Json | null
           rubric_version: string
@@ -279,9 +289,11 @@ export type Database = {
           answer_key?: Json | null
           created_at?: string
           grader_agreement?: number | null
+          hints?: Json
           id?: string
           instrument?: Json | null
           kind?: string
+          mandatory?: boolean
           period_start?: string
           result?: Json | null
           rubric_version?: string

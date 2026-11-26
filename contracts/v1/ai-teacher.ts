@@ -6,4 +6,4 @@ export type SignalStage = 'sospecha' | 'senal' | 'escalado' | 'confirmado' | 'de
 export type TeacherReply =
   | { ok: true; sessionId: string; classroomId: string; reply: string; accessMode: 'suscripcion' | 'prueba_personal'; signalRecorded: boolean }
   | { ok: false; code: TeacherErrorCode; message: string };
-export type TeacherErrorCode = 'no_autenticado' | 'acceso_denegado' | 'no_inscrito' | 'materia_no_disponible' | 'requiere_suscripcion' | 'programa_no_definido' | 'sesion_ajena' | 'entrada_invalida' | 'proveedor_ocupado' | 'proveedor_no_disponible' | 'sin_creditos' | 'error_interno';
+export type TeacherErrorCode = 'no_autenticado' | 'acceso_denegado' | 'no_inscrito' | 'materia_no_disponible' | 'requiere_suscripcion' | 'programa_no_definido' | 'evaluacion_pendiente' | 'sesion_ajena' | 'entrada_invalida' | 'proveedor_ocupado' | 'proveedor_no_disponible' | 'sin_creditos' | 'error_interno';

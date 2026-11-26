@@ -49,6 +49,7 @@ export const retryable = (status: number) => status === 429 || status >= 500;
 export const errorMessages: Record<TeacherErrorCode, string> = {
   no_autenticado: 'Inicia sesión para usar el aula.', acceso_denegado: 'No tienes acceso a este estudiante.', no_inscrito: 'Primero selecciona esta materia.',
   materia_no_disponible: 'Esta materia no está disponible para el nivel del estudiante.', requiere_suscripcion: 'El profesor IA requiere una suscripción activa a esta materia. La contratación en línea aún no está habilitada.',
+  evaluacion_pendiente: 'Antes de seguir en el aula, completa la evaluación obligatoria de esta materia (en Evaluaciones).',
   programa_no_definido: 'Elige el programa de estudio de esta materia antes de entrar al aula.',
   sesion_ajena: 'La sesión no pertenece a esta aula.', entrada_invalida: 'Mensaje vacío o demasiado largo.', proveedor_ocupado: 'El profesor está ocupado. Intenta en unos segundos.',
   proveedor_no_disponible: 'El profesor no está disponible ahora. Tu conversación se conserva; intenta de nuevo.', sin_creditos: 'El servicio de IA está pausado temporalmente.', error_interno: 'Ocurrió un error. Tu conversación se conserva.',
