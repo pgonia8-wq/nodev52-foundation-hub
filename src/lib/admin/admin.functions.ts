@@ -31,6 +31,9 @@ const actions = z.discriminatedUnion('action', [
   z.object({ action: z.literal('revokeDevice'), id: z.uuid(), reason }),
   z.object({ action: z.literal('reviewSignal'), id: z.uuid(), stage: z.enum(['senal', 'escalado', 'confirmado', 'descartado']), reason }),
   z.object({ action: z.literal('resumeProvider') }),
+  z.object({ action: z.literal('teacherSave'), id: z.uuid().nullable(), name: z.string().trim().min(2).max(120), persona: z.string().max(2000), instructions: z.string().max(8000), model: z.enum(['', 'openai/gpt-6.1-sol', 'openai/gpt-6-astra']), enabled: z.boolean(), reason }),
+  z.object({ action: z.literal('teacherAssign'), agent: z.uuid(), subject: z.string().max(120), country: z.enum(['', 'AR', 'BR', 'CL', 'CO', 'MX', 'SV']), level: z.enum(['', 'primaria', 'secundaria', 'universidad']), priority: z.number().int().min(0).max(100), reason }),
+  z.object({ action: z.literal('teacherUnassign'), id: z.uuid(), reason }),
 ]);
 export type AdminAction = z.infer<typeof actions>;
 export const adminAction = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
@@ -48,6 +51,9 @@ export const adminAction = createServerFn({ method: 'POST' }).middleware([requir
         case 'revokeDevice': return db.rpc('admin_device_revoke', { _id: data.id, _reason: data.reason });
         case 'reviewSignal': return db.rpc('safety_review', { _id: data.id, _stage: data.stage, _note: data.reason });
         case 'resumeProvider': return db.rpc('ai_provider_resume');
+        case 'teacherSave': return db.rpc('admin_teacher_save', { _id: data.id as string, _name: data.name, _persona: data.persona, _instructions: data.instructions, _model: data.model, _enabled: data.enabled, _reason: data.reason });
+        case 'teacherAssign': return db.rpc('admin_teacher_assign', { _agent: data.agent, _subject: data.subject, _country: data.country, _level: (data.level || null) as never, _priority: data.priority, _reason: data.reason });
+        case 'teacherUnassign': return db.rpc('admin_teacher_unassign', { _id: data.id, _reason: data.reason });
       }
     })();
     if (result.error) throw new Error(result.error.message);
@@ -79,3 +85,27 @@ export const adminTestProvider = createServerFn({ method: 'POST' }).middleware([
   if (logged.error) throw new Error('No se pudo registrar la prueba');
   return { ok };
 });
+// Profesores IA, asignaciones y contratos por materia (lectura con RLS del personal autorizado).
+export const adminTeachers = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
+  const permission = await context.supabase.rpc('admin_require', { _permission: 'providers' });
+  if (permission.error) throw new Error('Acceso denegado');
+  const [agents, assignments, subjects] = await Promise.all([
+    context.supabase.from('ai_teacher_agents').select('id,name,persona,instructions,model,enabled,updated_at').order('name'),
+    context.supabase.from('ai_teacher_assignments').select('id,agent_id,subject_stable_key,country,level,priority').order('created_at'),
+    context.supabase.from('subjects').select('stable_key,name,level,grade').eq('status', 'published').order('name').range(0, 1999),
+  ]);
+  const err = agents.error ?? assignments.error ?? subjects.error;
+  if (err) throw new Error(err.message);
+  return { agents: agents.data ?? [], assignments: assignments.data ?? [], subjects: subjects.data ?? [] };
+});
+
+export const adminTeacherContract = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => z.object({ subject: z.string().min(1).max(120) }).parse(input))
+  .handler(async ({ data, context }) => {
+    const permission = await context.supabase.rpc('admin_require', { _permission: 'providers' });
+    if (permission.error) throw new Error('Acceso denegado');
+    const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+    const r = await supabaseAdmin.from('subject_contracts').select('version,status,fields,created_at').eq('subject_stable_key', data.subject).order('version', { ascending: false });
+    if (r.error) throw new Error(r.error.message);
+    return { contracts: r.data.map(c => ({ ...c, fields: JSON.stringify(c.fields, null, 2) })) };
+  });

@@ -272,6 +272,83 @@ export type Database = {
           },
         ]
       }
+      ai_teacher_agents: {
+        Row: {
+          created_at: string
+          enabled: boolean
+          id: string
+          instructions: string
+          model: string | null
+          name: string
+          persona: string
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          created_at?: string
+          enabled?: boolean
+          id?: string
+          instructions?: string
+          model?: string | null
+          name: string
+          persona?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          enabled?: boolean
+          id?: string
+          instructions?: string
+          model?: string | null
+          name?: string
+          persona?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
+      ai_teacher_assignments: {
+        Row: {
+          agent_id: string
+          country: string | null
+          created_at: string
+          created_by: string | null
+          id: string
+          level: Database["public"]["Enums"]["edu_level"] | null
+          priority: number
+          subject_stable_key: string | null
+        }
+        Insert: {
+          agent_id: string
+          country?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          level?: Database["public"]["Enums"]["edu_level"] | null
+          priority?: number
+          subject_stable_key?: string | null
+        }
+        Update: {
+          agent_id?: string
+          country?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          level?: Database["public"]["Enums"]["edu_level"] | null
+          priority?: number
+          subject_stable_key?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_teacher_assignments_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: false
+            referencedRelation: "ai_teacher_agents"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       assessment_evidence: {
         Row: {
           aid_marked_by: string | null
@@ -1979,6 +2056,33 @@ export type Database = {
           _permissions: string[]
           _reason: string
         }
+        Returns: undefined
+      }
+      admin_teacher_assign: {
+        Args: {
+          _agent: string
+          _country: string
+          _level: Database["public"]["Enums"]["edu_level"]
+          _priority: number
+          _reason: string
+          _subject: string
+        }
+        Returns: string
+      }
+      admin_teacher_save: {
+        Args: {
+          _enabled: boolean
+          _id: string
+          _instructions: string
+          _model: string
+          _name: string
+          _persona: string
+          _reason: string
+        }
+        Returns: string
+      }
+      admin_teacher_unassign: {
+        Args: { _id: string; _reason: string }
         Returns: undefined
       }
       adult_age: { Args: never; Returns: number }

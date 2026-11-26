@@ -12,6 +12,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { adminAction, adminIdentity, adminRead, adminProviderStatus, adminTestProvider, type AdminAction } from '@/lib/admin/admin.functions';
 import { canAdmin, adminCapabilities, type AdminCapability } from '../../../backend/admin/permissions';
 import type { AdminIdentity, AdminSection } from '../../../contracts/v1/admin';
+import { TeachersEditor } from './TeachersEditor';
+import { GraduationCap } from 'lucide-react';
 import { useWebMCP } from 'use-webmcp-tool';
 import { runWebMCPTool } from '@/lib/webmcp-telemetry';
 
@@ -21,6 +23,7 @@ const areas = [
   { key: 'academia', title: 'Academia', icon: BookOpen, cap: 'academia', sections: ['curriculum'] },
   { key: 'subscriptions', title: 'Suscripciones', icon: CreditCard, cap: 'subscriptions', sections: ['subscriptions'] },
   { key: 'evaluations', title: 'Evaluaciones', icon: ClipboardCheck, cap: 'evaluations', sections: ['evaluations', 'evidence', 'reports', 'requests'] },
+  { key: 'teachers', title: 'Profesores IA', icon: GraduationCap, cap: 'providers', sections: ['providers'] },
   { key: 'providers', title: 'Proveedores IA', icon: Cpu, cap: 'providers', sections: ['providers'] },
   { key: 'safety', title: 'Seguridad', icon: ShieldCheck, cap: 'safety', sections: ['safety'] },
   { key: 'infrastructure', title: 'Infraestructura', icon: Server, cap: 'infrastructure', sections: ['devices', 'checkpoints'] },
@@ -134,7 +137,7 @@ export function AdminWorkspace({ initialIdentity }: { initialIdentity: AdminIden
     </aside>
     <main className="min-w-0 px-4 py-6 sm:px-7 lg:px-9">
       <header className="flex flex-wrap items-start justify-between gap-3 border-b pb-5"><div><p className="mb-1 text-xs text-muted-foreground">NODEV52 / Control privado</p><h1 className="text-2xl font-semibold">{area?.title ?? 'Sin permisos asignados'}</h1></div><Button variant="outline" size="icon" title="Actualizar datos" aria-label="Actualizar datos" onClick={() => void qc.invalidateQueries({ queryKey: ['admin-data'] })}><RefreshCw className={`h-4 w-4 ${q.isFetching ? 'animate-spin' : ''}`} /></Button></header>
-      {!area ? <p className="py-8 text-sm text-muted-foreground">Tu cuenta está designada, pero aún no tiene permisos por área.</p> : <>
+      {!area ? <p className="py-8 text-sm text-muted-foreground">Tu cuenta está designada, pero aún no tiene permisos por área.</p> : area.key === 'teachers' ? <TeachersEditor onSave={perform} busy={busy} /> : <>
         <div className="mt-5 flex flex-wrap items-center gap-2">{area.sections.filter(s => s !== 'requests' || permitted('staff') || permitted('evaluations') || permitted('export')).map(s => <Button key={s} variant={section === s ? 'default' : 'outline'} size="sm" onClick={() => { setSection(s); setOffset(0); setSearch(''); setFilter(''); }}>{sectionLabels[s]}</Button>)}</div>
         {area.key === 'academia' && <div className="mt-5 flex flex-wrap gap-2"><Button asChild><Link to="/academia"><BookOpen className="h-4 w-4" />Materias, fuentes y versiones</Link></Button><Button asChild variant="outline"><Link to="/alcance-materias">Alcance formativo</Link></Button></div>}
         {area.key === 'subscriptions' && <div className="mt-5 flex flex-wrap items-center gap-3"><Button asChild variant="outline"><Link to="/tarifas"><CreditCard className="h-4 w-4" />Gestionar tarifas</Link></Button><span className="text-sm text-muted-foreground">Cobros: integración pendiente</span></div>}

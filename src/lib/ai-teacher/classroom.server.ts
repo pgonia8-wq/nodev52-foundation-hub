@@ -6,6 +6,7 @@ import { ProviderError } from '../../../backend/ai-teacher/provider';
 import { initialSafety, emergencyReply, SAFETY_POLICY_VERSION } from '../../../backend/ai-teacher/safety';
 import { normalizeMemory } from '../../../backend/ai-teacher/memory';
 import { lovableProvider } from './lovable-provider.server';
+import { agentInstructions, pickTeacher, type TeacherAgent, type TeacherAssignment } from '../../../backend/ai-teacher/agents';
 
 export type ClassroomInput = { studentId: string; subjectKey: string; sessionId: string | null; history: unknown; message: unknown; memory?: unknown };
 type Scope = { classroom_id: string; session_id: string; access_mode: 'suscripcion' | 'prueba_personal'; subject_name: string; level: string; grade: string; country: string; locale: string; is_minor: boolean; age: number; program: string };
@@ -28,7 +29,10 @@ export async function runClassroom(data: ClassroomInput, context: { supabase: Su
   const started = Date.now();
   const configured = await supabaseAdmin.from('admin_provider_config').select('teacher_model,enabled').eq('provider', 'lovable').maybeSingle();
   if (configured.error) return fail('error_interno');
-  const teacherModel = configured.data?.teacher_model ?? 'openai/gpt-6.1-sol';
+  const [agentsQ, assignQ] = await Promise.all([supabaseAdmin.from('ai_teacher_agents').select('id,name,persona,instructions,model,enabled').eq('enabled', true), supabaseAdmin.from('ai_teacher_assignments').select('agent_id,subject_stable_key,country,level,priority')]);
+  if (agentsQ.error || assignQ.error) return fail('error_interno');
+  const agent = pickTeacher((agentsQ.data ?? []) as TeacherAgent[], (assignQ.data ?? []) as TeacherAssignment[], { subject: data.subjectKey, country: s.country, level: s.level });
+  const teacherModel = agent?.model ?? configured.data?.teacher_model ?? 'openai/gpt-6.1-sol';
   const log = async (row: Record<string, unknown>) => {
     const r = await supabaseAdmin.from('ai_request_log').insert({ session_id: s.session_id, user_id: context.userId, provider: 'lovable', model: teacherModel, latency_ms: Date.now() - started, ...row } as never).select('id').single();
     if (r.error) throw new ProviderError(500, 'No se pudo registrar la solicitud de forma segura.');
@@ -51,7 +55,7 @@ export async function runClassroom(data: ClassroomInput, context: { supabase: Su
   const key = process.env['LOVABLE_API_KEY'];
   if (!key) return fail('error_interno', 'Falta configurar el servicio de IA.');
   const memory = normalizeMemory(data.memory);
-  const instructions = buildInstructions({ subjectName: s.subject_name, level: s.level, grade: s.grade, country: s.country, locale: s.locale, isMinor: s.is_minor, age: s.age, program: s.program, objective: memory.objective, lastTopic: memory.lastTopic });
+  const instructions = buildInstructions({ subjectName: s.subject_name, level: s.level, grade: s.grade, country: s.country, locale: s.locale, isMinor: s.is_minor, age: s.age, program: s.program, objective: memory.objective, lastTopic: memory.lastTopic }) + (agent ? '\n' + agentInstructions(agent) : '');
   const provider = lovableProvider(key, teacherModel);
   let emitted = false;
   for (let attempt = 0; ; attempt++) {
