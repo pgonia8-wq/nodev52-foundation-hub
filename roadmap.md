@@ -101,3 +101,7 @@ Fase 4 cerrada por el propietario el 26-nov-2026 con estos pendientes:
 
 # Roadmap — Fase 5
 - [ ] Recibir el documento de fase 05 del propietario.
+- [x] Documento de fase 05 recibido y conservado.
+- [x] Motor de puntuación independiente (7 pruebas).
+- [ ] Aprobar rúbrica v0 (umbrales propuestos).
+- [ ] Modelo de datos, evaluaciones periódicas, informes app/PDF, evolución, pruebas G5.
