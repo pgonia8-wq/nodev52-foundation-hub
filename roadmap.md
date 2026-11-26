@@ -123,3 +123,4 @@ Pendientes de fase 05:
 - [ ] Google Drive appDataFolder + exportación cifrada (bloqueado: credenciales de Google del propietario).
 - [ ] Drive del tutor para menores; recuperación de claves, migración, revocación.
 - [ ] Pruebas G6 completas y aprobación.
+- [ ] Copias del alumno en su propio Google Drive (conexión por alumno) y en iCloud (app iPhone/Mac).
