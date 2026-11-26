@@ -1,8 +1,11 @@
 # Roadmap — Fase 0 (Fundamentos)
 ## Integraciones de agentes — solicitud 26-nov-2026
-- [ ] MCP protegido con OAuth, consentimiento y lecturas limitadas a la cuenta del usuario.
-- [ ] Herramientas de navegador para consultar el estado visible y navegar por áreas autorizadas del panel.
-- [ ] Verificar catálogo MCP, consentimiento y regresiones; publicación requiere autorización del propietario.
+- [x] MCP protegido con OAuth, consentimiento y lecturas limitadas a la cuenta del usuario; catálogo extraído con dos herramientas.
+- [x] Herramientas de navegador para consultar métricas visibles y navegar por áreas autorizadas del panel; sin acciones administrativas.
+- [x] 99 pruebas aprobadas; metadata 200, llamadas sin autorización y sesiones normales rechazadas (401); consentimiento sin sesión conserva retorno y solicitudes inválidas muestran error.
+- [ ] Consentimiento positivo, aprobación/rechazo, errores de decisión y consultas con token OAuth — bloqueado en localhost: el proveedor exige el origen canónico autorizado; verificar en el sitio publicado sin alterar esa protección.
+- [ ] Registro de herramientas de navegador en sesión administrativa MFA — pendiente: Chromium de prueba no tiene WebMCP y el entorno no permite la sesión MFA positiva; conserva limitación G7.
+- [ ] Publicación — requiere autorización del propietario; no se publicó la app.
 ## Ajustes solicitados 25-nov-2026
 - [x] Fuentes por país sin sustituciones extranjeras; conservar todas las referencias documentadas.
 - [x] Búsqueda visible de materias por nombre, respetando nivel y año.
