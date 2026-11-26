@@ -31,6 +31,7 @@ import { Route as AuthenticatedEvaluarRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedInformesRouteImport } from './routes/_authenticated/informes'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
 import { Route as AuthenticatedTarifasRouteImport } from './routes/_authenticated/tarifas'
+import { Route as ApiPublicMobileRouteImport } from './routes/api/public/mobile'
 import { Route as ApiPublicTeacherRouteImport } from './routes/api/public/teacher'
 import { Route as ApiPublicVoiceSpeakRouteImport } from './routes/api/public/voice-speak'
 import { Route as ApiPublicVoiceTranscribeRouteImport } from './routes/api/public/voice-transcribe'
@@ -145,6 +146,11 @@ const AuthenticatedTarifasRoute = AuthenticatedTarifasRouteImport.update({
   path: '/tarifas',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const ApiPublicMobileRoute = ApiPublicMobileRouteImport.update({
+  id: '/api/public/mobile',
+  path: '/api/public/mobile',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicTeacherRoute = ApiPublicTeacherRouteImport.update({
   id: '/api/public/teacher',
   path: '/api/public/teacher',
@@ -184,6 +190,7 @@ export interface FileRoutesByFullPath {
   '/informes': typeof AuthenticatedInformesRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/tarifas': typeof AuthenticatedTarifasRoute
+  '/api/public/mobile': typeof ApiPublicMobileRoute
   '/api/public/teacher': typeof ApiPublicTeacherRoute
   '/api/public/voice-speak': typeof ApiPublicVoiceSpeakRoute
   '/api/public/voice-transcribe': typeof ApiPublicVoiceTranscribeRoute
@@ -210,6 +217,7 @@ export interface FileRoutesByTo {
   '/informes': typeof AuthenticatedInformesRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/tarifas': typeof AuthenticatedTarifasRoute
+  '/api/public/mobile': typeof ApiPublicMobileRoute
   '/api/public/teacher': typeof ApiPublicTeacherRoute
   '/api/public/voice-speak': typeof ApiPublicVoiceSpeakRoute
   '/api/public/voice-transcribe': typeof ApiPublicVoiceTranscribeRoute
@@ -238,6 +246,7 @@ export interface FileRoutesById {
   '/_authenticated/informes': typeof AuthenticatedInformesRoute
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
   '/_authenticated/tarifas': typeof AuthenticatedTarifasRoute
+  '/api/public/mobile': typeof ApiPublicMobileRoute
   '/api/public/teacher': typeof ApiPublicTeacherRoute
   '/api/public/voice-speak': typeof ApiPublicVoiceSpeakRoute
   '/api/public/voice-transcribe': typeof ApiPublicVoiceTranscribeRoute
@@ -266,6 +275,7 @@ export interface FileRouteTypes {
     | '/informes'
     | '/onboarding'
     | '/tarifas'
+    | '/api/public/mobile'
     | '/api/public/teacher'
     | '/api/public/voice-speak'
     | '/api/public/voice-transcribe'
@@ -292,6 +302,7 @@ export interface FileRouteTypes {
     | '/informes'
     | '/onboarding'
     | '/tarifas'
+    | '/api/public/mobile'
     | '/api/public/teacher'
     | '/api/public/voice-speak'
     | '/api/public/voice-transcribe'
@@ -319,6 +330,7 @@ export interface FileRouteTypes {
     | '/_authenticated/informes'
     | '/_authenticated/onboarding'
     | '/_authenticated/tarifas'
+    | '/api/public/mobile'
     | '/api/public/teacher'
     | '/api/public/voice-speak'
     | '/api/public/voice-transcribe'
@@ -336,6 +348,7 @@ export interface RootRouteChildren {
   PanelRoute: typeof PanelRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SincronizacionRoute: typeof SincronizacionRoute
+  ApiPublicMobileRoute: typeof ApiPublicMobileRoute
   ApiPublicTeacherRoute: typeof ApiPublicTeacherRoute
   ApiPublicVoiceSpeakRoute: typeof ApiPublicVoiceSpeakRoute
   ApiPublicVoiceTranscribeRoute: typeof ApiPublicVoiceTranscribeRoute
@@ -497,6 +510,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTarifasRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/api/public/mobile': {
+      id: '/api/public/mobile'
+      path: '/api/public/mobile'
+      fullPath: '/api/public/mobile'
+      preLoaderRoute: typeof ApiPublicMobileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/teacher': {
       id: '/api/public/teacher'
       path: '/api/public/teacher'
@@ -565,6 +585,7 @@ const rootRouteChildren: RootRouteChildren = {
   PanelRoute: PanelRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SincronizacionRoute: SincronizacionRoute,
+  ApiPublicMobileRoute: ApiPublicMobileRoute,
   ApiPublicTeacherRoute: ApiPublicTeacherRoute,
   ApiPublicVoiceSpeakRoute: ApiPublicVoiceSpeakRoute,
   ApiPublicVoiceTranscribeRoute: ApiPublicVoiceTranscribeRoute,
