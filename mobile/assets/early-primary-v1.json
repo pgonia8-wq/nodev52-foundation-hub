@@ -1,0 +1,1426 @@
+{
+  "version": 1,
+  "status": "orientative-adaptive",
+  "weeksPerPath": 32,
+  "paths": [
+    {
+      "subjectKey": "PRI-MAT-01",
+      "grade": 1,
+      "area": "math",
+      "weeks": [
+        {
+          "id": "PRI-MAT-01-W01",
+          "week": 1,
+          "unit": 1,
+          "title": "Nuestro patio",
+          "goal": "Ubicar arriba/abajo y dentro/fuera",
+          "stage": "Exploramos",
+          "resource": "patio",
+          "activities": [
+            {
+              "id": "listen",
+              "prompt": "Toca el sol que está arriba.",
+              "promptPt": "Toque no sol que está em cima.",
+              "targets": [
+                "sun"
+              ],
+              "kind": "select"
+            },
+            {
+              "id": "paint",
+              "prompt": "Elige un color y pinta la casa.",
+              "promptPt": "Escolha uma cor e pinte a casa.",
+              "targets": [
+                "house"
+              ],
+              "kind": "paint"
+            },
+            {
+              "id": "tell",
+              "prompt": "Toca la planta que está abajo.",
+              "promptPt": "Toque na planta que está embaixo.",
+              "targets": [
+                "plant"
+              ],
+              "kind": "select"
+            }
+          ]
+        },
+        {
+          "id": "PRI-MAT-01-W02",
+          "week": 2,
+          "unit": 1,
+          "title": "Nuestro patio",
+          "goal": "Ubicar arriba/abajo y dentro/fuera",
+          "stage": "Practicamos con apoyo",
+          "resource": "patio",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-01-W03",
+          "week": 3,
+          "unit": 1,
+          "title": "Nuestro patio",
+          "goal": "Ubicar arriba/abajo y dentro/fuera",
+          "stage": "Aplicamos",
+          "resource": "patio",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-01-W04",
+          "week": 4,
+          "unit": 1,
+          "title": "Nuestro patio",
+          "goal": "Ubicar arriba/abajo y dentro/fuera",
+          "stage": "Volvemos a comprobar",
+          "resource": "patio",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-01-W05",
+          "week": 5,
+          "unit": 2,
+          "title": "Comparar y ordenar",
+          "goal": "Comparar tamaños y formar colecciones",
+          "stage": "Exploramos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-01-W06",
+          "week": 6,
+          "unit": 2,
+          "title": "Comparar y ordenar",
+          "goal": "Comparar tamaños y formar colecciones",
+          "stage": "Practicamos con apoyo",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-01-W07",
+          "week": 7,
+          "unit": 2,
+          "title": "Comparar y ordenar",
+          "goal": "Comparar tamaños y formar colecciones",
+          "stage": "Aplicamos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-01-W08",
+          "week": 8,
+          "unit": 2,
+          "title": "Comparar y ordenar",
+          "goal": "Comparar tamaños y formar colecciones",
+          "stage": "Volvemos a comprobar",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-01-W09",
+          "week": 9,
+          "unit": 3,
+          "title": "Contar hasta cinco",
+          "goal": "Relacionar objetos y cantidades 0–5",
+          "stage": "Exploramos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-01-W10",
+          "week": 10,
+          "unit": 3,
+          "title": "Contar hasta cinco",
+          "goal": "Relacionar objetos y cantidades 0–5",
+          "stage": "Practicamos con apoyo",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-01-W11",
+          "week": 11,
+          "unit": 3,
+          "title": "Contar hasta cinco",
+          "goal": "Relacionar objetos y cantidades 0–5",
+          "stage": "Aplicamos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-01-W12",
+          "week": 12,
+          "unit": 3,
+          "title": "Contar hasta cinco",
+          "goal": "Relacionar objetos y cantidades 0–5",
+          "stage": "Volvemos a comprobar",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-01-W13",
+          "week": 13,
+          "unit": 4,
+          "title": "Contar hasta diez",
+          "goal": "Contar, comparar y descomponer 0–10",
+          "stage": "Exploramos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-01-W14",
+          "week": 14,
+          "unit": 4,
+          "title": "Contar hasta diez",
+          "goal": "Contar, comparar y descomponer 0–10",
+          "stage": "Practicamos con apoyo",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-01-W15",
+          "week": 15,
+          "unit": 4,
+          "title": "Contar hasta diez",
+          "goal": "Contar, comparar y descomponer 0–10",
+          "stage": "Aplicamos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-01-W16",
+          "week": 16,
+          "unit": 4,
+          "title": "Contar hasta diez",
+          "goal": "Contar, comparar y descomponer 0–10",
+          "stage": "Volvemos a comprobar",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-01-W17",
+          "week": 17,
+          "unit": 5,
+          "title": "Juntar y separar",
+          "goal": "Representar sumas concretas hasta 10",
+          "stage": "Exploramos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-01-W18",
+          "week": 18,
+          "unit": 5,
+          "title": "Juntar y separar",
+          "goal": "Representar sumas concretas hasta 10",
+          "stage": "Practicamos con apoyo",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-01-W19",
+          "week": 19,
+          "unit": 5,
+          "title": "Juntar y separar",
+          "goal": "Representar sumas concretas hasta 10",
+          "stage": "Aplicamos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-01-W20",
+          "week": 20,
+          "unit": 5,
+          "title": "Juntar y separar",
+          "goal": "Representar sumas concretas hasta 10",
+          "stage": "Volvemos a comprobar",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-01-W21",
+          "week": 21,
+          "unit": 6,
+          "title": "Quitar y completar",
+          "goal": "Representar restas concretas hasta 10",
+          "stage": "Exploramos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-01-W22",
+          "week": 22,
+          "unit": 6,
+          "title": "Quitar y completar",
+          "goal": "Representar restas concretas hasta 10",
+          "stage": "Practicamos con apoyo",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-01-W23",
+          "week": 23,
+          "unit": 6,
+          "title": "Quitar y completar",
+          "goal": "Representar restas concretas hasta 10",
+          "stage": "Aplicamos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-01-W24",
+          "week": 24,
+          "unit": 6,
+          "title": "Quitar y completar",
+          "goal": "Representar restas concretas hasta 10",
+          "stage": "Volvemos a comprobar",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-01-W25",
+          "week": 25,
+          "unit": 7,
+          "title": "Una decena y unidades",
+          "goal": "Agrupar cantidades de 11 a 20",
+          "stage": "Exploramos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-01-W26",
+          "week": 26,
+          "unit": 7,
+          "title": "Una decena y unidades",
+          "goal": "Agrupar cantidades de 11 a 20",
+          "stage": "Practicamos con apoyo",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-01-W27",
+          "week": 27,
+          "unit": 7,
+          "title": "Una decena y unidades",
+          "goal": "Agrupar cantidades de 11 a 20",
+          "stage": "Aplicamos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-01-W28",
+          "week": 28,
+          "unit": 7,
+          "title": "Una decena y unidades",
+          "goal": "Agrupar cantidades de 11 a 20",
+          "stage": "Volvemos a comprobar",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-01-W29",
+          "week": 29,
+          "unit": 8,
+          "title": "Formas y medidas",
+          "goal": "Explorar formas, longitudes y problemas del entorno",
+          "stage": "Exploramos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-01-W30",
+          "week": 30,
+          "unit": 8,
+          "title": "Formas y medidas",
+          "goal": "Explorar formas, longitudes y problemas del entorno",
+          "stage": "Practicamos con apoyo",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-01-W31",
+          "week": 31,
+          "unit": 8,
+          "title": "Formas y medidas",
+          "goal": "Explorar formas, longitudes y problemas del entorno",
+          "stage": "Aplicamos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-01-W32",
+          "week": 32,
+          "unit": 8,
+          "title": "Formas y medidas",
+          "goal": "Explorar formas, longitudes y problemas del entorno",
+          "stage": "Volvemos a comprobar",
+          "resource": "pending-editorial",
+          "activities": []
+        }
+      ]
+    },
+    {
+      "subjectKey": "PRI-LEN-01",
+      "grade": 1,
+      "area": "language",
+      "weeks": [
+        {
+          "id": "PRI-LEN-01-W01",
+          "week": 1,
+          "unit": 1,
+          "title": "Escucho y descubro",
+          "goal": "Escuchar, nombrar y distinguir sonidos del entorno",
+          "stage": "Exploramos",
+          "resource": "patio",
+          "activities": [
+            {
+              "id": "listen",
+              "prompt": "Escucha y toca al perro.",
+              "promptPt": "Ouça e toque no cachorro.",
+              "targets": [
+                "dog"
+              ],
+              "kind": "select"
+            },
+            {
+              "id": "paint",
+              "prompt": "Elige un color y pinta el árbol. Luego nómbralo en voz alta.",
+              "promptPt": "Escolha uma cor e pinte a árvore. Depois diga seu nome.",
+              "targets": [
+                "tree"
+              ],
+              "kind": "paint"
+            },
+            {
+              "id": "tell",
+              "prompt": "Cuenta qué hace el perro en el patio.",
+              "promptPt": "Conte o que o cachorro faz no quintal.",
+              "targets": [],
+              "kind": "oral"
+            }
+          ]
+        },
+        {
+          "id": "PRI-LEN-01-W02",
+          "week": 2,
+          "unit": 1,
+          "title": "Escucho y descubro",
+          "goal": "Escuchar, nombrar y distinguir sonidos del entorno",
+          "stage": "Practicamos con apoyo",
+          "resource": "patio",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-01-W03",
+          "week": 3,
+          "unit": 1,
+          "title": "Escucho y descubro",
+          "goal": "Escuchar, nombrar y distinguir sonidos del entorno",
+          "stage": "Aplicamos",
+          "resource": "patio",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-01-W04",
+          "week": 4,
+          "unit": 1,
+          "title": "Escucho y descubro",
+          "goal": "Escuchar, nombrar y distinguir sonidos del entorno",
+          "stage": "Volvemos a comprobar",
+          "resource": "patio",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-01-W05",
+          "week": 5,
+          "unit": 2,
+          "title": "Palabras que suenan",
+          "goal": "Identificar rimas y separar sílabas oralmente",
+          "stage": "Exploramos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-01-W06",
+          "week": 6,
+          "unit": 2,
+          "title": "Palabras que suenan",
+          "goal": "Identificar rimas y separar sílabas oralmente",
+          "stage": "Practicamos con apoyo",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-01-W07",
+          "week": 7,
+          "unit": 2,
+          "title": "Palabras que suenan",
+          "goal": "Identificar rimas y separar sílabas oralmente",
+          "stage": "Aplicamos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-01-W08",
+          "week": 8,
+          "unit": 2,
+          "title": "Palabras que suenan",
+          "goal": "Identificar rimas y separar sílabas oralmente",
+          "stage": "Volvemos a comprobar",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-01-W09",
+          "week": 9,
+          "unit": 3,
+          "title": "Vocales con imágenes",
+          "goal": "Relacionar vocales con sonidos e imágenes",
+          "stage": "Exploramos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-01-W10",
+          "week": 10,
+          "unit": 3,
+          "title": "Vocales con imágenes",
+          "goal": "Relacionar vocales con sonidos e imágenes",
+          "stage": "Practicamos con apoyo",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-01-W11",
+          "week": 11,
+          "unit": 3,
+          "title": "Vocales con imágenes",
+          "goal": "Relacionar vocales con sonidos e imágenes",
+          "stage": "Aplicamos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-01-W12",
+          "week": 12,
+          "unit": 3,
+          "title": "Vocales con imágenes",
+          "goal": "Relacionar vocales con sonidos e imágenes",
+          "stage": "Volvemos a comprobar",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-01-W13",
+          "week": 13,
+          "unit": 4,
+          "title": "Sonidos y letras",
+          "goal": "Relacionar sonidos frecuentes con letras M P S L T",
+          "stage": "Exploramos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-01-W14",
+          "week": 14,
+          "unit": 4,
+          "title": "Sonidos y letras",
+          "goal": "Relacionar sonidos frecuentes con letras M P S L T",
+          "stage": "Practicamos con apoyo",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-01-W15",
+          "week": 15,
+          "unit": 4,
+          "title": "Sonidos y letras",
+          "goal": "Relacionar sonidos frecuentes con letras M P S L T",
+          "stage": "Aplicamos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-01-W16",
+          "week": 16,
+          "unit": 4,
+          "title": "Sonidos y letras",
+          "goal": "Relacionar sonidos frecuentes con letras M P S L T",
+          "stage": "Volvemos a comprobar",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-01-W17",
+          "week": 17,
+          "unit": 5,
+          "title": "Construimos palabras",
+          "goal": "Combinar sonidos para leer palabras con apoyo",
+          "stage": "Exploramos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-01-W18",
+          "week": 18,
+          "unit": 5,
+          "title": "Construimos palabras",
+          "goal": "Combinar sonidos para leer palabras con apoyo",
+          "stage": "Practicamos con apoyo",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-01-W19",
+          "week": 19,
+          "unit": 5,
+          "title": "Construimos palabras",
+          "goal": "Combinar sonidos para leer palabras con apoyo",
+          "stage": "Aplicamos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-01-W20",
+          "week": 20,
+          "unit": 5,
+          "title": "Construimos palabras",
+          "goal": "Combinar sonidos para leer palabras con apoyo",
+          "stage": "Volvemos a comprobar",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-01-W21",
+          "week": 21,
+          "unit": 6,
+          "title": "Leo acompañado",
+          "goal": "Comprender palabras y frases ilustradas",
+          "stage": "Exploramos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-01-W22",
+          "week": 22,
+          "unit": 6,
+          "title": "Leo acompañado",
+          "goal": "Comprender palabras y frases ilustradas",
+          "stage": "Practicamos con apoyo",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-01-W23",
+          "week": 23,
+          "unit": 6,
+          "title": "Leo acompañado",
+          "goal": "Comprender palabras y frases ilustradas",
+          "stage": "Aplicamos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-01-W24",
+          "week": 24,
+          "unit": 6,
+          "title": "Leo acompañado",
+          "goal": "Comprender palabras y frases ilustradas",
+          "stage": "Volvemos a comprobar",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-01-W25",
+          "week": 25,
+          "unit": 7,
+          "title": "Cuento lo que sucede",
+          "goal": "Ordenar escenas y narrar oralmente",
+          "stage": "Exploramos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-01-W26",
+          "week": 26,
+          "unit": 7,
+          "title": "Cuento lo que sucede",
+          "goal": "Ordenar escenas y narrar oralmente",
+          "stage": "Practicamos con apoyo",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-01-W27",
+          "week": 27,
+          "unit": 7,
+          "title": "Cuento lo que sucede",
+          "goal": "Ordenar escenas y narrar oralmente",
+          "stage": "Aplicamos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-01-W28",
+          "week": 28,
+          "unit": 7,
+          "title": "Cuento lo que sucede",
+          "goal": "Ordenar escenas y narrar oralmente",
+          "stage": "Volvemos a comprobar",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-01-W29",
+          "week": 29,
+          "unit": 8,
+          "title": "Pequeñas historias",
+          "goal": "Leer acompañado y producir mensajes con apoyo",
+          "stage": "Exploramos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-01-W30",
+          "week": 30,
+          "unit": 8,
+          "title": "Pequeñas historias",
+          "goal": "Leer acompañado y producir mensajes con apoyo",
+          "stage": "Practicamos con apoyo",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-01-W31",
+          "week": 31,
+          "unit": 8,
+          "title": "Pequeñas historias",
+          "goal": "Leer acompañado y producir mensajes con apoyo",
+          "stage": "Aplicamos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-01-W32",
+          "week": 32,
+          "unit": 8,
+          "title": "Pequeñas historias",
+          "goal": "Leer acompañado y producir mensajes con apoyo",
+          "stage": "Volvemos a comprobar",
+          "resource": "pending-editorial",
+          "activities": []
+        }
+      ]
+    },
+    {
+      "subjectKey": "PRI-MAT-02",
+      "grade": 2,
+      "area": "math",
+      "weeks": [
+        {
+          "id": "PRI-MAT-02-W01",
+          "week": 1,
+          "unit": 1,
+          "title": "Colecciones y decenas",
+          "goal": "Revisar cantidades y agrupaciones hasta 20",
+          "stage": "Exploramos",
+          "resource": "patio",
+          "activities": [
+            {
+              "id": "listen",
+              "prompt": "Toca uno por uno los tres pájaros.",
+              "promptPt": "Toque um a um os três pássaros.",
+              "targets": [
+                "bird1",
+                "bird2",
+                "bird3"
+              ],
+              "kind": "select"
+            },
+            {
+              "id": "paint",
+              "prompt": "Elige un color y pinta la casa.",
+              "promptPt": "Escolha uma cor e pinte a casa.",
+              "targets": [
+                "house"
+              ],
+              "kind": "paint"
+            },
+            {
+              "id": "tell",
+              "prompt": "Toca los dos árboles; después compara con los tres pájaros.",
+              "promptPt": "Toque nas duas árvores; depois compare com os três pássaros.",
+              "targets": [
+                "tree",
+                "tree2"
+              ],
+              "kind": "select"
+            }
+          ]
+        },
+        {
+          "id": "PRI-MAT-02-W02",
+          "week": 2,
+          "unit": 1,
+          "title": "Colecciones y decenas",
+          "goal": "Revisar cantidades y agrupaciones hasta 20",
+          "stage": "Practicamos con apoyo",
+          "resource": "patio",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-02-W03",
+          "week": 3,
+          "unit": 1,
+          "title": "Colecciones y decenas",
+          "goal": "Revisar cantidades y agrupaciones hasta 20",
+          "stage": "Aplicamos",
+          "resource": "patio",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-02-W04",
+          "week": 4,
+          "unit": 1,
+          "title": "Colecciones y decenas",
+          "goal": "Revisar cantidades y agrupaciones hasta 20",
+          "stage": "Volvemos a comprobar",
+          "resource": "patio",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-02-W05",
+          "week": 5,
+          "unit": 2,
+          "title": "Números hasta cien",
+          "goal": "Componer decenas y unidades hasta 100",
+          "stage": "Exploramos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-02-W06",
+          "week": 6,
+          "unit": 2,
+          "title": "Números hasta cien",
+          "goal": "Componer decenas y unidades hasta 100",
+          "stage": "Practicamos con apoyo",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-02-W07",
+          "week": 7,
+          "unit": 2,
+          "title": "Números hasta cien",
+          "goal": "Componer decenas y unidades hasta 100",
+          "stage": "Aplicamos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-02-W08",
+          "week": 8,
+          "unit": 2,
+          "title": "Números hasta cien",
+          "goal": "Componer decenas y unidades hasta 100",
+          "stage": "Volvemos a comprobar",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-02-W09",
+          "week": 9,
+          "unit": 3,
+          "title": "Sumamos con objetos",
+          "goal": "Sumar y explicar estrategias con material visual",
+          "stage": "Exploramos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-02-W10",
+          "week": 10,
+          "unit": 3,
+          "title": "Sumamos con objetos",
+          "goal": "Sumar y explicar estrategias con material visual",
+          "stage": "Practicamos con apoyo",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-02-W11",
+          "week": 11,
+          "unit": 3,
+          "title": "Sumamos con objetos",
+          "goal": "Sumar y explicar estrategias con material visual",
+          "stage": "Aplicamos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-02-W12",
+          "week": 12,
+          "unit": 3,
+          "title": "Sumamos con objetos",
+          "goal": "Sumar y explicar estrategias con material visual",
+          "stage": "Volvemos a comprobar",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-02-W13",
+          "week": 13,
+          "unit": 4,
+          "title": "Restamos con objetos",
+          "goal": "Restar, comparar y comprobar resultados",
+          "stage": "Exploramos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-02-W14",
+          "week": 14,
+          "unit": 4,
+          "title": "Restamos con objetos",
+          "goal": "Restar, comparar y comprobar resultados",
+          "stage": "Practicamos con apoyo",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-02-W15",
+          "week": 15,
+          "unit": 4,
+          "title": "Restamos con objetos",
+          "goal": "Restar, comparar y comprobar resultados",
+          "stage": "Aplicamos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-02-W16",
+          "week": 16,
+          "unit": 4,
+          "title": "Restamos con objetos",
+          "goal": "Restar, comparar y comprobar resultados",
+          "stage": "Volvemos a comprobar",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-02-W17",
+          "week": 17,
+          "unit": 5,
+          "title": "Agrupamos y repartimos",
+          "goal": "Explorar grupos iguales y reparto concreto",
+          "stage": "Exploramos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-02-W18",
+          "week": 18,
+          "unit": 5,
+          "title": "Agrupamos y repartimos",
+          "goal": "Explorar grupos iguales y reparto concreto",
+          "stage": "Practicamos con apoyo",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-02-W19",
+          "week": 19,
+          "unit": 5,
+          "title": "Agrupamos y repartimos",
+          "goal": "Explorar grupos iguales y reparto concreto",
+          "stage": "Aplicamos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-02-W20",
+          "week": 20,
+          "unit": 5,
+          "title": "Agrupamos y repartimos",
+          "goal": "Explorar grupos iguales y reparto concreto",
+          "stage": "Volvemos a comprobar",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-02-W21",
+          "week": 21,
+          "unit": 6,
+          "title": "Medimos nuestro entorno",
+          "goal": "Comparar longitud, capacidad y tiempo",
+          "stage": "Exploramos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-02-W22",
+          "week": 22,
+          "unit": 6,
+          "title": "Medimos nuestro entorno",
+          "goal": "Comparar longitud, capacidad y tiempo",
+          "stage": "Practicamos con apoyo",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-02-W23",
+          "week": 23,
+          "unit": 6,
+          "title": "Medimos nuestro entorno",
+          "goal": "Comparar longitud, capacidad y tiempo",
+          "stage": "Aplicamos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-02-W24",
+          "week": 24,
+          "unit": 6,
+          "title": "Medimos nuestro entorno",
+          "goal": "Comparar longitud, capacidad y tiempo",
+          "stage": "Volvemos a comprobar",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-02-W25",
+          "week": 25,
+          "unit": 7,
+          "title": "Centenas con apoyo",
+          "goal": "Explorar centenas según preparación demostrada",
+          "stage": "Exploramos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-02-W26",
+          "week": 26,
+          "unit": 7,
+          "title": "Centenas con apoyo",
+          "goal": "Explorar centenas según preparación demostrada",
+          "stage": "Practicamos con apoyo",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-02-W27",
+          "week": 27,
+          "unit": 7,
+          "title": "Centenas con apoyo",
+          "goal": "Explorar centenas según preparación demostrada",
+          "stage": "Aplicamos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-02-W28",
+          "week": 28,
+          "unit": 7,
+          "title": "Centenas con apoyo",
+          "goal": "Explorar centenas según preparación demostrada",
+          "stage": "Volvemos a comprobar",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-02-W29",
+          "week": 29,
+          "unit": 8,
+          "title": "Problemas y datos",
+          "goal": "Interpretar tablas sencillas y resolver problemas",
+          "stage": "Exploramos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-02-W30",
+          "week": 30,
+          "unit": 8,
+          "title": "Problemas y datos",
+          "goal": "Interpretar tablas sencillas y resolver problemas",
+          "stage": "Practicamos con apoyo",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-02-W31",
+          "week": 31,
+          "unit": 8,
+          "title": "Problemas y datos",
+          "goal": "Interpretar tablas sencillas y resolver problemas",
+          "stage": "Aplicamos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-MAT-02-W32",
+          "week": 32,
+          "unit": 8,
+          "title": "Problemas y datos",
+          "goal": "Interpretar tablas sencillas y resolver problemas",
+          "stage": "Volvemos a comprobar",
+          "resource": "pending-editorial",
+          "activities": []
+        }
+      ]
+    },
+    {
+      "subjectKey": "PRI-LEN-02",
+      "grade": 2,
+      "area": "language",
+      "weeks": [
+        {
+          "id": "PRI-LEN-02-W01",
+          "week": 1,
+          "unit": 1,
+          "title": "Una escena, una historia",
+          "goal": "Describir escenas y comprender frases",
+          "stage": "Exploramos",
+          "resource": "patio",
+          "activities": [
+            {
+              "id": "listen",
+              "prompt": "Escucha y toca al perro.",
+              "promptPt": "Ouça e toque no cachorro.",
+              "targets": [
+                "dog"
+              ],
+              "kind": "select"
+            },
+            {
+              "id": "paint",
+              "prompt": "Elige un color y pinta el árbol. Luego nómbralo en voz alta.",
+              "promptPt": "Escolha uma cor e pinte a árvore. Depois diga seu nome.",
+              "targets": [
+                "tree"
+              ],
+              "kind": "paint"
+            },
+            {
+              "id": "tell",
+              "prompt": "Cuenta qué hace el perro en el patio.",
+              "promptPt": "Conte o que o cachorro faz no quintal.",
+              "targets": [],
+              "kind": "oral"
+            }
+          ]
+        },
+        {
+          "id": "PRI-LEN-02-W02",
+          "week": 2,
+          "unit": 1,
+          "title": "Una escena, una historia",
+          "goal": "Describir escenas y comprender frases",
+          "stage": "Practicamos con apoyo",
+          "resource": "patio",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-02-W03",
+          "week": 3,
+          "unit": 1,
+          "title": "Una escena, una historia",
+          "goal": "Describir escenas y comprender frases",
+          "stage": "Aplicamos",
+          "resource": "patio",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-02-W04",
+          "week": 4,
+          "unit": 1,
+          "title": "Una escena, una historia",
+          "goal": "Describir escenas y comprender frases",
+          "stage": "Volvemos a comprobar",
+          "resource": "patio",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-02-W05",
+          "week": 5,
+          "unit": 2,
+          "title": "Sonidos y lectura",
+          "goal": "Consolidar correspondencias entre sonidos y letras",
+          "stage": "Exploramos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-02-W06",
+          "week": 6,
+          "unit": 2,
+          "title": "Sonidos y lectura",
+          "goal": "Consolidar correspondencias entre sonidos y letras",
+          "stage": "Practicamos con apoyo",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-02-W07",
+          "week": 7,
+          "unit": 2,
+          "title": "Sonidos y lectura",
+          "goal": "Consolidar correspondencias entre sonidos y letras",
+          "stage": "Aplicamos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-02-W08",
+          "week": 8,
+          "unit": 2,
+          "title": "Sonidos y lectura",
+          "goal": "Consolidar correspondencias entre sonidos y letras",
+          "stage": "Volvemos a comprobar",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-02-W09",
+          "week": 9,
+          "unit": 3,
+          "title": "Palabras más complejas",
+          "goal": "Leer sílabas trabadas con apoyo gradual",
+          "stage": "Exploramos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-02-W10",
+          "week": 10,
+          "unit": 3,
+          "title": "Palabras más complejas",
+          "goal": "Leer sílabas trabadas con apoyo gradual",
+          "stage": "Practicamos con apoyo",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-02-W11",
+          "week": 11,
+          "unit": 3,
+          "title": "Palabras más complejas",
+          "goal": "Leer sílabas trabadas con apoyo gradual",
+          "stage": "Aplicamos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-02-W12",
+          "week": 12,
+          "unit": 3,
+          "title": "Palabras más complejas",
+          "goal": "Leer sílabas trabadas con apoyo gradual",
+          "stage": "Volvemos a comprobar",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-02-W13",
+          "week": 13,
+          "unit": 4,
+          "title": "Frases con sentido",
+          "goal": "Ordenar palabras y usar mayúscula y punto",
+          "stage": "Exploramos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-02-W14",
+          "week": 14,
+          "unit": 4,
+          "title": "Frases con sentido",
+          "goal": "Ordenar palabras y usar mayúscula y punto",
+          "stage": "Practicamos con apoyo",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-02-W15",
+          "week": 15,
+          "unit": 4,
+          "title": "Frases con sentido",
+          "goal": "Ordenar palabras y usar mayúscula y punto",
+          "stage": "Aplicamos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-02-W16",
+          "week": 16,
+          "unit": 4,
+          "title": "Frases con sentido",
+          "goal": "Ordenar palabras y usar mayúscula y punto",
+          "stage": "Volvemos a comprobar",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-02-W17",
+          "week": 17,
+          "unit": 5,
+          "title": "Leo y comprendo",
+          "goal": "Reconocer personajes, acciones y secuencia",
+          "stage": "Exploramos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-02-W18",
+          "week": 18,
+          "unit": 5,
+          "title": "Leo y comprendo",
+          "goal": "Reconocer personajes, acciones y secuencia",
+          "stage": "Practicamos con apoyo",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-02-W19",
+          "week": 19,
+          "unit": 5,
+          "title": "Leo y comprendo",
+          "goal": "Reconocer personajes, acciones y secuencia",
+          "stage": "Aplicamos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-02-W20",
+          "week": 20,
+          "unit": 5,
+          "title": "Leo y comprendo",
+          "goal": "Reconocer personajes, acciones y secuencia",
+          "stage": "Volvemos a comprobar",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-02-W21",
+          "week": 21,
+          "unit": 6,
+          "title": "Pregunto y explico",
+          "goal": "Comprender textos informativos breves",
+          "stage": "Exploramos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-02-W22",
+          "week": 22,
+          "unit": 6,
+          "title": "Pregunto y explico",
+          "goal": "Comprender textos informativos breves",
+          "stage": "Practicamos con apoyo",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-02-W23",
+          "week": 23,
+          "unit": 6,
+          "title": "Pregunto y explico",
+          "goal": "Comprender textos informativos breves",
+          "stage": "Aplicamos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-02-W24",
+          "week": 24,
+          "unit": 6,
+          "title": "Pregunto y explico",
+          "goal": "Comprender textos informativos breves",
+          "stage": "Volvemos a comprobar",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-02-W25",
+          "week": 25,
+          "unit": 7,
+          "title": "Escribo acompañado",
+          "goal": "Planificar mensajes y revisar con ayuda",
+          "stage": "Exploramos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-02-W26",
+          "week": 26,
+          "unit": 7,
+          "title": "Escribo acompañado",
+          "goal": "Planificar mensajes y revisar con ayuda",
+          "stage": "Practicamos con apoyo",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-02-W27",
+          "week": 27,
+          "unit": 7,
+          "title": "Escribo acompañado",
+          "goal": "Planificar mensajes y revisar con ayuda",
+          "stage": "Aplicamos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-02-W28",
+          "week": 28,
+          "unit": 7,
+          "title": "Escribo acompañado",
+          "goal": "Planificar mensajes y revisar con ayuda",
+          "stage": "Volvemos a comprobar",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-02-W29",
+          "week": 29,
+          "unit": 8,
+          "title": "Comparto historias",
+          "goal": "Crear y contar historias ilustradas",
+          "stage": "Exploramos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-02-W30",
+          "week": 30,
+          "unit": 8,
+          "title": "Comparto historias",
+          "goal": "Crear y contar historias ilustradas",
+          "stage": "Practicamos con apoyo",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-02-W31",
+          "week": 31,
+          "unit": 8,
+          "title": "Comparto historias",
+          "goal": "Crear y contar historias ilustradas",
+          "stage": "Aplicamos",
+          "resource": "pending-editorial",
+          "activities": []
+        },
+        {
+          "id": "PRI-LEN-02-W32",
+          "week": 32,
+          "unit": 8,
+          "title": "Comparto historias",
+          "goal": "Crear y contar historias ilustradas",
+          "stage": "Volvemos a comprobar",
+          "resource": "pending-editorial",
+          "activities": []
+        }
+      ]
+    }
+  ]
+}

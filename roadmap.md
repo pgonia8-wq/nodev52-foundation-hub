@@ -1,3 +1,9 @@
+# Aula visual infantil — solicitud 27-nov-2026
+- [ ] Secuencia anual orientativa de Lengua y Matemáticas para primero y segundo; avance adaptado, no automático por calendario.
+- [ ] Primera unidad interactiva en aula web y Flutter, con colores, ilustraciones y voz existente.
+- [ ] Contexto de actividad conectado al profesor, persistencia cifrada y pruebas.
+- [ ] Videos con selección/licencia verificada y pocas experiencias 3D — siguiente entrega, no incluidos en esta primera unidad.
+
 # Solicitud 26-nov-2026 — superusuario, compra guiada y pagos
 - [x] Acceso total de pruebas para pgonia8@gmail.com (cualquier materia/nivel, sin pago).
 - [x] Primaria/secundaria: solo materias del año exacto (web, servidor).

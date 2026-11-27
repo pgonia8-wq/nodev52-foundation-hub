@@ -11,6 +11,7 @@ import { streamClassroom } from "@/lib/ai-teacher/stream-client";
 import { completeActivity } from "../../../backend/ai-teacher/memory";
 import { useAuth } from "@/hooks/useAuth";
 import { MicButton, SpeakButton, playSpeech } from "@/lib/voice/VoiceControls";
+import { PrimaryLesson } from '@/components/learning/PrimaryLesson';
 
 type Search = { student: string; subject: string };
 export const Route = createFileRoute("/_authenticated/aula-ia")({
@@ -73,6 +74,7 @@ function Page() {
   };
 
   return <AppShell title="Aula" back prototype={false}>
+    <PrimaryLesson subjectKey={subject} studentId={student} state={vault.record.memory.visual} disabled={busy} onChange={visual => void persist({...vault.record, memory: {...vault.record.memory, visual}})} onTell={prompt => { setText(prompt); document.getElementById('msg')?.focus(); }} />
     <section className="mb-5 space-y-3">
       <label className="block text-sm font-medium">Objetivo de esta materia<input aria-label="Objetivo de esta materia" disabled={busy} value={vault.record.memory.objective} maxLength={500} onChange={(e) => void persist({ ...vault.record, memory: { ...vault.record.memory, objective: e.target.value } })} className="mt-1 h-11 w-full rounded-2xl border bg-background px-3" /></label>
       <label className="block text-sm">Tema actual<input aria-label="Tema actual" disabled={busy} value={vault.record.memory.lastTopic} maxLength={500} onChange={(e) => void persist({ ...vault.record, memory: { ...vault.record.memory, lastTopic: e.target.value } })} className="mt-1 h-11 w-full rounded-2xl border bg-background px-3" /></label>

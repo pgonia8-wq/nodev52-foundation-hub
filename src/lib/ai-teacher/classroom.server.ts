@@ -8,6 +8,7 @@ import { normalizeMemory } from '../../../backend/ai-teacher/memory';
 import { lovableProvider } from './lovable-provider.server';
 import { loadProviderSettings, resolveProvider } from './provider-config.server';
 import { agentInstructions, pickTeacher, type TeacherAgent, type TeacherAssignment } from '../../../backend/ai-teacher/agents';
+import { visualInstructions } from '../../../backend/curriculum/early-primary';
 
 export type ClassroomInput = { studentId: string; subjectKey: string; sessionId: string | null; history: unknown; message: unknown; memory?: unknown };
 type Scope = { classroom_id: string; session_id: string; access_mode: 'suscripcion' | 'prueba_personal' | 'acceso_total'; superuser?: boolean; subject_name: string; level: string; grade: string; country: string; locale: string; is_minor: boolean; age: number; program: string };
@@ -63,7 +64,7 @@ export async function runClassroom(data: ClassroomInput, context: { supabase: Su
   const contract = (contractRows ?? []).find(c => c.status === 'published') ?? (contractRows ?? []).find(c => typeof (c.fields as Record<string, unknown>)?.['PROPOSITO'] === 'string');
   const contractText = contractForPrompt(contract?.fields);
   const memory = normalizeMemory(data.memory);
-  const instructions = buildInstructions({ subjectName: s.subject_name, level: s.level, grade: s.grade, country: s.country, locale: s.locale, isMinor: s.is_minor, age: s.age, program: s.program, objective: memory.objective, lastTopic: memory.lastTopic }) + (contractText ? '\n' + contractText : '') + (agent ? '\n' + agentInstructions(agent) : '');
+  const instructions = buildInstructions({ subjectName: s.subject_name, level: s.level, grade: s.grade, country: s.country, locale: s.locale, isMinor: s.is_minor, age: s.age, program: s.program, objective: memory.objective, lastTopic: memory.lastTopic }) + (contractText ? '\n' + contractText : '') + (agent ? '\n' + agentInstructions(agent) : '') + '\n' + visualInstructions(data.subjectKey, memory.visual, s.locale);
   const provider = lovableProvider(key, teacherModel, settings);
   let emitted = false;
   for (let attempt = 0; ; attempt++) {

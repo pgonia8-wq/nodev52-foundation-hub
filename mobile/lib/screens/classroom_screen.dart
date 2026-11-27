@@ -6,6 +6,7 @@ import '../src/catalog.dart';
 import '../src/chat_vault.dart';
 import '../src/session.dart';
 import '../widgets/common.dart';
+import '../widgets/primary_lesson.dart';
 
 /// Aula IA: profesor limitado a la materia; conversación cifrada solo en el dispositivo; streaming, cancelación y voz.
 class ClassroomScreen extends StatefulWidget { const ClassroomScreen({super.key}); @override State<ClassroomScreen> createState() => _Class(); }
@@ -70,6 +71,7 @@ class _Class extends State<ClassroomScreen> {
         ])),
       ])),
       Expanded(child: ListView(controller: scroll, padding: const EdgeInsets.all(12), children: [
+        PrimaryLesson(key: ValueKey(subject), subjectKey: subject ?? '', studentId: s['id'], portuguese: s['country'] == 'BR', memory: m, persist: persist, disabled: busy, onTell: (v) => setState(() => text.text = v)),
         if (c.record.turns.isEmpty) const Empty('Escribe o di tu primera pregunta sobre esta materia.'),
         for (final t in c.record.turns) Align(alignment: t['role'] == 'student' ? Alignment.centerRight : Alignment.centerLeft, child: Container(margin: const EdgeInsets.symmetric(vertical: 4), padding: const EdgeInsets.all(12), constraints: const BoxConstraints(maxWidth: 320),
           decoration: BoxDecoration(color: t['role'] == 'student' ? brand : Colors.white, borderRadius: BorderRadius.circular(18)),
