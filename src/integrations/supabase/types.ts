@@ -1261,6 +1261,7 @@ export type Database = {
           created_by: string | null
           enabled: boolean
           id: string
+          instructions: string | null
           is_default: boolean
           kind: string
           mode: string
@@ -1273,6 +1274,7 @@ export type Database = {
           created_by?: string | null
           enabled?: boolean
           id?: string
+          instructions?: string | null
           is_default?: boolean
           kind: string
           mode?: string
@@ -1285,6 +1287,7 @@ export type Database = {
           created_by?: string | null
           enabled?: boolean
           id?: string
+          instructions?: string | null
           is_default?: boolean
           kind?: string
           mode?: string
@@ -2393,6 +2396,7 @@ export type Database = {
           _countries: string[]
           _enabled: boolean
           _id: string
+          _instructions?: string
           _is_default: boolean
           _kind: string
           _mode: string
