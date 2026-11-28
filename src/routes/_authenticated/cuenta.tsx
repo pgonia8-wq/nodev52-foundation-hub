@@ -112,7 +112,7 @@ function Page() {
           <input type="checkbox" checked={!!d.prefs?.product_updates} onChange={(e) => togglePref("product_updates", e.target.checked)} /></label>
       </div>
 
-      {isStaff && (<><h2 className="mt-8 flex items-center gap-2 text-lg font-semibold"><ShieldCheck className="h-5 w-5" /> Seguridad de administrador</h2><MfaCard /></>)}
+      {isStaff && (<><h2 className="mt-8 flex items-center gap-2 text-lg font-semibold"><ShieldCheck className="h-5 w-5" /> Seguridad de administrador</h2><MfaCard /><Button asChild className="mt-4 w-full"><Link to="/panel">Abrir centro de control</Link></Button></>)}
     </div>
   );
 }
