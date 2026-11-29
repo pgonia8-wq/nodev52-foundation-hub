@@ -1,3 +1,4 @@
+import { AdultControl } from "@/components/identity/AdultControl";
 import { useEffect, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
@@ -143,6 +144,7 @@ export function AdminWorkspace({ initialIdentity }: { initialIdentity: AdminIden
         <div className="mt-5 flex flex-wrap items-center gap-2">{area.sections.filter(s => s !== 'requests' || permitted('staff') || permitted('evaluations') || permitted('export')).map(s => <Button key={s} variant={section === s ? 'default' : 'outline'} size="sm" onClick={() => { setSection(s); setOffset(0); setSearch(''); setFilter(''); }}>{sectionLabels[s]}</Button>)}</div>
         {area.key === 'academia' && <div className="mt-5 flex flex-wrap gap-2"><Button asChild><Link to="/academia"><BookOpen className="h-4 w-4" />Materias, fuentes y versiones</Link></Button><Button asChild variant="outline"><Link to="/alcance-materias">Alcance formativo</Link></Button></div>}
         {area.key === 'subscriptions' && <div className="mt-5 flex flex-wrap items-center gap-3"><Button asChild variant="outline"><Link to="/tarifas"><CreditCard className="h-4 w-4" />Gestionar tarifas</Link></Button></div>}
+        {area.key === 'users' && permitted('staff') && <AdultControl mode="offer" />}
         {area.key === 'subscriptions' && <PaymentsManager />}
         {area.key === 'safety' && <p className="mt-5 text-sm text-muted-foreground">Guardia NODEV52 · 24 h · soporte@tramanetwork.lat · envío de correo pendiente</p>}
         {area.key === 'providers' && <><ProvidersManager onSave={perform} /><details className="mt-4"><summary className="cursor-pointer text-sm text-muted-foreground">Pausa general del servicio y configuración anterior</summary><ProviderEditor onSave={perform} busy={busy} /></details></>}

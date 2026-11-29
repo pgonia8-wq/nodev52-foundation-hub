@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import '../src/api.dart';
+import '../src/assessment_backup.dart';
 import '../src/catalog.dart';
 import '../src/pricing.dart';
 import '../src/session.dart';
@@ -72,6 +73,7 @@ class _Study extends State<StudyScreen> {
         Text(contracts.any((c) => c['status'] == 'active') ? 'Suscripción activa.' : 'Sin suscripción activa: el pago en línea aún no está habilitado.', style: const TextStyle(fontSize: 12)),
       ]),
       _vaultSection(context),
+      Section(title: 'Copia cifrada de evaluaciones',icon: Icons.backup,children:[const Text('Conserva la contraseña de esta copia y las claves originales de las evaluaciones. Las tareas se respaldan por separado.'),TextButton(onPressed:()=>_evalCopy(false),child:const Text('Exportar evaluaciones')),TextButton(onPressed:()=>_evalCopy(true),child:const Text('Restaurar evaluaciones'))]),
       Section(title: 'Sincronización', icon: Icons.sync, trailing: Chip(label: Text({'confirmado': 'Confirmado', 'pendiente': 'Pendiente', 'error': 'Error'}[sync] ?? sync)), children: [
         Text({'confirmado': 'Todo enviado y confirmado.', 'pendiente': 'Pendiente de envío.', 'error': 'Error de envío: se reintentará automáticamente.'}[sync] ?? ''),
         const Text('El servidor solo guarda una huella para confirmar; nunca el contenido.', style: TextStyle(fontSize: 12)),
@@ -136,6 +138,16 @@ class _Study extends State<StudyScreen> {
     vault!.record.events.add(LocalEvent('$id:$now', 'task_created', subject, title.text.trim(), now));
     await persist();
   }
+  Future<void> _evalCopy(bool restore) async {
+    final owner=scope;
+    try {
+      final password=await _ask('Contraseña de la copia de evaluaciones (12+)');
+      if(password==null||!mounted||owner!=scope)return;
+      final store=await AssessmentStore.open();
+      if(restore){final pick=await FilePicker.platform.pickFiles();final path=pick?.files.single.path;if(path==null||!mounted||scope!=owner)return;await store.restore(owner,password,await File(path).readAsString());if(mounted&&scope==owner)toast(context,'Evaluaciones restauradas');}
+      else {final text=await store.export(owner,password);if(!mounted||scope!=owner)return;final d=await (await getTemporaryDirectory()).createTemp('eval-');try{final f=await File('${d.path}/evaluaciones.nodev52-eval').writeAsString(text);await Share.shareXFiles([XFile(f.path)],subject:'Evaluaciones cifradas');}finally{await d.delete(recursive:true);}}
+    }catch(e){if(mounted)toast(context,e is StateError?e.message:'Comprueba archivo, estudiante y contraseña.');}
+  }
   Future<void> _backup() async {
     final env = await saveVault(scope, vault!); final rec = await Envelopes.read('recovery:$scope');
     final b = await buildBackup(scope, env, recovery: rec);
@@ -146,7 +158,7 @@ class _Study extends State<StudyScreen> {
   Future<void> _restore(OpenVault? current) async {
     try {
       final pick = await FilePicker.platform.pickFiles(withData: true); final bytes = pick?.files.single.bytes; if (bytes == null) return;
-      final b = await parseBackup(utf8.decode(bytes));
+      final b = await parseBackup(utf8.decode(bytes), expectedScope: scope);
       final secret = await _ask('Clave con la que se creó la copia, o tu código de recuperación'); if (secret == null || secret.isEmpty) return;
       LocalRecord rec;
       try { rec = LocalRecord.fromJson(await decryptJson((b['envelope'] as Map).cast(), await deriveVaultKey(secret, base64.decode(b['envelope']['salt'])))); }

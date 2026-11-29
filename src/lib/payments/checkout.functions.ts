@@ -51,6 +51,11 @@ export const createCheckout = createServerFn({ method: 'POST' }).middleware([req
     const db = context.supabase;
     const st = await db.from('student_profiles').select('id,country,display_name').eq('id', data.studentId).maybeSingle();
     if (st.error || !st.data) throw new Error('No tienes acceso a este estudiante.');
+    if(data.providerId){
+      const methods=await db.rpc('payment_options',{_country:st.data.country}); if(methods.error) throw new Error(methods.error.message);
+      const method=methods.data?.find(x=>x.id===data.providerId); if(!method) throw new Error('Medio no disponible');
+      if(method.kind==='spei'||method.kind==='cash') {const r=await db.rpc('manual_order',{_student:data.studentId,_subjects:data.subjects,_provider:data.providerId,_program:data.programCode}); if(r.error)throw new Error(r.error.message);return {superuser:false as const,url:null,orderId:r.data};}
+    }
     // Selección y programa: el servidor valida nivel y año del estudiante.
     for (const subject of data.subjects) {
       const sel = await db.rpc('select_student_subject', { _student: data.studentId, _subject: subject, _selected: true });
@@ -99,9 +104,10 @@ export const createCheckout = createServerFn({ method: 'POST' }).middleware([req
 export const confirmCheckout = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
   .inputValidator((i: unknown) => z.object({ orderId: z.uuid() }).parse(i))
   .handler(async ({ data, context }) => {
-    const own = await context.supabase.from('checkout_orders').select('id,status,total_minor,currency,lines,created_at').eq('id', data.orderId).maybeSingle();
+    const own = await context.supabase.from('checkout_orders').select('id,status,total_minor,currency,lines,created_at,manual_instructions,provider_mode').eq('id', data.orderId).maybeSingle();
     if (own.error || !own.data) throw new Error('Orden no encontrada.');
     const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+    if(own.data.manual_instructions) return {status:own.data.status,detail:own.data.manual_instructions,mode:own.data.provider_mode,totalMinor:Number(own.data.total_minor),currency:own.data.currency};
     const { confirmOrder } = await import('./confirm.server');
     const r = await confirmOrder(supabaseAdmin, data.orderId);
     return { ...r, totalMinor: Number(own.data.total_minor), currency: own.data.currency, subjects: (own.data.lines as { subjectKey: string }[]).map(l => l.subjectKey) };

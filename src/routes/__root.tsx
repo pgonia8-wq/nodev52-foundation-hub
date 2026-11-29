@@ -1,6 +1,10 @@
+import { createIsomorphicFn } from "@tanstack/react-start";
+import { getRequestHeader } from "@tanstack/react-start/server";
+import { accessLanguage } from "@/lib/access-language";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
+  useRouterState,
   Link,
   createRootRouteWithContext,
   useRouter,
@@ -74,7 +78,12 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
+const detectAccessLanguage = createIsomorphicFn()
+  .server(() => accessLanguage(getRequestHeader("accept-language") ?? ""))
+  .client(() => accessLanguage(navigator.languages.join(",") || navigator.language));
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  beforeLoad: () => ({ accessLang: detectAccessLanguage() }),
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
@@ -109,8 +118,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const { accessLang } = Route.useRouteContext();
+  const path = useRouterState({ select: s => s.location.pathname.replace(/\/$/, "") });
   return (
-    <html lang="en">
+    <html lang={path === "/auth" || path === "/reset-password" ? accessLang : "es"}>
       <head>
         <HeadContent />
       </head>

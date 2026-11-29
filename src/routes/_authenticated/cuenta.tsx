@@ -1,3 +1,4 @@
+import { AdultControl, SharedReports } from "@/components/identity/AdultControl";
 import { createFileRoute, useNavigate, Navigate, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -80,6 +81,7 @@ function Page() {
                 <BadgeCheck className={`h-4 w-4 ${e ? "text-success" : "text-muted-foreground"}`} />
                 {e ? `Plan ${e.plan} · ${e.program} · hasta ${new Date(e.valid_until).toLocaleDateString()}` : "Sin suscripción activa"}
               </div>
+              {s.owner_user_id===d.profile?.id && <AdultControl mode="permission" student={s.id} />}
               {s.is_minor && <p className="mt-3 text-xs text-muted-foreground">Recibirás informes educativos de este estudiante, no sus conversaciones privadas.</p>}
               {isGuardian && d.rels.some((r) => r.student_id === s.id && !r.revoked_at) && <GuardianActions studentId={s.id} onDone={() => qc.invalidateQueries({ queryKey: ["account"] })} />}
             </div>
@@ -105,6 +107,7 @@ function Page() {
         )
       )}
 
+      <p>Mi ID de cuenta: <code>{d.profile?.id}</code></p>{d.profile && <SharedReports key={d.profile.id} user={d.profile.id} />}
       <h2 className="mt-8 text-lg font-semibold">Comunicaciones</h2>
       <div className="mt-3 space-y-3 rounded-3xl bg-card p-5 text-sm shadow-soft">
         <div className="flex items-center gap-3"><Bell className="h-4 w-4 text-primary" /><span className="flex-1">Avisos de cuenta y seguridad</span><span className="text-muted-foreground">Siempre</span></div>

@@ -10,16 +10,18 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { adminAddonPriceSave, adminBundleSave, adminCommercialConfig, adminPaymentProviderDelete, adminPaymentProviders, adminPaymentProviderSave, adminPaymentProviderTest } from '@/lib/payments/admin-payments.functions';
 import { currencyDigits, formatAmount, programCodes, programLabels } from '../../../backend/commercial/pricing';
 
-type Kind = 'stripe' | 'mercadopago';
+type Kind = 'stripe' | 'mercadopago' | 'spei' | 'cash';
+const manual=(k:string)=>k==='spei'||k==='cash';
+import { ManualOrders } from './ManualOrders';
 const COUNTRIES = [['AR', 'Argentina'], ['BR', 'Brasil'], ['CL', 'Chile'], ['CO', 'Colombia'], ['MX', 'México'], ['SV', 'El Salvador']] as const;
 type Country = typeof COUNTRIES[number][0];
-const kindLabel: Record<Kind, string> = { stripe: 'Stripe', mercadopago: 'Mercado Pago' };
-const keyHelp: Record<Kind, string> = { stripe: 'Clave secreta: Stripe → Desarrolladores → Claves de API (sk_test_… o sk_live_…).', mercadopago: 'Access Token: Mercado Pago → Tus integraciones → Credenciales (APP_USR-… o TEST-…).' };
-type Form = { id: string | null; name: string; kind: Kind; mode: 'test' | 'live'; countries: Country[]; apiKey: string; enabled: boolean; isDefault: boolean; reason: string; hasKey: boolean };
+const kindLabel: Record<Kind, string> = { stripe: 'Stripe', mercadopago: 'Mercado Pago', spei:'Transferencia SPEI',cash:'Efectivo' };
+const keyHelp: Partial<Record<Kind, string>> = { stripe: 'Clave secreta: Stripe → Desarrolladores → Claves de API (sk_test_… o sk_live_…).', mercadopago: 'Access Token: Mercado Pago → Tus integraciones → Credenciales (APP_USR-… o TEST-…).' };
+type Form = { instructions?:string; id: string | null; name: string; kind: Kind; mode: 'test' | 'live'; countries: Country[]; apiKey: string; enabled: boolean; isDefault: boolean; reason: string; hasKey: boolean };
 const empty: Form = { id: null, name: '', kind: 'stripe', mode: 'test', countries: [], apiKey: '', enabled: true, isDefault: true, reason: '', hasKey: false };
 
 export function PaymentsManager() {
-  return <div className="mt-5 space-y-6"><ProvidersBlock /><PricesBlock /></div>;
+  return <div className="mt-5 space-y-6"><ProvidersBlock /><ManualOrders /><PricesBlock /></div>;
 }
 
 function ProvidersBlock() {
@@ -30,7 +32,7 @@ function ProvidersBlock() {
   const set = (p: Partial<Form>) => setF(cur => cur ? { ...cur, ...p } : cur);
   async function submit() {
     if (!f) return; setBusy(true);
-    try { await save({ data: { id: f.id, name: f.name, kind: f.kind, mode: f.mode, countries: f.countries, apiKey: f.apiKey, enabled: f.enabled, isDefault: f.isDefault, reason: f.reason } }); toast.success('Medio de pago guardado. La clave quedó cifrada.'); setF(null); await qc.invalidateQueries({ queryKey: ['admin-payment-providers'] }); }
+    try { await save({ data: { id: f.id, name: f.name, kind: f.kind, mode: f.mode, countries: f.countries, instructions:f.instructions, apiKey:manual(f.kind)?'':f.apiKey, enabled: f.enabled, isDefault: f.isDefault, reason: f.reason } }); toast.success('Medio de pago guardado.'); setF(null); await qc.invalidateQueries({ queryKey: ['admin-payment-providers'] }); }
     catch (e) { toast.error(e instanceof Error ? e.message : 'No se pudo guardar.'); } finally { setBusy(false); }
   }
   async function runTest(id: string) { setTesting(id); try { const r = await test({ data: { id } }); r.ok ? toast.success(`Conexión correcta: ${r.detail}`) : toast.error(`Sin conexión: ${r.detail}`); } catch (e) { toast.error(e instanceof Error ? e.message : 'No se pudo probar.'); } finally { setTesting(null); } }
@@ -43,17 +45,17 @@ function ProvidersBlock() {
     <ul className="mt-3 space-y-2">{providers.length === 0 && <li className="text-sm text-muted-foreground">Aún no hay medios de pago. Sin uno activo, las familias no pueden pagar.</li>}
       {providers.map(p => <li key={p.id} className="rounded-xl border p-3 text-sm">
         <div className="flex flex-wrap items-center justify-between gap-2"><p className="font-medium">{p.name}{p.is_default && <span className="ml-2 rounded-full bg-primary px-2 py-0.5 text-xs text-primary-foreground">Predeterminado</span>}{!p.enabled && <span className="ml-2 text-xs text-muted-foreground">(desactivado)</span>}</p>
-          <span className="flex gap-1"><Button size="sm" variant="outline" disabled={testing === p.id} onClick={() => void runTest(p.id)}><Plug className="h-4 w-4" />{testing === p.id ? 'Probando…' : 'Probar'}</Button>
-            <Button size="icon" variant="ghost" aria-label="Editar" onClick={() => setF({ id: p.id, name: p.name, kind: p.kind as Kind, mode: p.mode as 'test' | 'live', countries: p.countries as Country[], apiKey: '', enabled: p.enabled, isDefault: p.is_default, reason: '', hasKey: p.hasKey })}><Pencil className="h-4 w-4" /></Button>
+          <span className="flex gap-1"><Button size="sm" variant="outline" disabled={manual(p.kind)||testing === p.id} onClick={() => void runTest(p.id)}><Plug className="h-4 w-4" />{testing === p.id ? 'Probando…' : 'Probar'}</Button>
+            <Button size="icon" variant="ghost" aria-label="Editar" onClick={() => setF({ id: p.id, instructions:p.instructions??'', name: p.name, kind: p.kind as Kind, mode: p.mode as 'test' | 'live', countries: p.countries as Country[], apiKey: '', enabled: p.enabled, isDefault: p.is_default, reason: '', hasKey: p.hasKey })}><Pencil className="h-4 w-4" /></Button>
             <Button size="icon" variant="ghost" aria-label="Eliminar" onClick={() => void remove(p.id)}><Trash2 className="h-4 w-4" /></Button></span></div>
-        <p className="mt-1 text-xs text-muted-foreground">{kindLabel[p.kind as Kind]} · {p.mode === 'test' ? 'modo prueba (sin dinero real)' : 'modo real'} · {p.countries.length ? p.countries.join(', ') : 'todos los países'} · clave {p.hasKey ? 'guardada' : 'falta'}</p>
+        <p className="mt-1 text-xs text-muted-foreground">{kindLabel[p.kind as Kind]} · {p.mode === 'test' ? 'modo prueba (sin dinero real)' : 'modo real'} · {p.countries.length ? p.countries.join(', ') : 'todos los países'} · {manual(p.kind)?'requiere conector de confirmación automática':p.hasKey?'clave guardada':'falta'}</p>
       </li>)}</ul>}
     <Dialog open={f !== null} onOpenChange={o => { if (!o) setF(null); }}><DialogContent className="max-h-[90vh] overflow-y-auto"><DialogHeader><DialogTitle>{f?.id ? 'Editar medio de pago' : 'Nuevo medio de pago'}</DialogTitle><DialogDescription>La clave se cifra en el servidor y nunca se vuelve a mostrar.</DialogDescription></DialogHeader>
       {f && <form className="space-y-3" onSubmit={e => { e.preventDefault(); void submit(); }}>
-        <label className="block text-sm">Proveedor<select className="mt-1 h-10 w-full rounded-xl border bg-card px-3 text-sm" value={f.kind} onChange={e => set({ kind: e.target.value as Kind })}>{Object.entries(kindLabel).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
+        <label className="block text-sm">Proveedor<select className="mt-1 h-10 w-full rounded-xl border bg-card px-3 text-sm" value={f.kind} onChange={e => set({ kind: e.target.value as Kind, countries:e.target.value==='spei'?['MX']:f.countries })}>{Object.entries(kindLabel).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
         <label className="block text-sm">Nombre<Input className="mt-1" required minLength={2} value={f.name} onChange={e => set({ name: e.target.value })} placeholder={f.kind === 'stripe' ? 'Stripe internacional' : 'Mercado Pago México'} /></label>
         <label className="block text-sm">Modo<select className="mt-1 h-10 w-full rounded-xl border bg-card px-3 text-sm" value={f.mode} onChange={e => set({ mode: e.target.value as 'test' | 'live' })}><option value="test">Prueba (sin dinero real)</option><option value="live">Real (cobra dinero)</option></select></label>
-        <label className="block text-sm">Clave<Input className="mt-1" type="password" autoComplete="off" required={!f.hasKey} value={f.apiKey} onChange={e => set({ apiKey: e.target.value })} placeholder={f.hasKey ? 'Guardada · escribe solo para reemplazarla' : f.kind === 'stripe' ? 'sk_test_…' : 'APP_USR-…'} /><span className="mt-1 block text-xs text-muted-foreground">{keyHelp[f.kind]}</span></label>
+        {manual(f.kind)?<label className="block text-sm">{f.kind==='spei'?'CLABE, banco y beneficiario':'Punto de cobro e instrucciones'}<textarea required minLength={5} maxLength={2000} value={f.instructions??''} onChange={e=>set({instructions:e.target.value})}/></label>:<label className="block text-sm">Clave<Input className="mt-1" type="password" autoComplete="off" required={!f.hasKey} value={f.apiKey} onChange={e => set({ apiKey: e.target.value })} placeholder={f.hasKey ? 'Guardada · escribe solo para reemplazarla' : f.kind === 'stripe' ? 'sk_test_…' : 'APP_USR-…'} /><span className="mt-1 block text-xs text-muted-foreground">{keyHelp[f.kind]}</span></label>}
         <fieldset className="text-sm"><legend>Países (ninguno marcado = todos)</legend><div className="mt-1 grid grid-cols-2 gap-2">{COUNTRIES.map(([c, n]) => <label key={c} className="flex items-center gap-2"><Checkbox checked={f.countries.includes(c)} onCheckedChange={v => set({ countries: v === true ? [...f.countries, c] : f.countries.filter(x => x !== c) })} />{n}</label>)}</div></fieldset>
         <label className="flex items-center gap-2 text-sm"><Checkbox checked={f.enabled} onCheckedChange={v => set({ enabled: v === true })} />Activo</label>
         <label className="flex items-center gap-2 text-sm"><Checkbox checked={f.isDefault} onCheckedChange={v => set({ isDefault: v === true })} />Predeterminado (aparece primero)</label>

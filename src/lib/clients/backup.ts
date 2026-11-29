@@ -7,10 +7,11 @@ export async function buildBackup(scope: string, envelope: EncryptedEnvelope, cr
   if (recovery) b.recovery = recovery;
   return b;
 }
-export async function parseBackup(text: string): Promise<BackupFile> {
+export async function parseBackup(text: string, expectedScope?: string): Promise<BackupFile> {
   const b = JSON.parse(text) as BackupFile;
   if (b?.format !== "nodev52-backup" || b.version !== 1 || !b.envelope) throw new Error("Archivo no válido");
   if ((await sha256(JSON.stringify(b.envelope))) !== b.hash) throw new Error("La copia fue modificada o está dañada");
+  if (expectedScope !== undefined && b.scope !== expectedScope) throw new Error("La copia no corresponde a esta cuenta y estudiante");
   return b;
 }
 export async function shareBackup(b: BackupFile) {

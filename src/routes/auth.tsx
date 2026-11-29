@@ -1,3 +1,4 @@
+import { accessCopy } from "@/lib/access-copy";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -9,7 +10,8 @@ import { useAuth } from '@/hooks/useAuth';
 
 export const Route = createFileRoute("/auth")({
   validateSearch: (s: Record<string, unknown>): { next?: string | undefined; oauth_return?: boolean } => ({ next: s['next'] === undefined ? '/cuenta' : oauthReturnPath(s['next']), oauth_return: s['oauth_return'] === '1' || s['oauth_return'] === true }),
-  head: () => protoHead("Entrar", "Inicia sesión o crea tu cuenta en NODEV52."),
+  headers: () => ({ Vary: "Accept-Language" }),
+  head: ({ match }) => protoHead(accessCopy(match.context.accessLang)("Entrar"), accessCopy(match.context.accessLang)("Inicia sesión o crea tu cuenta en NODEV52.")),
   component: AuthPage,
 });
 
@@ -18,6 +20,8 @@ const GoogleG = () => (
 );
 
 function AuthPage() {
+  const { accessLang } = Route.useRouteContext();
+  const t = accessCopy(accessLang);
   const { next, oauth_return } = Route.useSearch();
   const { session } = useAuth();
   const navigate = useNavigate();
@@ -39,14 +43,14 @@ function AuthPage() {
       } else if (mode === "up") {
         const { error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: new URL(dest, window.location.origin).href } });
         if (error) throw error;
-        toast.success("Revisa tu correo para confirmar la cuenta.");
+        toast.success(t("Revisa tu correo para confirmar la cuenta."));
       } else {
         const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/reset-password` });
         if (error) throw error;
-        toast.success("Te enviamos un enlace para recuperar tu cuenta.");
+        toast.success(t("Te enviamos un enlace para recuperar tu cuenta."));
       }
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "No se pudo completar");
+      toast.error(accessLang === "es" && err instanceof Error ? err.message : t("No se pudo completar"));
     } finally { setBusy(false); }
   }
 
@@ -55,42 +59,42 @@ function AuthPage() {
     callback.searchParams.set('next', dest);
     callback.searchParams.set('oauth_return', '1');
     const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: callback.href });
-    if (r.error) { toast.error("No se pudo entrar con Google"); return; }
+    if (r.error) { toast.error(t("No se pudo entrar con Google")); return; }
     if (r.redirected) return;
     navigate({ to: dest });
   }
 
-  const title = mode === "in" ? "Entrar" : mode === "up" ? "Crear cuenta" : "Recuperar cuenta";
+  const title = mode === "in" ? t("Entrar") : mode === "up" ? t("Crear cuenta") : t("Recuperar cuenta");
   return (
     <div className="min-h-screen bg-background">
       <div className="mx-auto max-w-md px-5 py-10">
         <p className="font-display text-xl font-bold">NODE<span className="text-signal">V52</span></p>
         <h1 className="mt-8 text-3xl font-semibold">{title}</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Si el estudiante es menor de 18 años, la cuenta la crea su padre, madre o tutor.
+          {t("Si el estudiante es menor de 18 años, la cuenta la crea su padre, madre o tutor.")}
         </p>
         <form onSubmit={submit} className="mt-6 space-y-3 rounded-3xl bg-card p-5 shadow-soft">
-          <label className="block text-sm font-medium">Correo
+          <label className="block text-sm font-medium">{t("Correo")}
             <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="mt-1 w-full rounded-2xl border bg-background px-4 py-3 outline-none focus:border-primary" />
           </label>
           {mode !== "forgot" && (
-            <label className="block text-sm font-medium">Contraseña
+            <label className="block text-sm font-medium">{t("Contraseña")}
               <input required minLength={8} type="password" value={password} onChange={(e) => setPassword(e.target.value)} className="mt-1 w-full rounded-2xl border bg-background px-4 py-3 outline-none focus:border-primary" />
             </label>
           )}
           <button disabled={busy} className="w-full rounded-2xl bg-primary py-3 text-sm font-semibold text-primary-foreground shadow-glow disabled:opacity-60">
-            {mode === "in" ? "Entrar" : mode === "up" ? "Crear cuenta" : "Enviar enlace"}
+            {mode === "in" ? t("Entrar") : mode === "up" ? t("Crear cuenta") : t("Enviar enlace")}
           </button>
           {mode !== "forgot" && (
             <button type="button" onClick={google} className="flex w-full items-center justify-center gap-2.5 rounded-2xl border border-[#747775] bg-[#FFFFFF] py-3 text-sm font-medium text-[#1F1F1F]">
-              <GoogleG /> Continuar con Google
+              <GoogleG /> {t("Continuar con Google")}
             </button>
           )}
         </form>
         <div className="mt-4 flex flex-col items-center gap-2 text-sm">
-          {mode !== "in" && <button className="text-primary" onClick={() => setMode("in")}>Ya tengo cuenta</button>}
-          {mode !== "up" && <button className="text-primary" onClick={() => setMode("up")}>Crear cuenta nueva</button>}
-          {mode === "in" && <button className="text-muted-foreground" onClick={() => setMode("forgot")}>Olvidé mi contraseña</button>}
+          {mode !== "in" && <button className="text-primary" onClick={() => setMode("in")}>{t("Ya tengo cuenta")}</button>}
+          {mode !== "up" && <button className="text-primary" onClick={() => setMode("up")}>{t("Crear cuenta nueva")}</button>}
+          {mode === "in" && <button className="text-muted-foreground" onClick={() => setMode("forgot")}>{t("Olvidé mi contraseña")}</button>}
         </div>
       </div>
     </div>

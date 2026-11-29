@@ -643,6 +643,7 @@ export type Database = {
       }
       checkout_orders: {
         Row: {
+          manual_instructions: string | null
           country: string
           created_at: string
           created_by: string
@@ -661,6 +662,7 @@ export type Database = {
           total_minor: number
         }
         Insert: {
+          manual_instructions?: string | null
           country: string
           created_at?: string
           created_by: string
@@ -679,6 +681,7 @@ export type Database = {
           total_minor: number
         }
         Update: {
+          manual_instructions?: string | null
           country?: string
           created_at?: string
           created_by?: string
@@ -2281,6 +2284,11 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      adult_handoff_issue: { Args: { _student: string; _candidate: string; _case: string }; Returns: undefined }
+      adult_handoff_accept: { Args: { _student: string }; Returns: undefined }
+      adult_report_permission: { Args: { _student: string; _recipient: string; _allow: boolean }; Returns: undefined }
+      adult_shared_reports: { Args: Record<never,never>; Returns: {student_id:string;work_date:string;session_count:number;subjects:string[]}[] }
+      adult_my_permissions: { Args: Record<never,never>; Returns: {student_id:string;recipient:string;until_at:string}[] }
       academic_link_source: {
         Args: {
           _country: string
@@ -2391,6 +2399,8 @@ export type Database = {
         Args: { _id: string; _reason: string }
         Returns: undefined
       }
+      manual_order: { Args: { _student: string; _provider: string; _subjects: string[]; _program: string }; Returns: string }
+      settle_provider_payment: { Args: { _order: string; _provider: string; _mode: string; _kind: string; _currency: string; _amount: number; _receipt: string }; Returns: string }
       admin_payment_provider_save: {
         Args: {
           _countries: string[]

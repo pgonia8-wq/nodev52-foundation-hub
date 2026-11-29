@@ -24,3 +24,22 @@ function openDB(): Promise<IDBDatabase> { return new Promise((resolve,reject)=>{
 export async function readEnvelope(scope: string): Promise<EncryptedEnvelope|undefined> { const db=await openDB();try{return await new Promise((resolve,reject)=>{const tx=db.transaction('records','readonly');const r=tx.objectStore('records').get(scope);r.onsuccess=()=>resolve(r.result as EncryptedEnvelope|undefined);r.onerror=()=>reject(r.error);});}finally{db.close();} }
 export async function writeEnvelope(scope: string,envelope: EncryptedEnvelope) { const db=await openDB();try{await new Promise<void>((resolve,reject)=>{const tx=db.transaction('records','readwrite');tx.objectStore('records').put(envelope,scope);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);});}finally{db.close();} }
 export async function unlockVault(scope: string,password: string) { const envelope=await readEnvelope(scope); const salt=envelope?.salt ?? b64(crypto.getRandomValues(new Uint8Array(16)));const key=await deriveVaultKey(password,bytes(salt));const record=envelope?await decryptRecord(envelope,key):emptyLocalRecord();return {key,salt,record}; }
+
+// One readonly snapshot, restricted to a student's key prefix.
+export async function snapshotAssessments(prefix: string) {
+ const db=await openDB(); try {return await new Promise<Record<string,EncryptedEnvelope>>((resolve,reject)=>{
+ const rows: Record<string,EncryptedEnvelope>=Object.create(null); const tx=db.transaction('records');
+ const cursor=tx.objectStore('records').openCursor(IDBKeyRange.bound(prefix,prefix+'\uffff'));
+ cursor.onsuccess=()=>{const c=cursor.result;if(c){rows[String(c.key)]=c.value;c.continue();}};
+ tx.oncomplete=()=>resolve(rows);tx.onabort=()=>reject(tx.error);
+ });}finally{db.close();}
+}
+// Insert missing envelopes only. A conflict rolls back the entire import.
+export async function mergeAssessments(rows: Record<string,EncryptedEnvelope>) {
+ const db=await openDB();try{await new Promise<void>((resolve,reject)=>{
+ const tx=db.transaction('records','readwrite'), store=tx.objectStore('records');let conflict=false;
+ for(const [id,env] of Object.entries(rows)){const r=store.get(id);r.onsuccess=()=>{
+ if(r.result===undefined)store.add(env,id);else if(!['version','salt','iv','ciphertext'].every(k=>r.result[k]===env[k as keyof EncryptedEnvelope])){conflict=true;tx.abort();}
+ };}tx.oncomplete=()=>resolve();tx.onabort=()=>reject(conflict?new Error('La copia difiere del expediente local. No se importó ninguna evaluación.'):tx.error);
+ });}finally{db.close();}
+}

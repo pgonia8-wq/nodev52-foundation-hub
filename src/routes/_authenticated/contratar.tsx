@@ -75,6 +75,7 @@ function Wizard({ studentId, userId }: { studentId: string; userId: string }) {
     try {
       const r = await checkout({ data: { studentId, programCode: program, subjects: picked, providerId: o!.superuser ? null : chosenProvider, origin: window.location.origin } });
       await qc.invalidateQueries({ queryKey: ["student-workspace"] });
+      if(!r.superuser && !r.url){void navigate({to:"/pago",search:{order:r.orderId!}});return;}
       if (r.superuser || !r.url) { toast.success("Materias activadas con acceso total."); void navigate({ to: "/estudio" }); return; }
       // Desde la vista previa (dentro de un marco) se abre una pestaña; en la app publicada se va directo.
       if (window.top !== window.self) { window.open(r.url, "_blank", "noopener"); void navigate({ to: "/pago", search: { order: r.orderId! } }); }

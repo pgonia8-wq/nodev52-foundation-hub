@@ -1,0 +1,18 @@
+import {useState} from 'react';
+import {supabase} from '@/integrations/supabase/client';
+import {Button} from '@/components/ui/button';
+import {toast} from 'sonner';
+import {useQuery} from '@tanstack/react-query';
+const uuid='[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}';
+export function AdultControl({mode,student='',done}:{mode:'offer'|'accept'|'permission';student?:string;done?:()=>void}) {
+ const [busy,setBusy]=useState(false), [show,setShow]=useState(false);
+ const mine=useQuery({queryKey:['handoff-account-id'],enabled:show&&mode==='accept',gcTime:0,queryFn:async()=>{const r=await supabase.auth.getUser();if(r.error)throw r.error;return r.data.user.id}});
+ const grants=useQuery({queryKey:['report-grants',student],enabled:show&&mode==='permission',gcTime:0,queryFn:async()=>{const r=await supabase.rpc('adult_my_permissions',{});if(r.error)throw r.error;return r.data.filter(x=>x.student_id===student)}});
+ return <section className="my-4 space-y-2"><Button variant="outline" type="button" onClick={()=>setShow(!show)}>{({offer:'Autorizar entrega de expediente',accept:'Recuperar mi expediente al cumplir 18',permission:'Consentimiento para resúmenes diarios'})[mode]}</Button>{show&&<form className="grid gap-2" onSubmit={async e=>{e.preventDefault();const form=e.currentTarget, f=new FormData(form),v=(k:string)=>String(f.get(k)||'').trim();setBusy(true);try{const r=mode==='offer'?await supabase.rpc('adult_handoff_issue',{_student:v('s'),_candidate:v('u'),_case:v('c')}):mode==='accept'?await supabase.rpc('adult_handoff_accept',{_student:v('s')}):await supabase.rpc('adult_report_permission',{_student:student,_recipient:v('u'),_allow:v('op')==='allow'});if(r.error)throw r.error;form.reset();toast.success('Operación registrada');if(mode==='permission')await grants.refetch();done?.()}catch{toast.error('No se pudo realizar la operación. Verifica los identificadores y tu autorización.')}finally{setBusy(false)}}}>
+ {mode!=='permission'&&<label>ID del expediente <input name="s" required pattern={uuid}/></label>}{mode!=='accept'&&<label>ID de la cuenta destinataria <input name="u" required pattern={uuid}/></label>}
+ {mode==='offer'&&<><label>Referencia del caso verificado (UUID, no documentos) <input required name="c" pattern={uuid}/></label><label><input required type="checkbox"/> Verifiqué la identidad del estudiante y la titularidad de la cuenta por un canal independiente.</label></>}
+ {mode==='accept'&&<p>Mi ID de cuenta: {mine.data??"consultando…"}. Solo para una entrega autorizada a tu cuenta. No recupera claves ni copias locales.</p>}
+ {mode==='permission'&&<><p>Solo resúmenes de actividad: fecha, materias y número de sesiones. No incluye notas, clases, chats ni alertas.</p><select aria-label="Acción" name="op"><option value="deny">Revocar</option><option value="allow">Autorizar por 30 días</option></select>{grants.isError?'No se pudieron consultar los permisos.':grants.data?.map(g=><p key={g.recipient}>{g.recipient} · hasta {g.until_at.slice(0,10)}</p>)}</>}
+ <Button disabled={busy} type="submit">Confirmar</Button></form>}</section>
+}
+export function SharedReports({user}:{user:string}){const [open,set]=useState(false);const q=useQuery({queryKey:['shared-daily',user],enabled:open,staleTime:0,gcTime:0,refetchInterval:15000,queryFn:async()=>{const r=await supabase.rpc('adult_shared_reports',{});if(r.error)throw r.error;return r.data}});return <section><Button onClick={()=>set(!open)}>Resúmenes compartidos conmigo</Button>{open&&(q.isError?'Consulta no disponible':q.data?.length?q.data.map(r=><p key={r.student_id+r.work_date}>{r.work_date} · {r.session_count} sesiones · {r.subjects.join(', ')}</p>):'Sin resúmenes disponibles')}</section>}

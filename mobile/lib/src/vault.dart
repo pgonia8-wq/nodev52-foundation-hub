@@ -72,9 +72,10 @@ Future<String> sha256Hex(String text) async => (await Sha256().hash(utf8.encode(
 /// JSON igual a JSON.stringify de la web (orden de claves conservado) para que la huella coincida.
 Future<Map<String, dynamic>> buildBackup(String scope, Map<String, dynamic> env, {Map<String, dynamic>? recovery}) async => {
   'format': 'nodev52-backup', 'version': 1, 'scope': scope, 'createdAt': DateTime.now().toUtc().toIso8601String(), 'hash': await sha256Hex(jsonEncode(env)), 'envelope': env, if (recovery != null) 'recovery': recovery };
-Future<Map<String, dynamic>> parseBackup(String text) async {
+Future<Map<String, dynamic>> parseBackup(String text, {String? expectedScope}) async {
   final b = jsonDecode(text);
   if (b is! Map || b['format'] != 'nodev52-backup' || b['version'] != 1 || b['envelope'] == null) throw Exception('Archivo no válido');
   if (await sha256Hex(jsonEncode(b['envelope'])) != b['hash']) throw Exception('La copia fue modificada o está dañada');
+  if (expectedScope != null && b['scope'] != expectedScope) throw Exception('La copia no corresponde a esta cuenta y estudiante');
   return b.cast<String, dynamic>();
 }

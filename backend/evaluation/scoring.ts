@@ -48,6 +48,7 @@ export function scoreCompetency(competency: string, all: Evidence[], rubric = RU
   };
 }
 export interface SubjectResult {
+  review?: {targets:string[];mode:string;agreement:number};
   rubricVersion: string; competencies: CompetencyResult[];
   grade: number | null; status: "conclusive" | "insufficient_evidence"; recovery: string[];
 }

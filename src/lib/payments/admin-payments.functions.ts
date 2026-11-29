@@ -13,7 +13,7 @@ async function requireSubscriptions(db: { rpc: (fn: 'admin_require', args: { _pe
 
 export const adminPaymentProviders = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
   await requireSubscriptions(context.supabase);
-  const r = await context.supabase.from('payment_providers').select('id,name,kind,mode,countries,enabled,is_default,updated_at').order('created_at');
+  const r = await context.supabase.from('payment_providers').select('id,name,kind,instructions,mode,countries,enabled,is_default,updated_at').order('created_at');
   if (r.error) throw new Error(r.error.message);
   const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
   const k = await supabaseAdmin.from('payment_provider_keys').select('provider_id');
@@ -22,13 +22,16 @@ export const adminPaymentProviders = createServerFn({ method: 'GET' }).middlewar
 });
 
 export const adminPaymentProviderSave = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
-  .inputValidator((i: unknown) => z.object({ id: z.uuid().nullable(), name: z.string().trim().min(2).max(120), kind: z.enum(['stripe', 'mercadopago']), mode: z.enum(['test', 'live']), countries: z.array(z.enum(countries)).max(6), apiKey: z.string().trim().max(400), enabled: z.boolean(), isDefault: z.boolean(), reason }).parse(i))
+  .inputValidator((i: unknown) => z.object({ id: z.uuid().nullable(), name: z.string().trim().min(2).max(120), kind: z.enum(['stripe', 'mercadopago','cash','spei']), instructions:z.string().trim().max(2000).optional(), mode: z.enum(['test', 'live']), countries: z.array(z.enum(countries)).max(6), apiKey: z.string().trim().max(400), enabled: z.boolean(), isDefault: z.boolean(), reason }).parse(i))
   .handler(async ({ data, context }) => {
     const { validateKey } = await import('./adapters.server');
-    if (data.apiKey) validateKey(data.kind, data.mode, data.apiKey);
-    const saved = await context.supabase.rpc('admin_payment_provider_save', { _id: data.id as string, _name: data.name, _kind: data.kind, _mode: data.mode, _countries: data.countries, _enabled: data.enabled, _is_default: data.isDefault, _reason: data.reason });
+    const manual = data.kind==='spei'||data.kind==='cash';
+    if(manual && (data.apiKey || !data.instructions || data.instructions.length<5)) throw new Error('Indica instrucciones, no claves.');
+    if(data.kind==='spei' && (data.countries.length!==1 || data.countries[0]!=='MX')) throw new Error('SPEI solo en México');
+    if (data.apiKey && (data.kind==='stripe'||data.kind==='mercadopago')) validateKey(data.kind, data.mode, data.apiKey);
+    const saved = await context.supabase.rpc('admin_payment_provider_save', { _id: data.id as string, _name: data.name, _kind: data.kind, _mode: data.mode, _countries: data.countries, _enabled: data.enabled, _is_default: data.isDefault, _reason: data.reason, ...(manual ? {_instructions:data.instructions!} : {}) });
     if (saved.error) throw new Error(saved.error.message);
-    const id = saved.data as string;
+    const id = saved.data as string; if(manual) return {id};
     const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
     if (data.apiKey) {
       const { encryptProviderKey } = await import('../ai-teacher/provider-keys.server');

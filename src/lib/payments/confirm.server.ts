@@ -19,6 +19,7 @@ export async function confirmOrder(admin: SupabaseClient, orderId: string): Prom
   const order = o.data as { id: string; status: string; provider_id: string | null; provider_kind: PaymentKind; currency: string; country: string; total_minor: number; provider_ref: string | null; lines: Line[]; student_id: string; created_by: string } | null;
   if (!order) return { status: 'unknown', detail: 'orden inexistente' };
   if (order.status !== 'pending') return { status: order.status, detail: '' };
+  if (['spei','cash'].includes(order.provider_kind)) return {status:'pending',detail:'Esperando acreditación del proveedor'};
   if (!order.provider_id) return { status: 'pending', detail: 'proveedor eliminado' };
   const key = await loadPaymentKey(admin, order.provider_id);
   const check = await checkProviderPayment(order.provider_kind, key, order);

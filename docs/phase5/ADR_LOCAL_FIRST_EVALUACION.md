@@ -1,0 +1,15 @@
+# Decisión aprobada: resultados individuales Local First (LF1)
+
+El propietario autorizó el almacenamiento local, sin notas nuevas recuperables desde el servidor. Aplica a las nuevas entregas, no borra históricos ni cambia la mayoría de edad, la escala ni los destinatarios autorizados. No es una afirmación de que la producción ya funcione así.
+
+## Invariantes
+- El corrector y los proveedores procesan respuestas en línea. Solo el corrector recibe temporalmente el historial verificado; al proveedor se remiten las respuestas del instrumento, no ese historial. No registrar cuerpos de petición/respuesta ni permitir cachés o trazas con contenido. Revisar retención de proveedores antes de lanzamiento.
+- El dispositivo guarda borrador y luego el resultado con PBKDF2-SHA256 (310000 iteraciones) y AES-256-GCM. La clave del usuario no viaja. Una evaluación ocupa un registro por cuenta e ID. No se usa el almacenamiento del chat para informes.
+- El corrector devuelve un paquete salado aleatoriamente (incluye pruebas y resultado acumulado) y firma su compromiso SHA-256, el ID y la huella precedente. La firma no descifra el contenido. Sin la última copia correcta se detiene el cálculo: nunca se reinicia silenciosamente el historial. Las evidencias anteriores a LF1 se leen en páginas, no se alteran.
+- Guardar en transacción IndexedDB o archivo temporal + rename antes de enviar el ACK. El ACK SQL cierra exactamente una vez, comprueba la cadena bajo bloqueo y tolera respuestas perdidas. Hasta entonces el calendario considera la evaluación abierta. Si ya existe un paquete local se reenvía su comprobante, sin corregir de nuevo. Dos dispositivos no pueden confirmar resultados incompatibles para la misma evaluación. Los conflictos requieren recuperar la copia ganadora.
+- Nuevas notas, concordancias y evidencias no se escriben en SQL. Se conservan metadatos de programación, instrumentos y comprobantes; notas históricas previas siguen legibles bajo controles anteriores. No prometer privacidad retroactiva.
+
+## Operación y puertas antes de producción
+Aplicar 0031 primero en una base aislada, con respaldo verificado. Configurar ASSESSMENT_RECEIPT_KEY: 32 bytes aleatorios codificados en hexadecimal, solo en servidor; mantener estable mientras haya entregas pendientes. No usar secretos de alumnos. Coordinar versiones web/API/Flutter: cliente antiguo se rechaza, sin degradar a persistencia anterior. No se autorizó despliegue. Rollback operativo: detener nuevas entregas y conservar todos los paquetes y ACK; no reinstalar el escritor antiguo ni borrar históricos.
+
+Pendientes de lanzamiento: SDK exacto con lockfile Flutter, dispositivo físico, restauración y transferencia autorizada de estos nuevos sobres, permisos de tutor revocados, informes offline sin índice remoto, conflicto multidispositivo real, presupuesto de tamaño del historial acumulado, prohibición de logging en proxy/APM y contratos de proveedores. El informe local depende del dispositivo/cuenta que tenga el sobre; el respaldo de tareas previo no lo incluye. No usar con expedientes reales hasta probar restauración. La decisión de acceso al alcanzar mayoría de edad es separada.

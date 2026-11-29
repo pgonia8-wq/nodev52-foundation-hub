@@ -1,3 +1,4 @@
+import { AdultControl } from "@/components/identity/AdultControl";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -67,6 +68,7 @@ function Page() {
       ) : (
         <div className="mt-6">
           <Button type="button" variant="ghost" onClick={() => setStep("account")} className="mb-4"><ArrowLeft /> Corregir tipo de cuenta</Button>
+          <AdultControl mode="accept" done={async()=>{await queryClient.invalidateQueries({queryKey:["account"]});navigate({to:"/cuenta"})}} />
           <StudentForm expect="adult" defaultCountry={country} submitLabel="Crear mi perfil" onSubmit={async (v) => {
             const { error } = await supabase.rpc("create_self_student", { _name: v.name, _country: v.country, _locale: v.locale, _birth_date: v.birthDate, _level: v.level, _grade: v.grade });
             if (error) { toast.error(error.message); return; }

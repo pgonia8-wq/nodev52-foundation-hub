@@ -22,6 +22,8 @@ void main() {
   test('copia modificada se rechaza', () async {
     final b = await buildBackup('s', {'version': 1, 'salt': 'a', 'iv': 'b', 'ciphertext': 'c'});
     expect((await parseBackup(jsonEncode(b)))['scope'], 's');
+    await expectLater(parseBackup(jsonEncode(b), expectedScope: 'otro'), throwsA(anything));
+    expect((await parseBackup(jsonEncode(b), expectedScope: 's'))['scope'], 's');
     b['envelope'] = {'version': 1, 'salt': 'a', 'iv': 'b', 'ciphertext': 'X'};
     expect(() => parseBackup(jsonEncode(b)), throwsA(anything));
   });

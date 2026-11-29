@@ -1,3 +1,4 @@
+import 'manual_payment.dart';
 import 'package:flutter/material.dart';
 import '../src/api.dart';
 import '../src/catalog.dart';
@@ -50,6 +51,7 @@ class _Subj extends State<SubjectsScreen> {
       ])); }
     return RefreshIndicator(onRefresh: load, child: ListView(padding: const EdgeInsets.all(16), children: [
       const StudentPicker(),
+      OutlinedButton(onPressed: loading ? null : () => Navigator.push(context, MaterialPageRoute(builder: (_) => ManualPayment(s["id"],country,selected.toList()))),child:const Text("Órdenes SPEI / efectivo")),
       TextField(decoration: InputDecoration(prefixIcon: const Icon(Icons.search), hintText: pt ? 'Buscar matéria' : 'Buscar materia', filled: true, fillColor: Colors.white, border: OutlineInputBorder(borderRadius: BorderRadius.circular(24), borderSide: BorderSide.none)), onChanged: (v) => setState(() => q = v)),
       const SizedBox(height: 8),
       Wrap(spacing: 8, children: [ChoiceChip(label: Text(pt ? 'Todas' : 'Todas'), selected: !onlyMine, onSelected: (_) => setState(() => onlyMine = false)), ChoiceChip(label: Text('${pt ? 'Minhas selecionadas' : 'Mis seleccionadas'} (${selected.length})'), selected: onlyMine, onSelected: (_) => setState(() => onlyMine = true))]),
