@@ -1,3 +1,10 @@
+# Entrega integrada — 29-nov-2026
+- [ ] Aplicar correcciones 0031–0035 juntas: bloqueado por contradicción en informes al cumplir 18; no desplegar estado intermedio.
+- [ ] Configurar firma de evaluaciones sin exponer claves.
+- [ ] Completar secuencias visuales de Lengua/Matemáticas de 1.º y 2.º, recursos multimedia y persistencia web/Flutter.
+- [ ] Corregir import de voz Flutter y verificar pruebas.
+- [ ] Verificar recorridos reales, compilar APK y documentar bloqueos externos sin cerrar G9.
+
 # Aula visual infantil — solicitud 27-nov-2026
 - [ ] Secuencia anual orientativa de Lengua y Matemáticas para primero y segundo; avance adaptado, no automático por calendario.
 - [ ] Primera unidad interactiva en aula web y Flutter, con colores, ilustraciones y voz existente.

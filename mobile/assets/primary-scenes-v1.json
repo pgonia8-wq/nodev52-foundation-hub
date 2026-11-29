@@ -1,0 +1,344 @@
+{
+  "garden": [
+    {
+      "id": "sun",
+      "name": "Sol",
+      "pt": "Sol",
+      "shapes": [
+        {
+          "kind": "ellipse",
+          "x": 340,
+          "y": 45,
+          "rx": 25,
+          "ry": 25
+        }
+      ]
+    },
+    {
+      "id": "pot",
+      "name": "Maceta",
+      "pt": "Vaso",
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": 160,
+          "y": 225,
+          "w": 70,
+          "h": 55
+        }
+      ]
+    },
+    {
+      "id": "flower",
+      "name": "Flor",
+      "pt": "Flor",
+      "shapes": [
+        {
+          "kind": "ellipse",
+          "x": 190,
+          "y": 120,
+          "rx": 38,
+          "ry": 38
+        }
+      ]
+    },
+    {
+      "id": "stem",
+      "name": "Tallo",
+      "pt": "Caule",
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": 187,
+          "y": 155,
+          "w": 9,
+          "h": 70
+        }
+      ]
+    },
+    {
+      "id": "leaf",
+      "name": "Hoja",
+      "pt": "Folha",
+      "shapes": [
+        {
+          "kind": "ellipse",
+          "x": 162,
+          "y": 178,
+          "rx": 28,
+          "ry": 12
+        }
+      ]
+    },
+    {
+      "id": "leaf2",
+      "name": "Otra hoja",
+      "pt": "Outra folha",
+      "shapes": [
+        {
+          "kind": "ellipse",
+          "x": 216,
+          "y": 195,
+          "rx": 28,
+          "ry": 12
+        }
+      ]
+    },
+    {
+      "id": "seed",
+      "name": "Semilla",
+      "pt": "Semente",
+      "shapes": [
+        {
+          "kind": "ellipse",
+          "x": 65,
+          "y": 255,
+          "rx": 12,
+          "ry": 8
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "name": "Agua",
+      "pt": "Água",
+      "shapes": [
+        {
+          "kind": "ellipse",
+          "x": 65,
+          "y": 90,
+          "rx": 18,
+          "ry": 28
+        }
+      ]
+    },
+    {
+      "id": "butterfly",
+      "name": "Mariposa",
+      "pt": "Borboleta",
+      "shapes": [
+        {
+          "kind": "ellipse",
+          "x": 305,
+          "y": 148,
+          "rx": 28,
+          "ry": 21
+        }
+      ]
+    }
+  ],
+  "market": [
+    {
+      "id": "stand",
+      "name": "Puesto",
+      "pt": "Banca",
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": 40,
+          "y": 150,
+          "w": 315,
+          "h": 125
+        }
+      ]
+    },
+    {
+      "id": "apple1",
+      "name": "Manzana uno",
+      "pt": "Maçã um",
+      "shapes": [
+        {
+          "kind": "ellipse",
+          "x": 90,
+          "y": 137,
+          "rx": 22,
+          "ry": 25
+        }
+      ]
+    },
+    {
+      "id": "apple2",
+      "name": "Manzana dos",
+      "pt": "Maçã dois",
+      "shapes": [
+        {
+          "kind": "ellipse",
+          "x": 145,
+          "y": 137,
+          "rx": 22,
+          "ry": 25
+        }
+      ]
+    },
+    {
+      "id": "apple3",
+      "name": "Manzana tres",
+      "pt": "Maçã três",
+      "shapes": [
+        {
+          "kind": "ellipse",
+          "x": 200,
+          "y": 137,
+          "rx": 22,
+          "ry": 25
+        }
+      ]
+    },
+    {
+      "id": "pear",
+      "name": "Pera",
+      "pt": "Pera",
+      "shapes": [
+        {
+          "kind": "ellipse",
+          "x": 265,
+          "y": 137,
+          "rx": 20,
+          "ry": 28
+        }
+      ]
+    },
+    {
+      "id": "basket",
+      "name": "Canasta",
+      "pt": "Cesta",
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": 95,
+          "y": 225,
+          "w": 95,
+          "h": 50
+        }
+      ]
+    },
+    {
+      "id": "box",
+      "name": "Caja",
+      "pt": "Caixa",
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": 230,
+          "y": 215,
+          "w": 80,
+          "h": 60
+        }
+      ]
+    },
+    {
+      "id": "sun",
+      "name": "Sol",
+      "pt": "Sol",
+      "shapes": [
+        {
+          "kind": "ellipse",
+          "x": 330,
+          "y": 45,
+          "rx": 24,
+          "ry": 24
+        }
+      ]
+    }
+  ],
+  "classroom": [
+    {
+      "id": "board",
+      "name": "Pizarra",
+      "pt": "Quadro",
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": 110,
+          "y": 30,
+          "w": 230,
+          "h": 120
+        }
+      ]
+    },
+    {
+      "id": "book",
+      "name": "Libro",
+      "pt": "Livro",
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": 60,
+          "y": 185,
+          "w": 85,
+          "h": 55
+        }
+      ]
+    },
+    {
+      "id": "desk",
+      "name": "Mesa",
+      "pt": "Mesa",
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": 155,
+          "y": 205,
+          "w": 185,
+          "h": 30
+        }
+      ]
+    },
+    {
+      "id": "door",
+      "name": "Puerta",
+      "pt": "Porta",
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": 15,
+          "y": 30,
+          "w": 65,
+          "h": 125
+        }
+      ]
+    },
+    {
+      "id": "ball",
+      "name": "Pelota",
+      "pt": "Bola",
+      "shapes": [
+        {
+          "kind": "ellipse",
+          "x": 275,
+          "y": 275,
+          "rx": 25,
+          "ry": 25
+        }
+      ]
+    },
+    {
+      "id": "pencil",
+      "name": "Lápiz",
+      "pt": "Lápis",
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": 365,
+          "y": 70,
+          "w": 10,
+          "h": 120
+        }
+      ]
+    },
+    {
+      "id": "clock",
+      "name": "Reloj",
+      "pt": "Relógio",
+      "shapes": [
+        {
+          "kind": "ellipse",
+          "x": 340,
+          "y": 25,
+          "rx": 20,
+          "ry": 20
+        }
+      ]
+    }
+  ]
+}
